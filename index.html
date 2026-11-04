@@ -5,7 +5,7 @@
 <title>de la Peña Lab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The de la Peña Lab at the University of New Mexico studies circular RNAs (circRNAs) in human pain-sensing neurons: how they shape chronic pain and the response to opioids.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
 <style>
 /* Layout: dark title band on every view, light reading body, 1200px column, hash-routed views in one file */
 :root{
@@ -13,8 +13,8 @@
   --bg:#FFFFFF; --surface:#F2F6F8; --ink:#17222C; --muted:#4A5866; --line:#E4EAEF;
   --link:#0B6E66; --link-hover:#07524C; --accent:#5FD3C3; --on-accent:#0E1A24;
   --chip-bg:#FFF1D6; --chip-ink:#7A4A00; --ph:#E6ECF0; --ph-ink:#4A5866;
-  --display:'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --body:'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --display:'Newsreader', Georgia, 'Times New Roman', serif;
+  --body:'Public Sans', 'Segoe UI', Helvetica, Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --band:#07101A; --band-2:#13212C; --band-line:#263845; --band-muted:#B7C4CF; --band-nav:#CBD6DF;
@@ -25,76 +25,82 @@
   --bg:#0B141B; --surface:#13212C; --ink:#E6EDF2; --muted:#A6B4C0; --line:#233440;
   --link:#5FD3C3; --link-hover:#8DE6D9; --chip-bg:#3A2A0A; --chip-ink:#FFD58A; --ph:#1A2B38; --ph-ink:#A9B8C4; color-scheme:dark}
 
+html{font-size:100%}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;margin:0}
 a{color:var(--link)} a:hover{color:var(--link-hover)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15;font-optical-sizing:auto;font-weight:600}
 p{margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,32px)}
 .stack{display:flex;flex-direction:column;gap:16px}
 .prose{max-width:70ch}
 
-.notice{background:var(--chip-bg);color:var(--chip-ink);font-size:14px}
+.notice{background:var(--chip-bg);color:var(--chip-ink);font-size:0.875rem}
 .notice .wrap{padding-block:8px}
-.chip{display:inline-block;font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.02em;background:var(--chip-bg);color:var(--chip-ink);border-radius:999px;padding:1px 9px;vertical-align:middle;white-space:nowrap}
+.chip{display:inline-block;font-family:var(--body);font-size:0.75rem;font-weight:600;letter-spacing:.02em;background:var(--chip-bg);color:var(--chip-ink);border-radius:999px;padding:1px 9px;vertical-align:middle;white-space:nowrap}
 
 .top{background:var(--band);color:var(--band-ink)}
+@media (min-width:760px){
+  .top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--band) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--band-line) 70%,transparent)}
+  .top .bar{padding-block:12px}
+}
+@media (prefers-reduced-transparency: reduce){.top{background:var(--band);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .top .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
-.brand{font-family:var(--display);font-size:24px;font-weight:700;color:var(--band-ink);text-decoration:none;letter-spacing:-.01em}
+.brand{font-family:var(--display);font-size:1.625rem;font-weight:600;color:var(--band-ink);text-decoration:none;letter-spacing:-.01em}
 .brand:hover{color:var(--band-ink)}
-nav.main{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:15px;font-weight:500}
+nav.main{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:0.9375rem;font-weight:500}
 nav.main a{color:var(--band-nav);text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
 nav.main a:hover{color:var(--band-ink)}
 nav.main a[aria-current="page"]{color:var(--band-ink);border-bottom-color:var(--accent)}
 
 .band{background:var(--band);color:var(--band-ink)}
 .band .wrap{padding-block:48px 64px}
-.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent)}
-.band h1{font-size:clamp(34px,5vw,48px);font-weight:700;letter-spacing:-.02em}
-.band .lead{color:var(--band-muted);font-size:19px;max-width:62ch}
+.eyebrow{font-size:1rem;font-weight:600;color:var(--accent)}
+.band h1{font-size:clamp(2.25rem,5.4vw,3.375rem);font-weight:600;letter-spacing:-.015em}
+.band .lead{color:var(--band-muted);font-size:1.1875rem;max-width:62ch}
 
 .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .hero > .text{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px}
-.hero h1{font-size:clamp(38px,6vw,58px);line-height:1.05}
+.hero h1{font-size:clamp(2.625rem,6.6vw,4.25rem);line-height:1.02;font-weight:500;letter-spacing:-.02em}
 .hero .ph{flex:1 1 380px;min-width:0;height:380px;background:var(--band-2);border:1px solid var(--band-line);color:var(--band-muted)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;min-height:44px}
 .btn.solid{background:var(--accent);color:var(--on-accent)} .btn.solid:hover{color:var(--on-accent);filter:brightness(1.06)}
 .btn.ghost{border:1px solid var(--band-line);color:var(--band-ink)} .btn.ghost:hover{color:var(--band-ink);border-color:var(--band-muted)}
 
-.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:14px;border-radius:16px;background:var(--ph);color:var(--ph-ink)}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:0.875rem;border-radius:16px;background:var(--ph);color:var(--ph-ink)}
 
 .section{padding-block:64px}
 .section.alt{background:var(--surface)}
-.section h2{font-size:clamp(28px,3.4vw,34px);font-weight:700;letter-spacing:-.01em}
+.section h2{font-size:clamp(1.875rem,3.6vw,2.375rem);font-weight:600;letter-spacing:-.01em}
 .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px}
 
 .facts{border-bottom:1px solid var(--line)}
 .facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding-block:28px}
-.fact b{display:block;font-family:var(--display);font-size:36px;font-weight:700;line-height:1.15}
-.fact span{color:var(--muted);font-size:15px}
+.fact b{display:block;font-family:var(--display);font-size:2.25rem;font-weight:700;line-height:1.15}
+.fact span{color:var(--muted);font-size:0.9375rem}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
 .card{background:var(--surface);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .section.alt .card{background:var(--bg)}
-.card h3{font-size:20px;font-weight:600}
+.card h3{font-size:1.25rem;font-weight:600}
 .card p{color:var(--muted)}
-.meta{font-size:14px;color:var(--muted);font-weight:500}
+.meta{font-size:0.875rem;color:var(--muted);font-weight:500}
 
 .topic{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-block:28px;border-top:1px solid var(--line)}
 .topic:first-of-type{border-top:0}
-.topic h2{font-size:24px;font-weight:600}
+.topic h2{font-size:1.5rem;font-weight:600}
 .topic p{max-width:72ch}
 
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
 .person{display:flex;gap:18px;align-items:flex-start;background:var(--surface);border-radius:16px;padding:24px;min-width:0}
-.avatar{flex:0 0 72px;height:72px;border-radius:999px;background:var(--ph);color:var(--ph-ink);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:20px}
+.avatar{flex:0 0 72px;height:72px;border-radius:999px;background:var(--ph);color:var(--ph-ink);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:1.25rem}
 .person .who{display:flex;flex-direction:column;gap:6px;min-width:0}
-.person h3{font-size:19px;font-weight:600}
-.person .role{font-size:14px;color:var(--link);font-weight:600}
-.person p{font-size:15px;color:var(--muted)}
-details.bio summary{cursor:pointer;color:var(--link);font-weight:600;font-size:15px;min-height:32px}
+.person h3{font-size:1.1875rem;font-weight:600}
+.person .role{font-size:0.875rem;color:var(--link);font-weight:600}
+.person p{font-size:0.9375rem;color:var(--muted)}
+details.bio summary{cursor:pointer;color:var(--link);font-weight:600;font-size:0.9375rem;min-height:32px}
 details.bio[open] summary{margin-bottom:6px}
 
 .pi{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
@@ -103,16 +109,16 @@ details.bio[open] summary{margin-bottom:6px}
 
 ol.pubs{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:14px}
 ol.pubs li{padding-left:4px;max-width:85ch}
-ol.pubs li::marker{color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+ol.pubs li::marker{color:var(--muted);font-variant-numeric:tabular-nums;font-size:0.875rem}
 .me{font-weight:700}
 .pub-title{font-weight:600}
-.key{font-size:15px;color:var(--muted)}
+.key{font-size:0.9375rem;color:var(--muted)}
 ul.rlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
 ul.rlist li{max-width:85ch;padding-left:16px;border-left:3px solid var(--line)}
-ul.rlist .finding{color:var(--muted);font-size:15px;margin-top:4px}
+ul.rlist .finding{color:var(--muted);font-size:0.9375rem;margin-top:4px}
 
 .table-box{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:0.9375rem}
 th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line)}
 th{font-family:var(--display);font-weight:600;background:var(--surface)}
 tr:last-child td{border-bottom:0}
@@ -134,15 +140,15 @@ td.date{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
 img.avatar{object-fit:cover;object-position:50% 20%;width:72px}
 figure.fig{margin:8px 0 0;display:flex;flex-direction:column;gap:8px;max-width:620px}
 figure.fig img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
-figure.fig figcaption{font-size:14px;color:var(--muted)}
+figure.fig figcaption{font-size:0.875rem;color:var(--muted)}
 figure.flow{margin:12px 0 0;display:flex;flex-direction:column;gap:12px;max-width:1000px}
 .flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:st}
 .flow li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;counter-increment:st;min-width:0}
 .flow li::before{content:counter(st);position:absolute;top:12px;right:14px;font:600 13px/1 var(--display);color:var(--muted)}
 .flow svg{width:100%;max-width:170px;height:auto;align-self:center;color:var(--link)}
-.flow b{font-family:var(--display);font-size:16px;font-weight:600}
-.flow li p{font-size:14px;color:var(--muted)}
-.flow figcaption{font-size:14px;color:var(--muted)}
+.flow b{font-family:var(--display);font-size:1rem;font-weight:600}
+.flow li p{font-size:0.875rem;color:var(--muted)}
+.flow figcaption{font-size:0.875rem;color:var(--muted)}
 .flow .accent{color:#E0A030}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:900px}
 .chapters{display:flex;flex-direction:column;gap:22px;margin:0;padding:0;list-style:none}
@@ -150,21 +156,21 @@ figure.flow{margin:12px 0 0;display:flex;flex-direction:column;gap:12px;max-widt
 .chapters img{flex:0 0 64px;width:64px;height:auto;border-radius:4px;border:1px solid var(--line)}
 .chapters div{min-width:0}
 ol.pubs li,ul.rlist li,.chapters div{overflow-wrap:anywhere}
-.quote{border-left:3px solid var(--accent);padding-left:20px;font-size:19px;max-width:70ch;color:var(--ink)}
+.quote{border-left:3px solid var(--accent);padding-left:20px;font-size:1.1875rem;max-width:70ch;color:var(--ink)}
 ul.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:10px}
 ul.alumni{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 24px;color:var(--muted)}
 ul.alumni b{color:var(--ink);font-weight:600}
-h3.grp{font-size:21px;font-weight:600;color:var(--ink)}
+h3.grp{font-size:1.3125rem;font-weight:600;color:var(--ink)}
 .logo-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:flex;align-items:center;justify-content:center}
 .logo-box img{width:100%;max-width:420px;height:auto}
-ul.team .ini{width:100%;aspect-ratio:1/1;border-radius:14px;background:var(--ph);color:var(--ph-ink);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:30px;margin-bottom:6px}
-.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--link);border:1px solid var(--link);border-radius:999px;padding:0 8px;white-space:nowrap}
-.src{font-size:14px;color:var(--muted)}
+ul.team .ini{width:100%;aspect-ratio:1/1;border-radius:14px;background:var(--ph);color:var(--ph-ink);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:1.875rem;margin-bottom:6px}
+.tag{display:inline-block;font-size:0.75rem;font-weight:600;color:var(--link);border:1px solid var(--link);border-radius:999px;padding:0 8px;white-space:nowrap}
+.src{font-size:0.875rem;color:var(--muted)}
 
-footer{background:var(--band);color:var(--band-muted);font-size:15px}
+footer{background:var(--band);color:var(--band-muted);font-size:0.9375rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;padding-block:40px}
 footer .col{display:flex;flex-direction:column;gap:4px}
-footer b{font-family:var(--display);font-size:20px;color:var(--band-ink)}
+footer b{font-family:var(--display);font-size:1.25rem;color:var(--band-ink)}
 footer a{color:var(--band-ink)} footer a:hover{color:var(--accent)}
 
 
@@ -172,31 +178,45 @@ footer a{color:var(--band-ink)} footer a:hover{color:var(--accent)}
 ul.team{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
 ul.team li{display:flex;flex-direction:column;gap:4px;min-width:0}
 ul.team img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 22%;border-radius:14px;background:var(--ph);margin-bottom:6px}
-ul.team b{font-family:var(--display);font-weight:600;font-size:16px}
-ul.team span{font-size:14px;color:var(--muted)}
+ul.team b{font-family:var(--display);font-weight:600;font-size:1rem}
+ul.team span{font-size:0.875rem;color:var(--muted)}
 .fact a{color:var(--link)}
+.context{border-bottom:1px solid var(--line)}
+.context .wrap{padding-block:22px}
+.context p{max-width:80ch;color:var(--muted);font-size:1rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 48px}
+.cols > div{display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:18px;border-top:2px solid var(--ink)}
+.cols h3{font-size:1.4375rem;font-weight:600}
+.cols p{color:var(--muted)}
+.cols > div > a{margin-top:auto;font-weight:600;font-size:0.9375rem}
+.cols.two{max-width:960px}
+.card.paper{gap:12px}
+.card.paper h3{font-size:1.1875rem;line-height:1.3;font-weight:600}
+.card.paper h3 a{color:var(--ink);text-decoration:none}
+.card.paper h3 a:hover{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.card.paper .journal{font-size:0.875rem;color:var(--ink);margin-top:auto}
 .card > a{margin-top:auto;font-weight:600}
 /* Interactive neuron hero */
 .neuron{flex:1 1 420px;min-width:0;margin:0;display:flex;flex-direction:column;gap:12px}
 .neuron-stage{position:relative;width:100%;aspect-ratio:5/4;max-width:100%;border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 55% 30%,#16303F 0%,#0B1822 70%);border:1px solid var(--band-line)}
 .neuron-stage canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}
-.neuron-tip{position:absolute;pointer-events:none;background:#F4FBFA;color:#0E1A24;font-size:13px;line-height:1.35;padding:6px 10px;border-radius:8px;max-width:220px;box-shadow:0 4px 14px rgba(0,0,0,.35);transform:translate(-50%,calc(-100% - 12px));opacity:0;transition:opacity .12s}
-.neuron-tip b{display:block;font-family:var(--display);font-size:13px}
-.neuron-hint{position:absolute;left:14px;top:12px;font-size:12px;color:#A9B8C4;letter-spacing:.02em}
+.neuron-tip{position:absolute;pointer-events:none;background:#F4FBFA;color:#0E1A24;font-size:0.8125rem;line-height:1.35;padding:6px 10px;border-radius:8px;max-width:220px;box-shadow:0 4px 14px rgba(0,0,0,.35);transform:translate(-50%,calc(-100% - 12px));opacity:0;transition:opacity .12s}
+.neuron-tip b{display:block;font-family:var(--display);font-size:0.8125rem}
+.neuron-hint{position:absolute;left:14px;top:12px;font-size:0.75rem;color:#A9B8C4;letter-spacing:.02em}
 .neuron-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .seg{display:inline-flex;border:1px solid var(--band-line);border-radius:999px;padding:3px}
-.seg button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:transparent;color:var(--band-nav);cursor:pointer}
+.seg button{font:inherit;font-size:0.875rem;font-weight:600;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:transparent;color:var(--band-nav);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-.btn-tissue{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--band-line);background:transparent;color:var(--band-ink);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.btn-tissue{font:inherit;font-size:0.875rem;font-weight:600;border:1px solid var(--band-line);background:transparent;color:var(--band-ink);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
 .btn-tissue:hover{border-color:var(--band-muted)}
-.neuron-cap{font-size:14px;color:var(--band-muted);min-height:3em;max-width:60ch}
+.neuron-cap{font-size:0.875rem;color:var(--band-muted);min-height:3em;max-width:60ch}
 .neuron-cap a{color:var(--accent)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--band-muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:0.8125rem;color:var(--band-muted)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:999px}
 
 .seg button[aria-current="step"]{background:var(--accent);color:var(--on-accent)}
-.zbtn{font:inherit;font-size:20px;font-weight:600;line-height:1;width:44px;height:44px;border:1px solid var(--band-line);background:transparent;color:var(--band-ink);border-radius:999px;cursor:pointer}
+.zbtn{font:inherit;font-size:1.25rem;font-weight:600;line-height:1;width:44px;height:44px;border:1px solid var(--band-line);background:transparent;color:var(--band-ink);border-radius:999px;cursor:pointer}
 .zbtn:disabled{opacity:.35;cursor:default}
 .neuron-hint{transition:opacity .3s;top:10px;left:10px;background:rgba(11,24,34,.78);padding:4px 10px;border-radius:999px;color:#C8D6E0}
 #neuron-seg[hidden],.legend-n[hidden]{display:none}
@@ -209,13 +229,13 @@ ul.team span{font-size:14px;color:var(--muted)}
 .pin.wip{background:rgba(14,26,36,.8);color:#F2B544;border:2px dashed #F2B544;animation:pinpulse 2.4s ease-in-out infinite}
 .pin[aria-expanded="true"]{outline:3px solid #FFFFFF;outline-offset:2px}
 @keyframes pinpulse{0%,100%{box-shadow:0 0 0 0 rgba(242,181,68,.45)}50%{box-shadow:0 0 0 9px rgba(242,181,68,0)}}
-.zoom-card{position:absolute;left:12px;right:12px;bottom:12px;background:#F4FBFA;color:#0E1A24;border-radius:12px;padding:12px 48px 14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:4px}
+.zoom-card{position:absolute;left:12px;right:12px;bottom:12px;background:#F4FBFA;color:#0E1A24;border-radius:12px;padding:12px 48px 14px 16px;box-shadow:0 8px 24px rgba(0,0,0,.4);font-size:0.875rem;line-height:1.45;display:flex;flex-direction:column;gap:4px}
 .zoom-card[hidden]{display:none}
-.zoom-card .ztag{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.zoom-card .ztag{font-size:0.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
 .zoom-card .ztag.pub{color:#0B6E66}.zoom-card .ztag.wip{color:#8A5A00}
-.zoom-card h3{font-size:16px}
+.zoom-card h3{font-size:1rem}
 .zoom-card a{color:#0B6E66;font-weight:600}
-.zoom-card .x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:transparent;font-size:22px;cursor:pointer;color:#0E1A24;border-radius:8px}
+.zoom-card .x{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;background:transparent;font-size:1.375rem;cursor:pointer;color:#0E1A24;border-radius:8px}
 .lg-pub{background:#5FD3C3}
 .lg-wip{border:2px dashed #F2B544}
 .legend-n{display:inline-flex;flex-wrap:wrap;gap:6px 16px}
@@ -250,7 +270,7 @@ ul.team span{font-size:14px;color:var(--muted)}
   <div class="band"><div class="wrap">
     <div class="hero">
       <div class="text">
-        <p class="eyebrow">Circular RNAs in human pain · UNM School of Medicine</p>
+        <p class="eyebrow">University of New Mexico School of Medicine</p>
         <h1>The hidden RNA layer of human pain</h1>
         <p class="lead">We study circular RNAs (circRNAs), a class of RNA that many standard sequencing methods miss, in human pain-sensing neurons. We mapped the circRNA landscape of human dorsal root ganglia and found that opioid exposure is associated with changes in them. Our goal is to add this hidden layer to the human pain atlas and turn it into new non-addictive treatments.</p>
         <div class="btns">
@@ -288,21 +308,18 @@ ul.team span{font-size:14px;color:var(--muted)}
     </div>
   </div></div>
 
-  <div class="facts"><div class="wrap">
-    <div class="fact"><b>43</b><span>circular RNAs changed in opioid-exposed human DRG (<a href="https://pubmed.ncbi.nlm.nih.gov/42152618/"><i>PAIN</i> 2026</a>, Editor's Choice)</span></div>
-    <div class="fact"><b><i>P2RY11</i></b><span>a morphine-induced receptor gene that mice and rats do not have (<a href="https://pubmed.ncbi.nlm.nih.gov/42645192/"><i>Cells</i> 2026</a>)</span></div>
-    <div class="fact"><b>1.5&times;</b><span>New Mexico's opioid overdose death rate compared with the U.S. (24.1 vs 16.0 per 100,000 in 2024, <a href="https://www.kff.org/mental-health/state-indicator/opioid-overdose-death-rates/">KFF</a>)</span></div>
+  <div class="context"><div class="wrap">
+    <p>Why it matters here: in 2024, New Mexico's opioid overdose death rate was 24.1 per 100,000 people, about 1.5 times the U.S. rate of 16.0 (<a href="https://www.kff.org/mental-health/state-indicator/opioid-overdose-death-rates/">KFF</a>).</p>
   </div></div>
 
   <div class="section"><div class="wrap stack" style="gap:28px">
     <div class="stack" style="gap:10px">
-      <p class="eyebrow" style="color:var(--link)">Our focus</p>
       <h2>The circular RNA layer of human pain</h2>
     </div>
-    <div class="cards">
-      <div class="card"><span class="meta">What they are</span><h3>Loops of RNA</h3><p>Circular RNAs form when a gene's RNA is spliced back onto itself. They are extraordinarily enriched in the mammalian brain and highly enriched in synapses.</p><a href="https://pubmed.ncbi.nlm.nih.gov/25921068/">Rybak-Wolf et al., <i>Mol Cell</i> 2015</a></div>
-      <div class="card"><span class="meta">Why they are missed</span><h3>Invisible to standard methods</h3><p>Human pain atlases were built to read linear RNAs with poly(A) tails, the RNAs that define cell types. CircRNAs lack a poly(A) tail, and in RNA sequencing they are distinguished from linear RNA only by reads spanning the back-splice junction, so these methods largely miss them.</p><a href="https://pubmed.ncbi.nlm.nih.gov/27739534/">Szabo and Salzman, <i>Nat Rev Genet</i> 2016</a></div>
-      <div class="card"><span class="meta">What we found</span><h3>Mapping human DRG</h3><p>Using total RNA sequencing of donor DRG, we characterized the circRNA landscape of human pain-sensing tissue and showed that opioid exposure is associated with lower overall abundance, including reduced circNTRK2.</p><a href="https://pubmed.ncbi.nlm.nih.gov/42152618/">Koch et al., <i>PAIN</i> 2026</a></div>
+    <div class="cols">
+      <div><h3>Loops of RNA</h3><p>Circular RNAs form when a gene's RNA is spliced back onto itself. They are extraordinarily enriched in the mammalian brain and highly enriched in synapses.</p><a href="https://pubmed.ncbi.nlm.nih.gov/25921068/">Rybak-Wolf et al., <i>Mol Cell</i> 2015</a></div>
+      <div><h3>Invisible to standard methods</h3><p>Human pain atlases were built to read linear RNAs with poly(A) tails, the RNAs that define cell types. CircRNAs lack a poly(A) tail, and in RNA sequencing they are distinguished from linear RNA only by reads spanning the back-splice junction, so these methods largely miss them.</p><a href="https://pubmed.ncbi.nlm.nih.gov/27739534/">Szabo and Salzman, <i>Nat Rev Genet</i> 2016</a></div>
+      <div><h3>Mapping human DRG</h3><p>Using total RNA sequencing of donor DRG, we characterized the circRNA landscape of human pain-sensing tissue and showed that opioid exposure is associated with lower overall abundance, including reduced circNTRK2.</p><a href="https://pubmed.ncbi.nlm.nih.gov/42152618/">Koch et al., <i>PAIN</i> 2026</a></div>
     </div>
     <p class="prose">Our goal is to add the circular RNA layer to the human pain atlas, cell type by cell type, and to test which circRNAs shape pain and the response to opioids. New to circRNAs? Start with our <a href="#resources">circRNA in pain resource</a>.</p>
   </div></div>
@@ -312,29 +329,29 @@ ul.team span{font-size:14px;color:var(--muted)}
       <h2>Why we study human neurons</h2>
       <p class="prose" style="color:var(--muted)">Many pain treatments that work in rodents have not worked in people. We work with dorsal root ganglia donated through New Mexico Donor Services and with human stem cell-derived neurons, so our findings start where patients are.</p>
     </div>
-    <div class="cards">
-      <div class="card"><span class="meta">Human-specific biology</span><h3>Some human pain genes are missing in mice</h3><p>Morphine strongly switches on <i>P2RY11</i> in human pain-sensing neurons. Mice and rats lack this gene, so rodent studies cannot detect it.</p><a href="https://pubmed.ncbi.nlm.nih.gov/42645192/">Read the paper</a></div>
-      <div class="card"><span class="meta">Individual differences</span><h3>People's nerve cells respond differently</h3><p>Neurons from different human donors responded differently to gabapentin, a common pain drug, and RNA sequencing of DRG from the more responsive donor pointed to the pathways involved.</p><a href="https://pubmed.ncbi.nlm.nih.gov/40657722/">Read the paper</a></div>
+    <div class="cols two">
+      <div><h3>Some human pain genes are missing in mice</h3><p>Morphine strongly switches on <i>P2RY11</i> in human pain-sensing neurons. Mice and rats lack this gene, so rodent studies cannot detect it.</p><a href="https://pubmed.ncbi.nlm.nih.gov/42645192/">Read the paper</a></div>
+      <div><h3>People's nerve cells respond differently</h3><p>Neurons from different human donors responded differently to gabapentin, a common pain drug, and RNA sequencing of DRG from the more responsive donor pointed to the pathways involved.</p><a href="https://pubmed.ncbi.nlm.nih.gov/40657722/">Read the paper</a></div>
     </div>
   </div></div>
 
   <div class="section"><div class="wrap stack" style="gap:28px">
     <div class="head-row"><h2>Latest papers</h2><a href="#publications">All publications</a></div>
     <div class="cards">
-      <article class="card">
-        <span class="meta">PAIN · 2026 · Editor's Choice</span>
+      <article class="card paper">
         <h3><a href="https://pubmed.ncbi.nlm.nih.gov/42152618/">Characterization of the circular RNA landscape of human dorsal root ganglia reveals a neurotrophin-related circRNA is modulated by opioid exposure</a></h3>
         <span class="meta">Koch MR, Demeter JB, Hochrein M, Alles SRA, Westlund KN, Ehsanian R, de la Peña JBI</span>
+        <span class="journal"><i>PAIN</i>, 2026. Editor's Choice.</span>
       </article>
-      <article class="card">
-        <span class="meta">Cells · 2026</span>
+      <article class="card paper">
         <h3><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13511635/">Opioid exposure induces the expression of the purinergic receptor P2RY11 in human nociceptors</a></h3>
         <span class="meta">Demeter JB, McNally SD, Koch MR, ... de la Peña JBI</span>
+        <span class="journal"><i>Cells</i>, 2026.</span>
       </article>
-      <article class="card">
-        <span class="meta">Molecular Pain · 2025</span>
+      <article class="card paper">
         <h3><a href="https://pubmed.ncbi.nlm.nih.gov/40657722/">Gabapentin's effect on human dorsal root ganglia: Donor-specific electrophysiological and transcriptomic profiles</a></h3>
         <span class="meta">Demeter JB, Zurek NA, Koch MR, ... de la Peña JBI</span>
+        <span class="journal"><i>Molecular Pain</i>, 2025.</span>
       </article>
     </div>
   </div></div>
@@ -342,36 +359,33 @@ ul.team span{font-size:14px;color:var(--muted)}
   <div class="section"><div class="wrap stack" style="gap:24px">
     <div class="head-row"><h2>Meet the team</h2><a href="#people">All people</a></div>
     <ul class="team">
-      <li><img src="img/pi.jpg" alt="" width="600" height="528"><b>June Bryan de la Peña</b><span>Principal Investigator</span></li>
+      <li><img src="img/pi_headshot.jpg" alt="" width="600" height="720"><b>June Bryan de la Peña</b><span>Principal Investigator</span></li>
       <li><img src="img/campomayor.jpg" alt="" width="400" height="600"><b>Bon Campomayor</b><span>Postdoctoral Fellow</span></li>
       <li><img src="img/demeter.jpg" alt="" width="512" height="600"><b>Jenna Demeter</b><span>Research Scientist</span></li>
       <li><img src="img/koch.jpg" alt="" width="403" height="600"><b>Maddy Koch</b><span>PhD Student</span></li>
       <li><img src="img/leyrita.jpg" alt="" width="480" height="600"><b>Quisha Leyrita</b><span>MS Student</span></li>
-      <li><div class="ini" aria-hidden="true">GF</div><b>Gianluca Fuggiti</b><span>Medical Student</span></li>
       <li><img src="img/madison.jpg" alt="" width="180" height="267" style="object-position:50% 48%"><b>Madison Hochrein</b><span>Medical Student</span></li>
       <li><img src="img/sean.jpg" alt="" width="180" height="267"><b>Sean McNally</b><span>Medical Student</span></li>
       <li><img src="img/swensen.jpg" alt="" width="480" height="600"><b>Gracie Swensen</b><span>Medical Student</span></li>
-      <li><div class="ini" aria-hidden="true">MB</div><b>Manuel Bustillos Lopez</b><span>Undergraduate</span></li>
-      <li><div class="ini" aria-hidden="true">IE</div><b>Ibrahim Eldenawi</b><span>Undergraduate</span></li>
       <li><img src="img/montoya.jpg" alt="" width="480" height="600"><b>Jeanette Montoya</b><span>Undergraduate</span></li>
     </ul>
   </div></div>
 
   <div class="section" style="padding-top:0"><div class="wrap stack">
-    <p class="eyebrow" style="color:var(--link)">Research philosophy</p>
+    <h2 style="font-size:1.625rem">Research philosophy</h2>
     <p class="quote">Research is the freedom of being able to ask questions, make hypotheses, test them, make mistakes, and solve problems along the way. It is not just about publishing papers or getting grants, which are also important, but having the ability to use creativity, follow clues, and work hard, hoping that one day what we have learned in the lab can positively impact the lives of those who are suffering from chronic conditions such as ongoing pain.</p>
   </div></div>
 
   <div class="section"><div class="wrap split">
     <div class="dark-box">
-      <h2 style="font-size:30px">Join us</h2>
+      <h2 style="font-size:1.875rem">Join us</h2>
       <p>We are recruiting graduate students, postdoctoral fellows, and undergraduates interested in RNA biology, human sensory neuroscience, and pain.</p>
       <a class="btn solid" href="#people">How to apply</a>
     </div>
     <div class="line-box">
       <img class="photo" src="img/pi_headshot.jpg" alt="Dr. June Bryan de la Peña" width="600" height="720">
       <div class="stack">
-        <h2 style="font-size:22px;font-weight:600">June Bryan I. de la Peña, MS, PhD</h2>
+        <h2 style="font-size:1.375rem;font-weight:600">June Bryan I. de la Peña, MS, PhD</h2>
         <p>Assistant Professor of Research, Department of Anesthesiology &amp; Critical Care Medicine</p>
         <p>Secondary appointment, Department of Neurosciences</p>
         <p>University of New Mexico School of Medicine</p>
@@ -386,7 +400,6 @@ ul.team span{font-size:14px;color:var(--muted)}
 <!-- RESEARCH -->
 <section id="research" data-view hidden>
   <div class="band"><div class="wrap stack">
-    <p class="eyebrow">Research</p>
     <h1>RNA regulation in human sensory neurons</h1>
     <p class="lead">We study how RNA regulation in human sensory neurons shapes chronic pain and the response to opioids. Most of what is known about pain biology comes from rodents, and some human pain pathways have no rodent counterpart. Thus, we work directly with human dorsal root ganglia (DRG) from organ donors and human stem cell-derived nociceptors, and we use mouse models to test mechanisms.</p>
   </div></div>
@@ -398,9 +411,9 @@ ul.team span{font-size:14px;color:var(--muted)}
       <figure class="flow" aria-labelledby="flow-cap">
         <ol>
           <li><svg viewBox="0 0 170 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 50 H44 M126 50 H166"/><ellipse cx="85" cy="50" rx="44" ry="30"/><g stroke-width="2"><circle cx="66" cy="42" r="7"/><circle cx="86" cy="36" r="7"/><circle cx="104" cy="46" r="7"/><circle cx="74" cy="62" r="7"/><circle cx="96" cy="64" r="7"/></g></svg><b>Human DRG</b><p>Dorsal root ganglia donated by organ donors, with and without opioid exposure.</p></li>
-          <li><svg viewBox="0 0 170 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 24 q10 -10 20 0 t20 0 t20 0 t20 0"/><text x="100" y="29" fill="currentColor" stroke="none" font-size="14" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="600">AAAA</text><path d="M14 50 q10 -10 20 0 t20 0 t20 0 t20 0"/><text x="100" y="55" fill="currentColor" stroke="none" font-size="14" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="600">AAAA</text><g class="accent" stroke="currentColor"><circle cx="58" cy="82" r="11"/><circle cx="96" cy="82" r="11"/></g></svg><b>Total RNA sequencing</b><p>Keeps RNAs that lack a poly(A) tail, including circRNAs, which poly(A)-based methods largely miss.</p></li>
+          <li><svg viewBox="0 0 170 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 24 q10 -10 20 0 t20 0 t20 0 t20 0"/><text x="100" y="29" fill="currentColor" stroke="none" font-size="14" font-family="Public Sans, Arial, sans-serif" font-weight="600">AAAA</text><path d="M14 50 q10 -10 20 0 t20 0 t20 0 t20 0"/><text x="100" y="55" fill="currentColor" stroke="none" font-size="14" font-family="Public Sans, Arial, sans-serif" font-weight="600">AAAA</text><g class="accent" stroke="currentColor"><circle cx="58" cy="82" r="11"/><circle cx="96" cy="82" r="11"/></g></svg><b>Total RNA sequencing</b><p>Keeps RNAs that lack a poly(A) tail, including circRNAs, which poly(A)-based methods largely miss.</p></li>
           <li><svg viewBox="0 0 170 100" aria-hidden="true" fill="none" stroke-linecap="round"><circle class="accent" stroke="currentColor" stroke-width="3" cx="85" cy="54" r="30"/><path stroke="currentColor" stroke-width="3" d="M85 18 V30"/><path stroke="currentColor" stroke-width="5" d="M58 14 Q85 2 112 14"/><path stroke="currentColor" stroke-width="2" d="M105 9 l8 5 l-9 3"/></svg><b>Back-splice junction</b><p>CircRNAs are identified by sequencing reads that span the back-splice junction, where the loop is closed.</p></li>
-          <li><svg viewBox="0 0 170 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="45" cy="50" r="34"/><circle cx="125" cy="50" r="34"/><g class="accent" stroke="currentColor" stroke-width="2"><circle cx="32" cy="38" r="5"/><circle cx="50" cy="32" r="5"/><circle cx="60" cy="50" r="5"/><circle cx="40" cy="58" r="5"/><circle cx="28" cy="52" r="5"/><circle cx="50" cy="68" r="5"/><circle cx="118" cy="40" r="5"/><circle cx="134" cy="60" r="5"/></g><text x="45" y="98" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="IBM Plex Sans, Arial, sans-serif">Control</text><text x="125" y="98" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="IBM Plex Sans, Arial, sans-serif">Opioid</text></svg><b>Opioid exposure</b><p>Associated with lower overall circRNA abundance and 43 differentially expressed circRNAs, including circNTRK2.</p></li>
+          <li><svg viewBox="0 0 170 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="45" cy="50" r="34"/><circle cx="125" cy="50" r="34"/><g class="accent" stroke="currentColor" stroke-width="2"><circle cx="32" cy="38" r="5"/><circle cx="50" cy="32" r="5"/><circle cx="60" cy="50" r="5"/><circle cx="40" cy="58" r="5"/><circle cx="28" cy="52" r="5"/><circle cx="50" cy="68" r="5"/><circle cx="118" cy="40" r="5"/><circle cx="134" cy="60" r="5"/></g><text x="45" y="98" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="Public Sans, Arial, sans-serif">Control</text><text x="125" y="98" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-family="Public Sans, Arial, sans-serif">Opioid</text></svg><b>Opioid exposure</b><p>Associated with lower overall circRNA abundance and 43 differentially expressed circRNAs, including circNTRK2.</p></li>
         </ol>
         <figcaption id="flow-cap">How we mapped circRNAs in human DRG. Illustration, not data, based on <a href="https://pubmed.ncbi.nlm.nih.gov/42152618/">Koch et al., <i>PAIN</i> 2026</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/27739534/">Szabo and Salzman, <i>Nat Rev Genet</i> 2016</a>.</figcaption>
       </figure>
@@ -439,7 +452,6 @@ ul.team span{font-size:14px;color:var(--muted)}
 <!-- PEOPLE -->
 <section id="people" data-view hidden>
   <div class="band"><div class="wrap stack">
-    <p class="eyebrow">People</p>
     <h1>The team</h1>
     <p class="lead">We are looking for motivated students and researchers who are passionate about neuroscience, molecular biology, and pain research.</p>
   </div></div>
@@ -448,7 +460,7 @@ ul.team span{font-size:14px;color:var(--muted)}
     <img class="photo" src="img/pi_headshot.jpg" alt="Dr. June Bryan de la Peña" width="600" height="720">
     <div class="stack prose">
       <div class="stack" style="gap:4px">
-        <h2 style="font-size:28px">June Bryan I. de la Peña, MS, PhD</h2>
+        <h2 style="font-size:1.75rem">June Bryan I. de la Peña, MS, PhD</h2>
         <p class="meta">Principal Investigator</p>
       </div>
       <p>Hello, I'm Bryan! My journey began in the humble town of Capoocan, Leyte in the Philippines. I'm a Registered Nurse, holding a Bachelor's degree in Nursing from Western Leyte College of Ormoc City. My fascination with the human body and its intricate workings led me to dedicate my career to helping others. It was during this time that I discovered my passion for research.</p>
@@ -456,7 +468,7 @@ ul.team span{font-size:14px;color:var(--muted)}
       <p>Today, I am an Assistant Professor of Research in the Department of Anesthesiology &amp; Critical Care Medicine, with a secondary appointment in the Department of Neurosciences, at the University of New Mexico School of Medicine, where I founded my lab in September 2023 as part of the Translational Pain Research Group. I also co-founded the New Mexico RNA Club, an RNA Society-accredited RNA Salon, and serve as a DOST Balik Scientist, returning to the Philippines to help build neuroscience research capacity.</p>
       <p>My research primarily focuses on unraveling the intricate molecular mechanisms underlying chronic pain and its associated disorders, including addiction, depression, and anxiety. My ultimate goal is to develop effective and non-addictive pain therapeutics. I'm deeply passionate about my research because I firmly believe it has the potential to make a significant impact on the lives of millions of individuals who suffer from chronic pain.</p>
       <div class="stack" style="gap:10px;padding-top:8px">
-        <h3 style="font-size:20px;font-weight:600">Service and leadership</h3>
+        <h3 style="font-size:1.25rem;font-weight:600">Service and leadership</h3>
         <ul class="plain">
           <li>Guest Editor (with Dr. Nikesh Kunder), <i>Cells</i> Special Issue <a href="https://www.mdpi.com/journal/cells/special_issues/55167h7jcx">"Mechanisms and Therapies in Chronic Pain"</a>. Submissions are open until November 15, 2026.</li>
           <li>Co-Chair, MOSAIC Committee, US Association for the Study of Pain (USASP)</li>
@@ -551,7 +563,7 @@ ul.team span{font-size:14px;color:var(--muted)}
     </div>
 
     <div class="stack" style="gap:14px;padding-top:12px">
-      <h2 style="font-size:26px">Alumni</h2>
+      <h2 style="font-size:1.625rem">Alumni</h2>
       <ul class="alumni">
         <li><b>Ericka Torres</b>, Summer Undergraduate Researcher</li>
         <li><b>Athena Amindyas</b>, Summer Undergraduate Researcher</li>
@@ -562,13 +574,13 @@ ul.team span{font-size:14px;color:var(--muted)}
 
   <div class="section"><div class="wrap split">
     <div class="dark-box">
-      <h2 style="font-size:28px">Join us in beautiful Albuquerque</h2>
+      <h2 style="font-size:1.75rem">Join us in beautiful Albuquerque</h2>
       <p>If you are interested in a position in this lab, email jdelapena@salud.unm.edu with your latest CV and a note explaining your background, what projects you might be interested in, and why you want to join the lab.</p>
       <p>We currently welcome applications from graduate students, postdoctoral fellows, and undergraduates. UNM undergraduates can also join through BIOM 410 research credit.</p>
-      <p style="font-size:14px">Equal Opportunity Employer</p>
+      <p style="font-size:0.875rem">Equal Opportunity Employer</p>
     </div>
     <div class="stack" style="padding:8px 0">
-      <h2 style="font-size:24px">Translational Pain Research Group at UNM</h2>
+      <h2 style="font-size:1.5rem">Translational Pain Research Group at UNM</h2>
       <ul class="plain">
         <li><a href="https://vivo.health.unm.edu/display/n19374">Dr. Karin Westlund High</a></li>
         <li><a href="https://hsc.unm.edu/directory/ehsanian-reza.html">Dr. Reza Ehsanian</a></li>
@@ -582,7 +594,6 @@ ul.team span{font-size:14px;color:var(--muted)}
 <!-- PUBLICATIONS -->
 <section id="publications" data-view hidden>
   <div class="band"><div class="wrap stack">
-    <p class="eyebrow">Publications</p>
     <h1>Papers, reviews, and chapters</h1>
     <p class="lead">Every entry below was checked against PubMed, or against <a href="https://scholar.google.com/citations?user=zfl74V8AAAAJ&amp;hl=en" style="color:var(--accent)">Google Scholar</a> for journals PubMed does not index. Last checked October 2026.</p>
   </div></div>
@@ -690,7 +701,6 @@ ul.team span{font-size:14px;color:var(--muted)}
 <!-- FUNDING -->
 <section id="funding" data-view hidden>
   <div class="band"><div class="wrap stack">
-    <p class="eyebrow">Funding</p>
     <h1>Support for our research</h1>
     <p class="lead">Our research is supported by the following sponsors. We are grateful to the organ donors and their families, and to New Mexico Donor Services, whose generosity makes our human tissue research possible.</p>
   </div></div>
@@ -715,7 +725,6 @@ ul.team span{font-size:14px;color:var(--muted)}
 <!-- NEWS -->
 <section id="news" data-view hidden>
   <div class="band"><div class="wrap stack">
-    <p class="eyebrow">News</p>
     <h1>Lab news</h1>
     <p class="lead">Milestones, papers, and events from the de la Peña Lab.</p>
   </div></div>
@@ -770,7 +779,6 @@ ul.team span{font-size:14px;color:var(--muted)}
 <!-- DATA & RESOURCES -->
 <section id="resources" data-view hidden>
   <div class="band"><div class="wrap stack">
-    <p class="eyebrow">circRNA in pain</p>
     <h1>A resource for circular RNA in pain research</h1>
     <p class="lead">A starting point for anyone studying circular RNAs (circRNAs) in pain: the basics, a curated reading list, methods notes, human reference datasets, and data from our lab.</p>
   </div></div>
@@ -787,12 +795,11 @@ ul.team span{font-size:14px;color:var(--muted)}
 
   <div class="section alt"><div class="wrap stack" style="gap:44px">
     <div class="stack" style="gap:10px">
-      <p class="eyebrow" style="color:var(--link)">Reading list</p>
       <h2>circRNAs and pain: key papers</h2>
       <p class="key prose">Curated by the lab and checked against PubMed in October 2026. Each summary restates the paper's own abstract. Newest first within each group. Know a paper we missed? <a href="mailto:jdelapena@salud.unm.edu?subject=circRNA%20reading%20list">Send it to us</a>.</p>
     </div>
     <div class="stack">
-      <h2 style="font-size:26px">Human tissue</h2>
+      <h2 style="font-size:1.625rem">Human tissue</h2>
       <p class="key prose">Studies that measured circRNAs in human samples.</p>
       <ul class="rlist">
 <li><p>Koch MR, Demeter JB, Hochrein M, Alles SRA, Westlund KN, Ehsanian R, <b class="me">de la Peña JBI</b>. <span class="pub-title">Characterization of the circular RNA landscape of human dorsal root ganglia reveals a neurotrophin-related circRNA is modulated by opioid exposure.</span> <i>Pain</i>. 2026;167(7):1615-1630. doi: <a href="https://doi.org/10.1097/j.pain.0000000000003987">10.1097/j.pain.0000000000003987</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/42152618/">42152618</a>.</p><p class="finding">Total RNA sequencing of human DRG from opioid-exposed donors and matched controls. Opioid exposure was associated with a global reduction in circRNA abundance and 43 differentially expressed circRNAs, including lower circNTRK2.</p></li>
@@ -801,7 +808,7 @@ ul.team span{font-size:14px;color:var(--muted)}
       </ul>
     </div>
     <div class="stack">
-      <h2 style="font-size:26px">Mechanisms in rodent models</h2>
+      <h2 style="font-size:1.625rem">Mechanisms in rodent models</h2>
       <p class="key prose">Rodent findings are hypotheses for human tissue, not conclusions about it.</p>
       <ul class="rlist">
 <li><p>Liu XD, Jin T, Tao Y, <i>et al.</i> <span class="pub-title">DHX9/DNA-tandem repeat-dependent downregulation of ciRNA-Fmn1 in the dorsal horn is required for neuropathic pain.</span> <i>Acta Pharmacol Sin</i>. 2023;44(9):1748-1767. doi: <a href="https://doi.org/10.1038/s41401-023-01082-x">10.1038/s41401-023-01082-x</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/37095197/">37095197</a>.</p><p class="finding">ciRNA-Fmn1 fell in spinal dorsal horn neurons after nerve injury. Blocking that decrease attenuated pain hypersensitivity in mice.</p></li>
@@ -811,7 +818,7 @@ ul.team span{font-size:14px;color:var(--muted)}
       </ul>
     </div>
     <div class="stack">
-      <h2 style="font-size:26px">Reviews</h2>
+      <h2 style="font-size:1.625rem">Reviews</h2>
       <p class="key prose">Broader overviews of non-coding RNAs in pain.</p>
       <ul class="rlist">
 <li><p>Zhang C, Gao R, Zhou R, Chen H, Liu C, Zhu T, Chen C. <span class="pub-title">The emerging power and promise of non-coding RNAs in chronic pain.</span> <i>Front Mol Neurosci</i>. 2022;15:1037929. doi: <a href="https://doi.org/10.3389/fnmol.2022.1037929">10.3389/fnmol.2022.1037929</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/36407760/">36407760</a>.</p><p class="finding">Review of miRNAs, circRNAs, and lncRNAs across neuropathic, inflammatory, and cancer pain, including candidate biomarkers.</p></li>
@@ -823,7 +830,7 @@ ul.team span{font-size:14px;color:var(--muted)}
 
   <div class="section"><div class="wrap stack" style="gap:44px">
     <div class="stack">
-      <h2 style="font-size:26px">Methods notes</h2>
+      <h2 style="font-size:1.625rem">Methods notes</h2>
       <p class="key prose">Papers we rely on when detecting and quantifying circRNAs.</p>
       <ul class="rlist">
 <li><p>Vromman M, Anckaert J, Bortoluzzi S, <i>et al.</i> <span class="pub-title">Large-scale benchmarking of circRNA detection tools reveals large differences in sensitivity but not in precision.</span> <i>Nat Methods</i>. 2023;20(8):1159-1169. doi: <a href="https://doi.org/10.1038/s41592-023-01944-6">10.1038/s41592-023-01944-6</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/37443337/">37443337</a>.</p><p class="finding">Sixteen detection tools were compared. Precision was high and similar across tools, but the number of circRNAs each tool predicted ranged from 1,372 to 58,032.</p></li>
@@ -834,7 +841,7 @@ ul.team span{font-size:14px;color:var(--muted)}
       </ul>
     </div>
     <div class="stack">
-      <h2 style="font-size:26px">Human DRG reference datasets</h2>
+      <h2 style="font-size:1.625rem">Human DRG reference datasets</h2>
       <p class="key prose">Public human DRG resources from other groups that circRNA data can be compared against.</p>
       <ul class="rlist">
 <li><p>Arendt-Tranholm A, Mwirigi JM, Price TJ. <span class="pub-title">RNA isoform expression landscape of the human dorsal root ganglion generated from long-read sequencing.</span> <i>Pain</i>. 2024;165(11):2468-2481. doi: <a href="https://doi.org/10.1097/j.pain.0000000000003255">10.1097/j.pain.0000000000003255</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/38809314/">38809314</a>.</p><p class="finding">Long-read sequencing of human DRG from 3 donors documented 19,547 validated isoforms of protein-coding genes.</p></li>
@@ -890,11 +897,11 @@ ul.team span{font-size:14px;color:var(--muted)}
   <div class="section"><div class="wrap split">
     <div class="stack">
       <div class="logo-box"><img src="img/rnasalon_lexogen.jpg" alt="RNA Society and Lexogen logos" width="775" height="338"></div>
-      <h2 style="font-size:24px">Our goals</h2>
+      <h2 style="font-size:1.5rem">Our goals</h2>
       <p>(1) Stimulate RNA research in New Mexico, (2) give students and postdocs opportunities to present and lead, (3) connect wet-lab, computational, clinical, and core groups, (4) introduce emerging RNA technologies, and (5) link New Mexico researchers with the RNA Society.</p>
     </div>
     <div class="stack">
-      <h2 style="font-size:24px">Who we are</h2>
+      <h2 style="font-size:1.5rem">Who we are</h2>
       <p><b>Co-founders and organizers:</b> June Bryan de la Peña and Arun Kumar Ganesan</p>
       <p><b>Senior advisors:</b> Viswanathan Palanisamy and Nora Perrone-Bizzozero</p>
       <p><b>Partner:</b> UNM HSC Analytical &amp; Translational Genomics Shared Resource</p>
@@ -904,7 +911,7 @@ ul.team span{font-size:14px;color:var(--muted)}
   <div class="section alt"><div class="wrap stack" style="gap:24px">
     <h2>Upcoming events</h2>
     <div class="card" style="max-width:820px">
-      <span class="meta">Friday, November 6, 2026 · 9:00 am to 4:00 pm · Cancer Research Facility, Room G25, UNM HSC</span>
+      <span class="meta">Friday, November 6, 2026, 9:00 am to 4:00 pm. Cancer Research Facility, Room G25, UNM HSC.</span>
       <h3>RNA Workshop: Advances in RNA Technologies for Functional Genomics Research</h3>
       <p>A hands-on workshop on current RNA methods, including bulk RNA-seq, single-cell and single-nucleus RNA-seq, spatial transcriptomics, RNA targeting and editing, and imaging. Sessions include a tour of the Analytical and Translational Genomics (ATG) Shared Resource, hands-on polysome fractionation and RNA isolation, and RT-qPCR setup and data analysis. Speakers and instructors: Dr. de la Peña, Dr. Viswanathan Palanisamy, Dr. Kel Cook, Dr. Aniruddha Das, and Dr. Arun Kumar Ganesan.</p>
       <p>Open to students, postdoctoral fellows, faculty, and research staff. No prior experience is required, and certificates of participation are provided. Space is limited.</p>
@@ -973,7 +980,7 @@ ul.team span{font-size:14px;color:var(--muted)}
   function stroke(pts,w,col){ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(var i=1;i<pts.length;i++)ctx.lineTo(pts[i].x,pts[i].y);ctx.lineWidth=w;ctx.strokeStyle=col;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}
   function ell(x,y,rx,ry,rot){ctx.beginPath();ctx.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),rot||0,0,6.283)}
   function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-  function label(txt,x,y,align,rot){ctx.save();ctx.font='600 12px "IBM Plex Sans", Arial, sans-serif';ctx.fillStyle=C.lbl;ctx.textAlign=align||'left';ctx.translate(x,y);if(rot)ctx.rotate(rot);ctx.fillText(txt,0,0);ctx.restore()}
+  function label(txt,x,y,align,rot){ctx.save();ctx.font='600 12px "Public Sans", Arial, sans-serif';ctx.fillStyle=C.lbl;ctx.textAlign=align||'left';ctx.translate(x,y);if(rot)ctx.rotate(rot);ctx.fillText(txt,0,0);ctx.restore()}
   function glowAt(x,y,r){ctx.save();ctx.globalAlpha=SA;var gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,0.95)');gr.addColorStop(1,'rgba(95,211,195,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();ctx.restore()}
 
   /* ---------- Geometry ---------- */
@@ -1008,7 +1015,7 @@ ul.team span{font-size:14px;color:var(--muted)}
   function scene(t){
     // spinal cord
     rr(cord.x,cord.y,cord.w,cord.h,0.05*W);ctx.fillStyle=C.fill;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=C.mem;ctx.stroke();
-    label('SKIN',0.03*W,0.62*H);label('DORSAL ROOT GANGLION',soma.x+soma.r*0.15,soma.y-soma.r-30);
+    label('SKIN',0.03*W,0.62*H);ctx.font='600 12px "Public Sans", Arial, sans-serif';var dl='DORSAL ROOT GANGLION',dw=ctx.measureText(dl).width;label(dl,Math.max(8,Math.min(soma.x+soma.r*0.15,cord.x-12-dw)),soma.y-soma.r-30);
     label('SPINAL CORD',0.955*W,0.78*H,'center',-Math.PI/2);
     var pe=path[0];ends.forEach(function(e){stroke([pe,{x:(pe.x+e.x)/2+4,y:(pe.y+e.y)/2},e],2,C.mem)});
     stroke(path,4,C.mem);stroke(stem,4,C.mem);
