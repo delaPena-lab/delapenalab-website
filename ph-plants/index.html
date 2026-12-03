@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Philippine Medicinal Plants, de la Peña Lab</title>
+<title>Neuropsychopharmacology of Philippine Medicinal Plants, de la Peña Lab</title>
 <meta name="description" content="Explore the evidence on mood, memory, pain, sleep, and seizures for the 90 medicinal plants in the PITAHC encyclopedia: photos, evidence tiers, traditional uses, 695 studies, and research gaps. Interactive companion to a systematic review in Pharmaceuticals (2026).">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://delapenalab.com/ph-plants/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Philippine Medicinal Plants, de la Peña Lab">
+<meta property="og:title" content="Neuropsychopharmacology of Philippine Medicinal Plants, de la Peña Lab">
 <meta property="og:description" content="Explore the evidence on mood, memory, pain, sleep, and seizures for the 90 medicinal plants in the PITAHC encyclopedia: photos, evidence tiers, traditional uses, 695 studies, and research gaps. Interactive companion to a systematic review in Pharmaceuticals (2026).">
 <meta property="og:url" content="https://delapenalab.com/ph-plants/">
 <meta property="og:image" content="https://delapenalab.com/img/og-plants.jpg">
@@ -1277,7 +1277,7 @@ var FLAGS = { scope: 'plants', full: false, cells2026: false, pain2026: false, p
 
   /* ---------- Overview ---------- */
   function phHome(){
-    setTitle('');
+    setTitle(''); document.title = 'Neuropsychopharmacology of Philippine Medicinal Plants, de la Peña Lab';
     var withEv = PH.species.filter(function(s){ return PH.repBy[s.name]; }).length, extracted = PH.species.filter(function(s){ return !s.counted; }).length;
     var tiers = { B:0, C:0, D:0, N:0 };
     PH.species.forEach(function(s){ PH.doms.forEach(function(d){ var t = s.tiers[d]; if (t) tiers[t.t]++; }); });
@@ -1288,8 +1288,9 @@ var FLAGS = { scope: 'plants', full: false, cells2026: false, pain2026: false, p
     var feat = ['Vitex negundo','Ocimum basilicum','Andrographis paniculata','Garcinia mangostana','Acorus calamus','Mentha villosa','Momordica charantia','Peperomia pellucida','Cymbopogon citratus','Piper nigrum','Blumea balsamifera','Centella asiatica']
       .map(function(n){ return PH.by[n]; }).filter(Boolean);
     app.innerHTML = '<div class="wrap"><header class="top"><h1>Philippine medicinal plants and the brain</h1>' +
-      '<p class="lede">An interactive companion to our systematic review of the ' + PH.species.length + ' plants in the encyclopedia of the Philippine Institute of Traditional and Alternative Health Care (PITAHC). See what animal and human studies report on mood, memory, pain, sleep, seizures, and more, how strong that evidence is, and where new research is needed.</p>' +
+      '<p class="lede">An interactive companion to our systematic review of the neuropsychopharmacological effects of the ' + PH.species.length + ' plants in the encyclopedia of the Philippine Institute of Traditional and Alternative Health Care (PITAHC). See what animal and human studies report on mood, memory, pain, sleep, seizures, and more, how strong that evidence is, and where new research is needed.</p>' +
       searchBox('pq', 'Search a plant, for example lagundi, sambong, or Vitex negundo', 'Search a plant by Filipino or scientific name') +
+      '<p class="examples">Read the article: <a href="Botanas_2026_Pharmaceuticals_19_1891.pdf">PDF</a> or the <a href="https://doi.org/10.3390/ph19121891">journal page</a>, <i>Pharmaceuticals</i> 2026 (open access).</p>' +
       '<p class="disc">This page summarizes published research and is not medical advice. Most findings come from animal studies. Talk to a doctor or pharmacist before using any herbal product, especially with other medicines, during pregnancy, or for children.</p></header>' +
       '<ul class="pgrid">' + feat.map(card).join('') + '</ul><p class="actions"><a class="btn ghost" href="#/plants">Browse all ' + PH.species.length + ' plants</a></p>' +
       '<dl class="kfacts row">' +
@@ -1445,7 +1446,7 @@ var FLAGS = { scope: 'plants', full: false, cells2026: false, pain2026: false, p
     box.innerHTML = '<div class="segbar" role="img" aria-label="' + parts.map(function(p, i){ return n[i] + ' ' + p[0].toLowerCase(); }).join(', ') + ' risk of bias">' + parts.map(function(p, i){ return '<div style="flex:' + n[i] + ';background:var(' + p[1] + ');color:#000">' + (n[i] > 2 ? n[i] : '') + '</div>'; }).join('') + '</div>';
     leg.innerHTML = parts.map(function(p, i){ return '<span><i style="background:var(' + p[1] + ')"></i>' + p[0] + ' <span class="num">(' + n[i] + ')</span></span>'; }).join('');
   }
-  function phCite(){ return '<div class="cite"><p><b>Source and license</b></p><p>' + PH_REF + '</p><p>All values come from the article and its Supplementary Tables, published open access under a <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license. Please cite the article if you use them. The full tables are on the <a href="https://doi.org/10.3390/ph19121891">article page</a>. Plant photos are from Wikimedia Commons; each plant page credits its photographer and license.</p></div>'; }
+  function phCite(){ return '<div class="cite"><p><b>Source and license</b></p><p>' + PH_REF + '</p><p>All values come from the article and its Supplementary Tables, published open access under a <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license. Please cite the article if you use them. Read the article as a <a href="Botanas_2026_Pharmaceuticals_19_1891.pdf">PDF</a> or on the <a href="https://doi.org/10.3390/ph19121891">journal page</a>, where the full supplementary tables are also available. Plant photos are from Wikimedia Commons; each plant page credits its photographer and license.</p></div>'; }
 
   /* ---------- All plants: photo grid or table ---------- */
   function plantsView(fam){
