@@ -1,0 +1,277 @@
+{
+"checked": "2026-10",
+"papers": [
+{
+"group": "human",
+"authors": "Koch MR, Demeter JB, Hochrein M, Alles SRA, Westlund KN, Ehsanian R, de la Peña JBI",
+"title": "Characterization of the circular RNA landscape of human dorsal root ganglia reveals a neurotrophin-related circRNA is modulated by opioid exposure.",
+"journal": "Pain",
+"ref": "2026;167(7):1615-1630",
+"year": 2026,
+"pmid": "42152618",
+"doi": "10.1097/j.pain.0000000000003987",
+"finding": "Total RNA sequencing of human DRG from opioid-exposed donors and matched controls. Opioid exposure was associated with a global reduction in circRNA abundance and 43 differentially expressed circRNAs, including lower circNTRK2.",
+"species": [
+"human"
+],
+"lab": true
+},
+{
+"group": "human",
+"authors": "Irie T, Shum R, Deni I, Hunkele A, Le Rouzic V, Xu J, Wilson R, Fischer GW, Pasternak GW, Pan YX",
+"title": "Identification of Abundant and Evolutionarily Conserved Opioid Receptor Circular RNAs in the Nervous System Modulated by Morphine.",
+"journal": "Mol Pharmacol",
+"ref": "2019;96(2):247-258",
+"year": 2019,
+"pmid": "31243060",
+"doi": "10.1124/mol.118.113977",
+"finding": "Opioid receptor circRNAs (circOprm1) were detected in rodent and human brain and spinal cord. Chronic morphine increased two of these circRNAs 1.5- to 1.6-fold relative to linear Oprm1 mRNA in mouse brain.",
+"species": [
+"human",
+"rodent"
+],
+"lab": false
+},
+{
+"group": "human",
+"authors": "Wang L, Luo T, Bao Z, Li Y, Bu W",
+"title": "Intrathecal circHIPK3 shRNA alleviates neuropathic pain in diabetic rats.",
+"journal": "Biochem Biophys Res Commun",
+"ref": "2018;505(3):644-650",
+"year": 2018,
+"pmid": "30286957",
+"doi": "10.1016/j.bbrc.2018.09.158",
+"finding": "circHIPK3 was highly abundant in serum from people with type 2 diabetes and neuropathic pain, and in DRG from diabetic rats. Silencing circHIPK3 alleviated neuropathic pain in the rats.",
+"species": [
+"human",
+"rodent"
+],
+"lab": false
+},
+{
+"group": "rodent",
+"authors": "Liu XD, Jin T, Tao Y, <i>et al.</i>",
+"title": "DHX9/DNA-tandem repeat-dependent downregulation of ciRNA-Fmn1 in the dorsal horn is required for neuropathic pain.",
+"journal": "Acta Pharmacol Sin",
+"ref": "2023;44(9):1748-1767",
+"year": 2023,
+"pmid": "37095197",
+"doi": "10.1038/s41401-023-01082-x",
+"finding": "ciRNA-Fmn1 fell in spinal dorsal horn neurons after nerve injury. Blocking that decrease attenuated pain hypersensitivity in mice.",
+"species": [
+"rodent"
+],
+"lab": false
+},
+{
+"group": "rodent",
+"authors": "Xiong W, Wei M, Zhang L, Wang J, Liu F, Wang Z",
+"title": "Chronic constriction injury-induced changes in circular RNA expression profiling of the dorsal root ganglion in a rat model of neuropathic pain.",
+"journal": "BMC Neurosci",
+"ref": "2022;23(1):64",
+"year": 2022,
+"pmid": "36376788",
+"doi": "10.1186/s12868-022-00745-5",
+"finding": "Sequencing of rat DRG after chronic constriction injury identified 374 differentially expressed circRNAs (290 up, 84 down).",
+"species": [
+"rodent"
+],
+"lab": false
+},
+{
+"group": "rodent",
+"authors": "Cai W, Zhang Y, Su Z",
+"title": "ciRS-7 targeting miR-135a-5p promotes neuropathic pain in CCI rats via inflammation and autophagy.",
+"journal": "Gene",
+"ref": "2020;736:144386",
+"year": 2020,
+"pmid": "31978512",
+"doi": "10.1016/j.gene.2020.144386",
+"finding": "ciRS-7 in the spinal dorsal horn tracked with neuropathic pain in rats and acted by sponging miR-135a-5p.",
+"species": [
+"rodent"
+],
+"lab": false
+},
+{
+"group": "rodent",
+"authors": "Zhang SB, Lin SY, Liu M, <i>et al.</i>",
+"title": "CircAnks1a in the spinal cord regulates hypersensitivity in a rodent model of neuropathic pain.",
+"journal": "Nat Commun",
+"ref": "2019;10(1):4119",
+"year": 2019,
+"pmid": "31511520",
+"doi": "10.1038/s41467-019-12049-0",
+"finding": "Nerve ligation increased circAnks1a in dorsal horn neurons. Knockdown attenuated pain-like behavior, and circAnks1a raised VEGFB through YBX1 and by sponging miR-324-3p.",
+"species": [
+"rodent"
+],
+"lab": false
+},
+{
+"group": "review",
+"authors": "Zhang C, Gao R, Zhou R, Chen H, Liu C, Zhu T, Chen C",
+"title": "The emerging power and promise of non-coding RNAs in chronic pain.",
+"journal": "Front Mol Neurosci",
+"ref": "2022;15:1037929",
+"year": 2022,
+"pmid": "36407760",
+"doi": "10.3389/fnmol.2022.1037929",
+"finding": "Review of miRNAs, circRNAs, and lncRNAs across neuropathic, inflammatory, and cancer pain, including candidate biomarkers.",
+"species": [],
+"lab": false
+},
+{
+"group": "review",
+"authors": "Jiang M, Wang Y, Wang J, Feng S, Wang X",
+"title": "The etiological roles of miRNAs, lncRNAs, and circRNAs in neuropathic pain: A narrative review.",
+"journal": "J Clin Lab Anal",
+"ref": "2022;36(8):e24592",
+"year": 2022,
+"pmid": "35808924",
+"doi": "10.1002/jcla.24592",
+"finding": "Narrative review of non-coding RNA changes reported in neuropathic pain, including circHIPK3, ciRS-7, and circAnks1a.",
+"species": [],
+"lab": false
+},
+{
+"group": "review",
+"authors": "Xu D, Ma X, Sun C, Han J, Zhou C, Chan MTV, Wu WKK",
+"title": "Emerging roles of circular RNAs in neuropathic pain.",
+"journal": "Cell Prolif",
+"ref": "2021;54(12):e13139",
+"year": 2021,
+"pmid": "34623006",
+"doi": "10.1111/cpr.13139",
+"finding": "Summarizes circRNA profiling studies in neuropathic pain and the mechanisms of specific circRNAs.",
+"species": [],
+"lab": false
+},
+{
+"group": "methods",
+"authors": "Vromman M, Anckaert J, Bortoluzzi S, <i>et al.</i>",
+"title": "Large-scale benchmarking of circRNA detection tools reveals large differences in sensitivity but not in precision.",
+"journal": "Nat Methods",
+"ref": "2023;20(8):1159-1169",
+"year": 2023,
+"pmid": "37443337",
+"doi": "10.1038/s41592-023-01944-6",
+"finding": "Sixteen detection tools were compared. Precision was high and similar across tools, but the number of circRNAs each tool predicted ranged from 1,372 to 58,032.",
+"species": [],
+"lab": false
+},
+{
+"group": "methods",
+"authors": "Zhang J, Chen S, Yang J, Zhao F",
+"title": "Accurate quantification of circular RNAs identifies extensive circular isoform switching events.",
+"journal": "Nat Commun",
+"ref": "2020;11(1):90",
+"year": 2020,
+"pmid": "31900416",
+"doi": "10.1038/s41467-019-13840-9",
+"finding": "CIRIquant quantifies circRNAs and corrects for RNase R treatment bias, with a built-in differential expression pipeline.",
+"species": [],
+"lab": false
+},
+{
+"group": "methods",
+"authors": "Xiao MS, Wilusz JE",
+"title": "An improved method for circular RNA purification using RNase R that efficiently removes linear RNAs containing G-quadruplexes or structured 3' ends.",
+"journal": "Nucleic Acids Res",
+"ref": "2019;47(16):8755-8769",
+"year": 2019,
+"pmid": "31269210",
+"doi": "10.1093/nar/gkz576",
+"finding": "Standard RNase R protocols can fail to digest more than 20% of highly expressed linear RNAs. Adding a poly(A) tail first and replacing K+ with Li+ in the buffer largely solve this.",
+"species": [],
+"lab": false
+},
+{
+"group": "methods",
+"authors": "Hansen TB",
+"title": "Improved circRNA Identification by Combining Prediction Algorithms.",
+"journal": "Front Cell Dev Biol",
+"ref": "2018;6:20",
+"year": 2018,
+"pmid": "29556495",
+"doi": "10.3389/fcell.2018.00020",
+"finding": "Compared 11 algorithms. Algorithm-specific false positives were resolved by keeping circRNAs called by two or more tools.",
+"species": [],
+"lab": false
+},
+{
+"group": "methods",
+"authors": "Szabo L, Salzman J",
+"title": "Detecting circular RNAs: bioinformatic and experimental challenges.",
+"journal": "Nat Rev Genet",
+"ref": "2016;17(11):679-692",
+"year": 2016,
+"pmid": "27739534",
+"doi": "10.1038/nrg.2016.114",
+"finding": "Review of the experimental and bioinformatic biases that complicate circRNA discovery, and statistical ways to address them.",
+"species": [],
+"lab": false
+},
+{
+"group": "reference",
+"authors": "Arendt-Tranholm A, Mwirigi JM, Price TJ",
+"title": "RNA isoform expression landscape of the human dorsal root ganglion generated from long-read sequencing.",
+"journal": "Pain",
+"ref": "2024;165(11):2468-2481",
+"year": 2024,
+"pmid": "38809314",
+"doi": "10.1097/j.pain.0000000000003255",
+"finding": "Long-read sequencing of human DRG from 3 donors documented 19,547 validated isoforms of protein-coding genes.",
+"species": [
+"human"
+],
+"lab": false
+},
+{
+"group": "reference",
+"authors": "Zeidler M, Tavares-Ferreira D, Brougher J, Price TJ, Kress M",
+"title": "NOCICEPTRA2.0 - A comprehensive ncRNA atlas of human native and iPSC-derived sensory neurons.",
+"journal": "iScience",
+"ref": "2023;26(12):108525",
+"year": 2023,
+"pmid": "38162030",
+"doi": "10.1016/j.isci.2023.108525",
+"finding": "A searchable database of small non-coding RNAs in human DRG and stem cell-derived sensory neurons.",
+"species": [
+"human"
+],
+"lab": false
+},
+{
+"group": "reference",
+"authors": "Tavares-Ferreira D, Shiers S, Ray PR, <i>et al.</i>",
+"title": "Spatial transcriptomics of dorsal root ganglia identifies molecular signatures of human nociceptors.",
+"journal": "Sci Transl Med",
+"ref": "2022;14(632):eabj8186",
+"year": 2022,
+"pmid": "35171654",
+"doi": "10.1126/scitranslmed.abj8186",
+"finding": "Spatial transcriptomics of DRG neurons from 8 organ donors defined 12 human sensory neuron clusters.",
+"species": [
+"human"
+],
+"lab": false
+},
+{
+"group": "reference",
+"authors": "Ray P, Torck A, Quigley L, <i>et al.</i>",
+"title": "Comparative transcriptome profiling of the human and mouse dorsal root ganglia: an RNA-seq-based resource for pain and sensory neuroscience research.",
+"journal": "Pain",
+"ref": "2018;159(7):1325-1345",
+"year": 2018,
+"pmid": "29561359",
+"doi": "10.1097/j.pain.0000000000001217",
+"finding": "RNA-seq of human DRG from organ donors compared with mouse DRG, released as an online searchable repository.",
+"species": [
+"human",
+"rodent"
+],
+"lab": false
+}
+]
+}
