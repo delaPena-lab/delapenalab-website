@@ -58,10 +58,10 @@ button{font-family:inherit}
 .nav .brand{color:#F5F5F7;font:600 1.0625rem/1 var(--display);letter-spacing:-0.02em;white-space:nowrap}
 .nav .brand:hover{color:#fff;text-decoration:none}
 .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
-.nav ul a{color:rgba(245,245,247,.8);font-size:.75rem;padding:16px 0}
+.nav ul a{color:rgba(245,245,247,.8);font-size:.75rem;white-space:nowrap;padding:16px 0}
 .nav ul a:hover,.nav ul a[aria-current="page"]{color:#fff;text-decoration:none}
 .nav .menu{display:none;background:none;border:0;color:#F5F5F7;font-size:.875rem;padding:12px 0;cursor:pointer}
-@media (max-width:900px){
+@media (max-width:1100px){
   .nav .menu{display:block}
   .nav ul{display:none;position:absolute;left:0;right:0;top:48px;flex-direction:column;gap:0;background:rgba(22,22,23,.97);padding:4px var(--gutter) 20px}
   .nav ul.open{display:flex}
@@ -373,6 +373,7 @@ table.evt td:nth-child(2){white-space:nowrap}
 .pc-m{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:.75rem;color:var(--muted)}
 .pc .pc-doh{position:absolute;top:8px;left:8px;background:var(--bg)}
 .pc-use{font-size:.75rem;color:var(--muted);line-height:1.4}
+@media (min-width:1000px){.pgrid.doh10{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .facts4 .src a[data-jump]{cursor:pointer}
 .dstrip{display:inline-flex;gap:2px;align-items:center}
 .dstrip > span{display:inline-flex;width:13px;height:13px;justify-content:center;align-items:center}
