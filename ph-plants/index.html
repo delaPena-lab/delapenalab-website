@@ -420,6 +420,7 @@ table.evt td:nth-child(2){white-space:nowrap}
 .th-i,.th .ph-none{width:64px;height:64px;object-fit:cover;border-radius:12px;display:block}
 .th-i{background:var(--surface)}
 .pdom{font-weight:600;margin-right:6px}
+.pdom .di{margin-right:5px}
 .dacc{border-top:1px solid var(--line);margin-top:16px;max-width:900px}
 .dacc details{border-bottom:1px solid var(--line);padding:12px 0}
 .dacc summary{cursor:pointer}
@@ -434,7 +435,40 @@ table.evt td:nth-child(2){white-space:nowrap}
 .pn small{display:block;color:var(--muted);font-size:.75rem}
 .pn-i,.pn .ph-none{width:56px;height:56px;object-fit:cover;border-radius:12px;flex:none}
 .pn-i{background:var(--surface)}
+.di{vertical-align:-4px;overflow:visible;flex:none}
+@media (prefers-reduced-motion: no-preference){
+  .di-anim .a-flip{transform-box:fill-box;transform-origin:center;animation:di-flip 7s ease-in-out infinite}
+  .di-anim .a-pulse{animation:di-pulse 2.8s ease-in-out infinite}
+  .di-anim .a-late{animation-delay:1.4s}
+  .di-anim .a-flash{transform-box:fill-box;transform-origin:center;animation:di-flash 2.2s ease-in-out infinite}
+  .di-anim .a-spark{animation:di-spark 2.2s ease-in-out infinite}
+  .di-anim .a-z1{animation:di-z 3.2s ease-in-out infinite}
+  .di-anim .a-z2{animation:di-z 3.2s ease-in-out 1.6s infinite}
+  .di-anim .a-leg1,.di-anim .a-leg2{transform-box:view-box;transform-origin:11.7px 14px;animation:di-swing 1.3s ease-in-out infinite alternate}
+  .di-anim .a-arm1,.di-anim .a-arm2{transform-box:view-box;transform-origin:12.5px 8.4px;animation:di-swing 1.3s ease-in-out infinite alternate}
+  .di-anim .a-leg2,.di-anim .a-arm1{animation-direction:alternate-reverse}
+  .di-anim .a-draw{stroke-dasharray:1;animation:di-draw 3.4s ease-in-out infinite}
+  .di-anim .a-tilt{transform-box:view-box;transform-origin:17.5px 21px;animation:di-tilt 3.6s ease-in-out infinite}
+}
+.di .a-leg1{transform-box:view-box;transform-origin:11.7px 14px;transform:rotate(24deg)}
+.di .a-leg2{transform-box:view-box;transform-origin:11.7px 14px;transform:rotate(-24deg)}
+.di .a-arm1{transform-box:view-box;transform-origin:12.5px 8.4px;transform:rotate(-30deg)}
+.di .a-arm2{transform-box:view-box;transform-origin:12.5px 8.4px;transform:rotate(30deg)}
+@keyframes di-flip{0%,38%{transform:scaleY(1)}50%,88%{transform:scaleY(-1)}100%{transform:scaleY(1)}}
+@keyframes di-pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes di-flash{0%,100%{transform:scale(1);opacity:1}45%{transform:scale(1)}55%{transform:scale(1.14);opacity:.55}70%{transform:scale(1);opacity:1}}
+@keyframes di-spark{0%,45%,100%{opacity:0}58%{opacity:.9}80%{opacity:0}}
+@keyframes di-z{0%{opacity:0;transform:translateY(2.5px)}35%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-2.5px)}}
+@keyframes di-swing{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
+@keyframes di-draw{0%{stroke-dashoffset:1}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes di-tilt{0%,100%{transform:rotate(0)}40%{transform:rotate(-9deg)}70%{transform:rotate(4deg)}}
 svg .colh,svg .barp{cursor:pointer}
+svg .colh{-webkit-user-select:none;user-select:none;color:var(--ink)}
+svg .colh.on{color:var(--accent)}
+svg .colh:hover{color:var(--link)}
+table.evt th[scope=row] .di,.pdom .di,.domlist .di{margin-right:8px;color:var(--muted)}
+table.plt th.c .di{display:block;margin:0 auto 4px;color:var(--ink)}
+.domlist{list-style:none;padding-left:0}
 svg .colh:hover text,svg .barp:hover text.lb{fill:var(--link)}
 svg .colh:focus-visible,svg .barp:focus-visible{outline:2px solid var(--accent)}
 .revs li{font-size:.9375rem}
@@ -1251,6 +1285,16 @@ var FLAGS = { scope: 'plants', full: false, cells2026: false, pain2026: false, p
   }
   function glyph(t, size){ return '<svg class="tg" viewBox="-9 -9 18 18" width="' + (size || 16) + '" height="' + (size || 16) + '" aria-hidden="true">' + glyphSVG(t) + '</svg>'; }
   function tierLegend(){ return ['B','C','D','N'].map(function(t){ return '<span>' + glyph(t, 14) + TIER_TXT[t] + '</span>'; }).join('') + '<span><i class="ring-doh"></i>Traditional use in the Philippines</span>'; }
+  /* Domain icons: 24 x 24 line icons, drawn for this page. Classes starting with a- move on the evidence map only. */
+  var DICON = {
+    ANX:'<circle cx="12" cy="12" r="9"/><path d="M8.6 9.8h.01M15.4 9.8h.01" stroke-width="2.6"/><path class="a-flip" d="M8.4 16.2q3.6-3.2 7.2 0"/>',
+    COG:'<path d="M12 5.4c-1-1.7-3.7-2-5-.5-2.1.1-3.4 2.1-2.8 3.9-1.4 1.3-1.3 3.5.1 4.7-.3 2 1.3 3.6 3.2 3.4 1 1.5 3.4 1.6 4.5.2"/><path d="M12 5.4c1-1.7 3.7-2 5-.5 2.1.1 3.4 2.1 2.8 3.9 1.4 1.3 1.3 3.5-.1 4.7.3 2-1.3 3.6-3.2 3.4-1 1.5-3.4 1.6-4.5.2"/><path d="M12 5.4v11.7"/><path class="a-pulse" d="M8.3 9.4c1.1 0 1.9.7 2 1.7M8 13.6c.9-.5 1.9-.3 2.4.4"/><path class="a-pulse a-late" d="M15.7 9.4c-1.1 0-1.9.7-2 1.7M16 13.6c-.9-.5-1.9-.3-2.4.4"/><path d="M12 20.2v1.6" opacity=".55"/>',
+    PAIN:'<path class="a-flash" d="M13.2 2.6 5.6 13.4h5.1l-1.6 8 8.3-11.6h-5.3z"/><path class="a-spark" d="M19.2 4.2l1.6-1.4M20.6 7.6h2M4.8 19.8l-1.6 1.4M3.4 16.4h-2" opacity=".6"/>',
+    SLEEP:'<path d="M18.6 14.6A8 8 0 1 1 9.4 5.4a6.4 6.4 0 0 0 9.2 9.2z"/><path class="a-z1" d="M14.6 3.4h3.2l-3.2 3.6h3.2"/><path class="a-z2" d="M19.4 8.2h2.2l-2.2 2.5h2.2" stroke-width="1.4"/>',
+    MOTOR:'<circle cx="12.6" cy="4.3" r="2.1"/><path d="M12.6 7.4l-.9 6.6"/><path class="a-arm1" d="M12.5 8.4v4.9"/><path class="a-arm2" d="M12.5 8.4v4.9"/><path class="a-leg1" d="M11.7 14v7"/><path class="a-leg2" d="M11.7 14v7"/>',
+    SEIZ:'<path class="a-draw" pathLength="1" d="M1.4 12.6h2.3l1.2-3.6 1.8 7.4L8.6 6l2 12.6 1.9-14.4 2 13.4 1.8-9.4 1.4 4.4h3.9"/>',
+    SUB:'<path d="M6.9 2.8h2.9v3.3l1.6 2.3V20a1.1 1.1 0 0 1-1.1 1.1H6.4A1.1 1.1 0 0 1 5.3 20V8.4l1.6-2.3z"/><path d="M5.3 12.4h6.1" opacity=".55"/><g class="a-tilt"><path d="M14.4 9.8h6.2c0 3.2-1.1 5.4-3.1 5.4s-3.1-2.2-3.1-5.4z"/><path d="M17.5 15.2v5.6M15.6 21.1h3.8"/><path d="M14.9 12.4h5.2" opacity=".55"/></g>' };
+  function domIcon(d, size, cls){ return '<svg class="di ' + (cls || '') + '" viewBox="0 0 24 24" width="' + (size || 18) + '" height="' + (size || 18) + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + DICON[d] + '</svg>'; }
   function hasTrad(s, d){ return s.trad.some(function(u){ return u.d === d; }); }
   function domStrip(s){
     if (s.counted) return '<span class="muted">Counted only</span>';
@@ -1362,12 +1406,13 @@ var FLAGS = { scope: 'plants', full: false, cells2026: false, pain2026: false, p
   }
   /* Evidence map: plants by domain, tier glyphs, traditional-use rings; domain names sort the map */
   function evMap(box, L, sort, onSort){
-    var W = 1000, L0 = 290, cw = (W - L0 - 8) / PH.doms.length, rh = 26, HH = 48, H = HH + rh * L.length + 6;
+    var W = 1000, L0 = 290, cw = (W - L0 - 8) / PH.doms.length, rh = 26, HH = 84, H = HH + rh * L.length + 6;
     var s = svgRoot(box, W, H, 'Evidence map of ' + L.length + ' plants across seven domains. Each plant page lists the same information.');
     PH.doms.forEach(function(d, j){
-      var x = L0 + cw * (j + .5), w = PHD[d][0].split(' & '), on = sort === 'dom:' + d, g = el('g', { class:'colh', tabindex:0, role:'button', 'aria-label':'Sort by ' + PHD[d][0] }, s);
-      txt(g, x, w.length > 1 ? 18 : 30, w[0] + (w.length > 1 ? ' &' : ''), on ? 'lbb' : 'lb', 'middle'); if (w.length > 1) txt(g, x, 34, w[1], on ? 'lbb' : 'lb', 'middle');
-      if (on) el('line', { x1:x - 24, x2:x + 24, y1:41, y2:41, stroke:'var(--ink)', 'stroke-width':2 }, g);
+      var x = L0 + cw * (j + .5), w = PHD[d][0].split(' & '), on = sort === 'dom:' + d, g = el('g', { class:'colh' + (on ? ' on' : ''), tabindex:0, role:'button', 'aria-label':'Sort by ' + PHD[d][0] }, s);
+      g.insertAdjacentHTML('beforeend', '<svg class="di di-anim" x="' + (x - 14) + '" y="4" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + DICON[d] + '</svg>');
+      txt(g, x, w.length > 1 ? 50 : 58, w[0] + (w.length > 1 ? ' &' : ''), on ? 'lbb' : 'lb', 'middle'); if (w.length > 1) txt(g, x, 66, w[1], on ? 'lbb' : 'lb', 'middle');
+      if (on) el('line', { x1:x - 24, x2:x + 24, y1:75, y2:75, stroke:'var(--accent)', 'stroke-width':2 }, g);
       el('rect', { x:x - cw / 2, y:0, width:cw, height:HH - 4, fill:'transparent' }, g);
       g.addEventListener('click', function(){ onSort(d); }); g.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); onSort(d); } });
     });
@@ -1474,7 +1519,7 @@ var FLAGS = { scope: 'plants', full: false, cells2026: false, pain2026: false, p
       if (!L.length){ box.innerHTML = '<p class="empty">No plant matches. Clear the search or a filter.</p>'; return; }
       if (st.view === 'grid'){ box.innerHTML = '<ul class="pgrid">' + L.map(card).join('') + '</ul>'; return; }
       function th(k, t, cls){ return '<th scope="col" class="' + (cls || '') + '"' + (st.sort === k ? ' aria-sort="' + (st.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '><button type="button" data-s="' + k + '">' + t + '</button></th>'; }
-      box.innerHTML = '<div class="dp-scroll"><table class="res tight plt"><thead><tr>' + th('name', 'Plant') + th('family', 'Family') + th('reports', 'Reports', 'r') + PH.doms.map(function(d){ return '<th scope="col" class="c" title="' + PHD[d][0] + '">' + PHD[d][0].split(' ')[0].replace('Substance', 'Substance use') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      box.innerHTML = '<div class="dp-scroll"><table class="res tight plt"><thead><tr>' + th('name', 'Plant') + th('family', 'Family') + th('reports', 'Reports', 'r') + PH.doms.map(function(d){ return '<th scope="col" class="c" title="' + PHD[d][0] + '">' + domIcon(d, 20) + PHD[d][0].split(' ')[0].replace('Substance', 'Substance use') + '</th>'; }).join('') + '</tr></thead><tbody>' +
         L.map(function(s){ return '<tr data-href="#/plant/' + slug(s.name) + '"><td class="id">' + pLink(s) + (s.doh ? ' <span class="tag doh">DOH</span>' : '') + (s.local ? '<small><i>' + esc(s.name) + '</i></small>' : '') + '</td><td>' + esc(s.family) + '</td><td class="r num">' + (s.counted ? '<span class="muted" title="Counted, not extracted">' + (s.cnt ? s.cnt.total : '') + '*</span>' : s.nrep) + '</td>' +
           PH.doms.map(function(d){ var t = s.tiers[d]; return '<td class="c' + (hasTrad(s, d) ? ' tu' : '') + '">' + (t ? glyph(t.t) : '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
         '<p class="note">* Studied too widely to extract in this review: the number is records counted by design and domain, not reviewed reports. A ring marks a domain with a traditional use in the Philippines.</p>';
@@ -1534,7 +1579,7 @@ var FLAGS = { scope: 'plants', full: false, cells2026: false, pain2026: false, p
     if (reps.length){
       h += '<section class="block" aria-labelledby="pe-h"><h2 id="pe-h">Evidence by domain</h2><p class="note">' + plural(s.nrep, 'report') + ' in total. Tiers follow the review&rsquo;s rules (see <a href="#/about">About</a>).</p><div class="dp-scroll"><table class="res tight evt"><thead><tr><th scope="col">Domain</th><th scope="col">Evidence</th><th scope="col" class="r">Animal reports positive</th><th scope="col" class="r">Randomized trials positive</th><th scope="col">Traditional use in the Philippines</th></tr></thead><tbody>' +
         PH.doms.map(function(d){ var t = s.tiers[d], tu = s.trad.filter(function(u){ return u.d === d; })[0];
-          return '<tr><th scope="row">' + PHD[d][0] + '</th><td>' + (t ? glyph(t.t) + ' ' + TIER_TXT[t.t] : '<span class="muted">No report</span>') + '</td><td class="r num">' + (t && t.an ? t.anp + ' of ' + t.an + ' <small class="muted">(' + plural(t.teams, 'team') + ')</small>' : '–') + '</td><td class="r num">' + (t && t.rct ? t.rctp + ' of ' + t.rct : '–') + '</td><td>' + (tu ? esc(tu.use) : '<span class="muted">–</span>') + '</td></tr>'; }).join('') +
+          return '<tr><th scope="row">' + domIcon(d, 18) + PHD[d][0] + '</th><td>' + (t ? glyph(t.t) + ' ' + TIER_TXT[t.t] : '<span class="muted">No report</span>') + '</td><td class="r num">' + (t && t.an ? t.anp + ' of ' + t.an + ' <small class="muted">(' + plural(t.teams, 'team') + ')</small>' : '–') + '</td><td class="r num">' + (t && t.rct ? t.rctp + ' of ' + t.rct : '–') + '</td><td>' + (tu ? esc(tu.use) : '<span class="muted">–</span>') + '</td></tr>'; }).join('') +
         '</tbody></table></div></section>';
       var pts = points(s, reps);
       if (pts.length) h += '<section class="block" aria-labelledby="pp-h"><h2 id="pp-h">Where the evidence points</h2><p class="note">What the tiers and the traditional record suggest for new research on this plant.</p><ul class="pts">' + pts.map(function(p){ return '<li class="pt-' + p[0] + '">' + p[1] + '</li>'; }).join('') + '</ul></section>';
@@ -1632,7 +1677,7 @@ var FLAGS = { scope: 'plants', full: false, cells2026: false, pain2026: false, p
   function pairRow(s, d, extra){
     var t = s.tiers[d], tu = s.trad.filter(function(u){ return u.d === d; })[0];
     return '<li>' + thumb(s) + '<div><p><a href="#/plant/' + slug(s.name) + '"><b>' + esc(s.local || s.name) + '</b></a> <i class="muted">' + esc(s.name) + '</i></p>' +
-      '<p class="small"><span class="pdom">' + PHD[d][0] + '</span> ' + (t ? glyph(t.t, 13) + ' ' + TIER_TXT[t.t] + (t.an ? (t.anp ? ', ' + t.anp + ' of ' + t.an + ' animal reports positive (' + plural(t.teams, 'team') + ')' : ', ' + plural(t.an, 'animal report') + ', none positive') : '') : '<span class="muted">Never tested</span>') + '</p>' +
+      '<p class="small"><span class="pdom">' + domIcon(d, 15) + PHD[d][0] + '</span> ' + (t ? glyph(t.t, 13) + ' ' + TIER_TXT[t.t] + (t.an ? (t.anp ? ', ' + t.anp + ' of ' + t.an + ' animal reports positive (' + plural(t.teams, 'team') + ')' : ', ' + plural(t.an, 'animal report') + ', none positive') : '') : '<span class="muted">Never tested</span>') + '</p>' +
       (tu ? '<p class="small muted">Traditional use: ' + esc(tu.use) + '</p>' : '') + (extra || '') + '</div></li>';
   }
   function gapsView(){
@@ -1792,7 +1837,7 @@ var FLAGS = { scope: 'plants', full: false, cells2026: false, pain2026: false, p
     var nImg = PH.species.filter(function(s){ return s.img; }).length;
     app.innerHTML = '<div class="wrap"><header class="top"><h1>About this resource</h1><p class="lede">An interactive version of our systematic review, built so that researchers, students, and health workers in the Philippines can explore the evidence plant by plant.</p></header><div class="prose">' +
       '<h2>What the review did</h2><p>We searched PubMed, Europe PMC, and Embase (up to November 2026) for animal and human studies of single-plant preparations of the 90 species listed by PITAHC that measured a behavioral outcome. Seven high-volume species (ginger, turmeric, Centella, garlic, coconut, betel nut, and moringa) were counted but not extracted; the other 83 were extracted in full. Screening and extraction were semi-automated, performed in duplicate, and verified by the authors. Risk of bias was assessed with SYRCLE items for animal studies and RoB 2 for randomized trials.</p>' +
-      '<h2>The seven domains</h2><ul>' + PH.doms.map(function(d){ return '<li>' + PHD[d][0] + '</li>'; }).join('') + '</ul><p>The seventh domain was synthesized separately, and neurotoxic signs were treated as safety findings rather than therapeutic evidence.</p>' +
+      '<h2>The seven domains</h2><ul class="domlist">' + PH.doms.map(function(d){ return '<li>' + domIcon(d, 20) + PHD[d][0] + '</li>'; }).join('') + '</ul><p>The seventh domain was synthesized separately, and neurotoxic signs were treated as safety findings rather than therapeutic evidence.</p>' +
       '<h2>How the evidence was graded</h2><ul><li><b>Tier A</b> required at least two randomized trials with a positive main outcome that were not at high risk of bias, making up at least two-thirds of the trials, together with supporting animal evidence. No plant reached tier A.</li>' +
       '<li>' + glyph('B', 14) + ' <b>Tier B</b> required at least one such trial and positive animal results from at least two independent research teams.</li>' +
       '<li>' + glyph('C', 14) + ' <b>Tier C</b> required positive animal results from at least three independent teams, or tier B evidence whose positive trials were all at high risk of bias.</li>' +
