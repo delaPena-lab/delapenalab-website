@@ -831,7 +831,7 @@ var FLAGS = { scope: 'plants', full: false, cells2026: false, pain2026: false, p
     var full = false;
     if (full) return;
     setTitle('Datasets');
-    app.innerHTML = '<div class="wrap"><header class="top"><h1>Datasets</h1><p class="lede">circRNA data and tools from our published work on human dorsal root ganglia. Interactive datasets hold summary statistics from each paper&rsquo;s published supplement. We do not post values for individual donors.</p></header>' + datasetList() +
+    app.innerHTML = '<div class="wrap"><header class="top"><h1>Datasets</h1><p class="lede">circRNA data and tools from our published work on human dorsal root ganglia. Interactive datasets hold summary statistics from each paper&rsquo;s published supplement. They hold no values for individual donors.</p></header>' + datasetList() +
       '<p class="note" style="margin-top:28px">Data from our other published studies, such as the morphine time course in human nociceptors, are under <a href="' + TOOLS_URL + '">Data &amp; Tools</a>.</p></div>';
   }
 
@@ -1234,9 +1234,10 @@ var FLAGS = { scope: 'plants', full: false, cells2026: false, pain2026: false, p
   function aboutView(arg){
     setTitle('About');
     var h = '<div class="wrap"><header class="top"><h1>About</h1><p class="lede">These pages come from the de la Peña Lab in the Department of Anesthesiology &amp; Critical Care Medicine at the University of New Mexico School of Medicine.</p></header><div class="prose">';
+    var PRIV_FIG = '';
     h += '<h2>What we post, and what we do not</h2><ul>' +
       '<li><b>Published results only.</b> Interactive datasets come from papers that are peer reviewed or posted as preprints. Work under review stays off these pages until it is public.</li>' +
-      '<li><b>Summary statistics only.</b> We post group-level results such as fold changes, P values, and distributions across donors. We do not post values for individual donors, donor traits, or anything that could identify a donor.</li>' +
+      '<li><b>Summary statistics only.</b> Our data tables and interactive charts hold group-level results such as fold changes, P values, and distributions across donors. They hold no donor identifiers, no values for individual donors, and no donor traits.' + PRIV_FIG + '</li>' +
       '<li><b>Raw data by agreement.</b> Raw sequencing data from human tissue are available to qualified researchers under a data transfer agreement while repository submission is in progress.</li>' +
       '<li><b>Sources named on every page.</b> Each dataset names its paper, the supplemental tables it came from, and the cutoffs the paper used.</li></ul>' +
       '<h2>Licenses and citation</h2><p>' + (FLAGS.scope === 'tools' ? 'Data from the <i>Cells</i> 2026 paper are reused under its CC BY 4.0 license. ' : 'The circRNA results come from the supplemental data of our own paper, Koch et al., <i>PAIN</i> 2026. ') + 'If you use any dataset from these pages, please cite the paper named on its page.' + (FLAGS.scope === 'circ' ? ' The reading list summaries are ours; the papers belong to their authors and publishers.' : '') + '</p>' +

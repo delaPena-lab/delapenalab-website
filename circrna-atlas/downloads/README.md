@@ -69,7 +69,7 @@ author on reasonable request.
 
 ## Rodent and culture comparison
 
-Mouse (C57BL/6, 15 animals) and rat (Sprague-Dawley, 10 animals) DRG total RNA-seq and primary cultures of human DRG
+Mouse (C57BL/6, 15 libraries) and rat (Sprague-Dawley, 10 libraries) DRG total RNA-seq and primary cultures of human DRG
 neurons (GSE300240, 6 samples) were processed with the same pipeline, thresholds and consensus rules. A junction is
 shared when both ends match a human junction within 10 nt after liftover. Per-circRNA values in these files use the
 full cohorts. The paper's headline numbers use equal sample numbers (10 per species, or 6 tissue donors against the 6

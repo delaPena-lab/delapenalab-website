@@ -21,8 +21,8 @@ circRNA_catalog.csv,on_xenium_panel,The Xenium panel carried a junction-spanning
 circRNA_catalog.csv,xenium_probe,Name of the junction-spanning Xenium probe; blank if none,,
 circRNA_catalog.csv,xenium_probe_passed_qc,Probe passed Xenium QC (total counts > 1.5x the negative-control background); only these appear in circRNA_celltype_xenium.csv,,TRUE; FALSE
 circRNA_catalog.csv,validated,"Fully validated in the paper (RNase R RT-qPCR, divergent-primer RT-PCR product of the expected size that survives RNase R, and Sanger sequencing across the junction); blank otherwise. Seven circRNAs. See circRNA_validation.csv for three more that were assayed but not fully validated",,
-circRNA_catalog.csv,mouse_bsj_match,"Same back-splice junction in mouse DRG after liftover (mm39 to hg38): exact = both junction ends within 10 nt; near = counted as shared in the paper, see Supplementary Table 6; blank = no match. Full cohort of 15 mice",,exact; near; blank
-circRNA_catalog.csv,rat_bsj_match,Same back-splice junction in rat DRG after liftover (rn7 to hg38); as mouse_bsj_match. Full cohort of 10 rats,,exact; near; blank
+circRNA_catalog.csv,mouse_bsj_match,"Same back-splice junction in mouse DRG after liftover (mm39 to hg38): exact = both junction ends within 10 nt; near = counted as shared in the paper, see Supplementary Table 6; blank = no match. Full cohort of 15 mouse libraries",,exact; near; blank
+circRNA_catalog.csv,rat_bsj_match,Same back-splice junction in rat DRG after liftover (rn7 to hg38); as mouse_bsj_match. Full cohort of 10 rat libraries,,exact; near; blank
 circRNA_catalog.csv,species_with_bsj,Species in which the junction was found (full cohorts). The paper's headline numbers use 10 samples per species and differ,,human only; human+mouse; human+rat; human+mouse+rat
 circRNA_catalog.csv,detected_in_culture,"Detected in primary cultures of human DRG neurons (GSE300240, 6 samples), same pipeline and thresholds",,TRUE; FALSE
 circRNA_catalog.csv,culture_mean_cpm,Mean BSJ CPM in the 6 culture samples; blank if not detected,CPM,>= 0
@@ -73,10 +73,10 @@ circRNA_conservation.csv,mean_cpm_batch_corrected,Mean batch-corrected BSJ CPM i
 circRNA_conservation.csv,abundance_decile,Decile of human tissue abundance (1 = most abundant),,1-10
 circRNA_conservation.csv,mouse_bsj_match,As in circRNA_catalog.csv,,exact; near; blank
 circRNA_conservation.csv,mouse_bsj,Matching mouse junction (GRCm39),,
-circRNA_conservation.csv,mouse_mean_cpm,Its mean BSJ CPM in mouse DRG (15 animals),CPM,
+circRNA_conservation.csv,mouse_mean_cpm,Its mean BSJ CPM in mouse DRG (15 libraries),CPM,
 circRNA_conservation.csv,rat_bsj_match,As in circRNA_catalog.csv,,exact; near; blank
 circRNA_conservation.csv,rat_bsj,Matching rat junction (mRatBN7.2),,
-circRNA_conservation.csv,rat_mean_cpm,Its mean BSJ CPM in rat DRG (10 animals),CPM,
+circRNA_conservation.csv,rat_mean_cpm,Its mean BSJ CPM in rat DRG (10 libraries),CPM,
 circRNA_conservation.csv,species_with_bsj,As in circRNA_catalog.csv,,
 circRNA_conservation.csv,host_ortholog_status,"Host-gene ortholog status in mouse (Ensembl one-to-one): BSJ conserved; host gene only (the ortholog hosts a different mouse circRNA); ortholog, no mouse circRNA; no mouse ortholog",,
 circRNA_conservation.csv,mouse_one2one_ortholog,The host gene has a one-to-one mouse ortholog,,TRUE; FALSE
