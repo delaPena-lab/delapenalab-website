@@ -1,0 +1,128 @@
+file,column,description,units,allowed_values
+circRNA_catalog.csv,circ_id,"Back-splice junction: chromosome:start-end:strand (GRCh38, 1-based, inclusive genomic coordinates of the two junction ends; CDR1as = chrX:140783175-140784659:+, 1,485 nt)",,chrN:start-end:+ or -
+circRNA_catalog.csv,host_gene,Host gene symbol (HGNC; first host gene when several overlap),,
+circRNA_catalog.csv,host_gene_id,Host gene Ensembl ID (Ensembl 116),,ENSG...
+circRNA_catalog.csv,host_biotype,Host gene biotype (Ensembl 116); blank for intergenic circRNAs,,protein_coding; lncRNA; ...
+circRNA_catalog.csv,circatlas_id,"circAtlas 3.0 ID of the identical junction, or a gene-based ID where none matches",,hsa-GENE-NNNN
+circRNA_catalog.csv,bsj_type,circRNA type from the Ensembl 116 annotation,,exonic; intronic; intergenic
+circRNA_catalog.csv,spliced_length,"Predicted mature length of exonic circRNAs (union of the host gene's exons within the junction, assuming all are retained), as in the paper; blank for intronic and intergenic circRNAs, for which no mature length is defined (see genomic_span)",nucleotides,
+circRNA_catalog.csv,genomic_span,end - start + 1,nucleotides,
+circRNA_catalog.csv,n_donors_detected,Donors with at least 2 back-splice-junction (BSJ) reads (CIRI3 quantification),donors,0-35
+circRNA_catalog.csv,n_donors_total,Donors analysed,donors,35
+circRNA_catalog.csv,bsj_cpm_median,Median across donors of batch-corrected BSJ counts per million (TMM-normalized gene library sizes),CPM,>= 0
+circRNA_catalog.csv,bsj_cpm_mean,Mean across donors of batch-corrected BSJ CPM (the abundance used for ranks in the paper),CPM,>= 0
+circRNA_catalog.csv,abundance_rank,Rank by bsj_cpm_mean (1 = most abundant),,1-30057
+circRNA_catalog.csv,circular_fraction_median,"Median across donors of the circular fraction 2B/(2B+F) (B = BSJ reads, F = forward-splice reads at both splice sites), over donors with 2B+F >= 5; from uncorrected counts (not batch-corrected). 0 is a measured value: in most measurable donors the locus had linear reads but no BSJ reads (typical of circRNAs detected in few donors). Reported instead of circ_linear_ratio_median, which the paper does not compute. Blank if no donor has 2B+F >= 5 (none in this release)",fraction,0-1
+circRNA_catalog.csv,circular_fraction_median_batch_corrected,"As circular_fraction_median, with batch correction applied on the logit scale (the values plotted in the paper)",,0-1
+circRNA_catalog.csv,n_tools_detected,Detection algorithms supporting the junction (>= 2 BSJ reads in >= 2 donors),,1-3
+circRNA_catalog.csv,tools_detected,Which algorithms,,CIRI3; CIRCexplorer2; find_circ
+circRNA_catalog.csv,circatlas_supported,Identical junction in circAtlas 3.0 with >= 2 algorithms in >= 50 samples (consensus clause ii),,TRUE; FALSE
+circRNA_catalog.csv,on_xenium_panel,The Xenium panel carried a junction-spanning probe for this circRNA,,TRUE; FALSE
+circRNA_catalog.csv,xenium_probe,Name of the junction-spanning Xenium probe; blank if none,,
+circRNA_catalog.csv,xenium_probe_passed_qc,Probe passed Xenium QC (total counts > 1.5x the negative-control background); only these appear in circRNA_celltype_xenium.csv,,TRUE; FALSE
+circRNA_catalog.csv,validated,"Fully validated in the paper (RNase R RT-qPCR, divergent-primer RT-PCR product of the expected size that survives RNase R, and Sanger sequencing across the junction); blank otherwise. Seven circRNAs. See circRNA_validation.csv for three more that were assayed but not fully validated",,
+circRNA_catalog.csv,mouse_bsj_match,"Same back-splice junction in mouse DRG after liftover (mm39 to hg38): exact = both junction ends within 10 nt; near = counted as shared in the paper, see Supplementary Table 6; blank = no match. Full cohort of 15 mice",,exact; near; blank
+circRNA_catalog.csv,rat_bsj_match,Same back-splice junction in rat DRG after liftover (rn7 to hg38); as mouse_bsj_match. Full cohort of 10 rats,,exact; near; blank
+circRNA_catalog.csv,species_with_bsj,Species in which the junction was found (full cohorts). The paper's headline numbers use 10 samples per species and differ,,human only; human+mouse; human+rat; human+mouse+rat
+circRNA_catalog.csv,detected_in_culture,"Detected in primary cultures of human DRG neurons (GSE300240, 6 samples), same pipeline and thresholds",,TRUE; FALSE
+circRNA_catalog.csv,culture_mean_cpm,Mean BSJ CPM in the 6 culture samples; blank if not detected,CPM,>= 0
+circRNA_expression_summary.csv,circ_id,As in circRNA_catalog.csv,,
+circRNA_expression_summary.csv,n,Donors summarised,donors,35
+circRNA_expression_summary.csv,min,Minimum across donors of batch-corrected BSJ CPM,CPM,
+circRNA_expression_summary.csv,q25,25th percentile across donors,CPM,
+circRNA_expression_summary.csv,median,Median across donors,CPM,
+circRNA_expression_summary.csv,q75,75th percentile across donors,CPM,
+circRNA_expression_summary.csv,max,Maximum across donors,CPM,
+circRNA_celltype_xenium.csv,circ_id,"As in circRNA_catalog.csv; blank for hsa-ABHD12-0002, whose junction is not in the consensus set",,
+circRNA_celltype_xenium.csv,xenium_probe,Xenium probe name (circAtlas-style ID),,
+circRNA_celltype_xenium.csv,level,"Classification level. Major classes: 110 QC-passing probes over all cells. The three neuronal levels: the 94 circRNAs tested in neurons, over sensory neurons only",,major cell class; neuronal functional class; neuronal transcriptomic subtype; neuronal fibre type
+circRNA_celltype_xenium.csv,cell_type,"Class name. Transcriptomic subtypes are the nine merged subtypes of the paper (markers from the human DRG reference atlas, Bhuiyan et al. 2025) plus Ambiguous (subclusters whose best subtype led the next by less than 0.3). Unassigned cells (6%) are excluded",,
+circRNA_celltype_xenium.csv,n_cells,Cells in the class (all 10 sections pooled),cells,
+circRNA_celltype_xenium.csv,pct_expressing,Percent of cells with >= 1 transcript of the circRNA,%,0-100
+circRNA_celltype_xenium.csv,mean_expression,Mean transcripts (counts) per cell,transcripts per cell,>= 0
+circRNA_celltype_xenium.csv,log2fc_vs_other_cells,"log2 fold change, class vs all other cells at that level (Wilcoxon rank-sum, scanpy)",log2,
+circRNA_celltype_xenium.csv,fdr_vs_other_cells,Benjamini-Hochberg adjusted P of that comparison,,0-1
+circRNA_celltype_xenium.csv,is_top_class,The class with the highest score for this circRNA at this level,,TRUE; FALSE
+circRNA_validation.csv,circ_id,As in circRNA_catalog.csv; empty for the two linear controls,,
+circRNA_validation.csv,type,circRNA or linear control,,circRNA; linear control
+circRNA_validation.csv,target,"circAtlas 3.0 ID of the circRNA, or the linear transcript",,
+circRNA_validation.csv,host_gene,Host gene symbol (circRNAs),,
+circRNA_validation.csv,assay,Primer-pair name,,
+circRNA_validation.csv,primer_forward_5to3,Forward primer (divergent for circRNAs),,
+circRNA_validation.csv,primer_reverse_5to3,Reverse primer (divergent for circRNAs),,
+circRNA_validation.csv,expected_product_nt,"Predicted product: on the circular template across the back-splice junction (circRNAs) or on the mRNA (GAPDH ENST00000229239, SMARCA5 ENST00000283131)",nucleotides,
+circRNA_validation.csv,mean_ct_mock,"Mean RT-qPCR Ct, mock-treated RNA (n = 3 technical replicate wells)",Ct,
+circRNA_validation.csv,sd_ct_mock,Standard deviation of those wells,Ct,
+circRNA_validation.csv,mean_ct_rnaser,Mean RT-qPCR Ct after RNase R (n = 3 technical replicate wells),Ct,
+circRNA_validation.csv,sd_ct_rnaser,Standard deviation of those wells,Ct,
+circRNA_validation.csv,ct_mock_replicates,"Ct of each replicate well, mock-treated RNA (one pooled RNA sample; wells are technical replicates)",Ct,
+circRNA_validation.csv,ct_rnaser_replicates,Ct of each replicate well after RNase R,Ct,
+circRNA_validation.csv,rnaser_relative_level,"RT-qPCR level after RNase R relative to the mock-treated control (2^-dCt from mean Ct values, control = 1). One pooled RNA sample (five donors), three technical replicate wells: technical validation only, no statistical test",ratio,
+circRNA_validation.csv,fold_vs_gapdh_after_rnaser,"Level after RNase R relative to GAPDH after RNase R, 2^-ddCt (circRNAs)",fold,
+circRNA_validation.csv,sanger_bsj_match,"Sanger read (forward read of the mock product) against the predicted junction, 15 nt either side",bases matched / 30,
+circRNA_validation.csv,sanger_read_identity,Identity to the predicted circular sequence over the high-quality bases (Phred >= 20),%,
+circRNA_validation.csv,sanger_read_length_nt,Length of the basecalled forward read,nucleotides,
+circRNA_validation.csv,sanger_phred20_span,First to last base with Phred >= 20 (1-based),,
+circRNA_validation.csv,sanger_read_sequence,"Basecalled forward read as returned by the sequencing facility, 5' to 3'",,
+circRNA_validation.csv,note,"Caveat stated in the paper, where there is one",,
+circRNA_conservation.csv,circ_id,As in circRNA_catalog.csv,,
+circRNA_conservation.csv,circatlas_id,circAtlas 3.0 ID,,
+circRNA_conservation.csv,host_gene,Host gene symbol,,
+circRNA_conservation.csv,type,exonic; intronic; intergenic,,
+circRNA_conservation.csv,mean_cpm_batch_corrected,Mean batch-corrected BSJ CPM in human DRG tissue (35 donors),CPM,
+circRNA_conservation.csv,abundance_decile,Decile of human tissue abundance (1 = most abundant),,1-10
+circRNA_conservation.csv,mouse_bsj_match,As in circRNA_catalog.csv,,exact; near; blank
+circRNA_conservation.csv,mouse_bsj,Matching mouse junction (GRCm39),,
+circRNA_conservation.csv,mouse_mean_cpm,Its mean BSJ CPM in mouse DRG (15 animals),CPM,
+circRNA_conservation.csv,rat_bsj_match,As in circRNA_catalog.csv,,exact; near; blank
+circRNA_conservation.csv,rat_bsj,Matching rat junction (mRatBN7.2),,
+circRNA_conservation.csv,rat_mean_cpm,Its mean BSJ CPM in rat DRG (10 animals),CPM,
+circRNA_conservation.csv,species_with_bsj,As in circRNA_catalog.csv,,
+circRNA_conservation.csv,host_ortholog_status,"Host-gene ortholog status in mouse (Ensembl one-to-one): BSJ conserved; host gene only (the ortholog hosts a different mouse circRNA); ortholog, no mouse circRNA; no mouse ortholog",,
+circRNA_conservation.csv,mouse_one2one_ortholog,The host gene has a one-to-one mouse ortholog,,TRUE; FALSE
+circRNA_conservation.csv,upstream_intron_nt,Intron immediately upstream of the back-spliced exons (exonic circRNAs whose exons match an annotated transcript; blank otherwise),nucleotides,
+circRNA_conservation.csv,downstream_intron_nt,Intron immediately downstream of the back-spliced exons,nucleotides,
+circRNA_conservation.csv,flanking_intron_geomean_nt,Geometric mean of the two flanking introns,nucleotides,
+circRNA_conservation.csv,inverted_alu_pair_within_1kb,1 = an Alu within 1 kb upstream of the 5' splice site and an opposite-strand Alu within 1 kb downstream of the 3' splice site,,0; 1
+circRNA_conservation.csv,inverted_alu_pair_within_2kb,"As above, within 2 kb",,0; 1
+circRNA_conservation.csv,inverted_alu_pair_within_5kb,"As above, within 5 kb",,0; 1
+circRNA_conservation.csv,detected_in_culture,As in circRNA_catalog.csv,,TRUE; FALSE
+circRNA_conservation.csv,culture_mean_cpm,As in circRNA_catalog.csv,CPM,
+xenium_panel.csv,target,"Probe target: circRNA (circAtlas-style ID), linear gene, or negative control",,
+xenium_panel.csv,category,Target category,,circRNA; linear_gene; negative_control_probe; negative_control_codeword
+xenium_panel.csv,consensus_circ_id,circ_id of the matching circRNA in the consensus set; blank if none,,
+xenium_panel.csv,n_probes_designed,"Probes per target (circRNAs: 1, spanning the back-splice junction)",,
+xenium_panel.csv,circrna_probe_sequence_5to3,Target-binding sequence of the padlock probe (circRNA probes),,
+xenium_panel.csv,rbd5,5' arm of the probe,,
+xenium_panel.csv,rbd3,3' arm of the probe,,
+xenium_panel.csv,ligation_junction,Dinucleotide at the ligation site,,
+xenium_panel.csv,ligation_junction_distance_to_splice,Distance from the ligation site to the back-splice junction,nucleotides,
+xenium_panel.csv,design_score,Probe design score,,
+xenium_panel.csv,offtarget_score,Off-target score,,
+xenium_panel.csv,total_transcripts_10_sections,"Transcripts detected, all 10 sections together",transcripts,
+xenium_panel.csv,probes_per_target,Number of padlock probes for the target (one for each circRNA; several for linear genes and negative controls),probes,
+xenium_panel.csv,transcripts_per_probe,Total transcripts in the 10 sections divided by probes_per_target,transcripts,
+xenium_panel.csv,mean_quality_value,Mean Xenium quality value of those transcripts,Phred-like,
+xenium_panel.csv,background_threshold,QC threshold: 1.5 times the mean total count of the negative-control probes,transcripts,
+xenium_panel.csv,passes_qc,circRNA probe total above the threshold,,TRUE; FALSE; blank for non-circRNA targets
+host_gene_enrichment.csv,gene_set,Cellular compartment (generic GO slim) or Synapse (SynGO presynapse and postsynapse genes),,
+host_gene_enrichment.csv,n_genes,"Expressed protein-coding genes in the set (baseline: 14,842 genes with CPM >= 1 in >= 8 of 35 donors)",genes,
+host_gene_enrichment.csv,n_host_genes,"Of those, genes hosting at least one circRNA",genes,
+host_gene_enrichment.csv,pct_hosting,Percent hosting,%,
+host_gene_enrichment.csv,fold,Mean circRNA expression per gene in the set divided by that of all other baseline genes,fold,
+host_gene_enrichment.csv,fold_donor_2.5pct,2.5th percentile of the fold computed in each donor,fold,
+host_gene_enrichment.csv,fold_donor_97.5pct,97.5th percentile,fold,
+host_gene_enrichment.csv,p_permutation,"Two-sided permutation P (10,000 random gene sets of the same size)",,0-1
+host_gene_enrichment.csv,p_bh,Benjamini-Hochberg adjusted across the 24 sets,,0-1
+host_gene_enrichment.csv,pct_of_genes,Share of baseline genes in the set,%,
+host_gene_enrichment.csv,pct_of_circrna_expression,Share of circRNA expression from the set,%,
+host_gene_enrichment.csv,median_gene_length_set_kb,"Median gene length, set",kb,
+host_gene_enrichment.csv,median_gene_length_other_kb,"Median gene length, other genes",kb,
+host_gene_enrichment.csv,length_matched_fold,Fold against genes of similar length (20 length bins),fold,
+host_gene_enrichment.csv,length_matched_donor_2.5pct,2.5th percentile across donors,fold,
+host_gene_enrichment.csv,length_matched_donor_97.5pct,97.5th percentile,fold,
+host_gene_enrichment.csv,length_matched_p_permutation,Permutation P preserving the length-bin composition,,0-1
+host_gene_enrichment.csv,length_matched_p_bh,Benjamini-Hochberg adjusted,,0-1
+host_gene_enrichment.csv,fold_per_kb,"circRNA expression per kb of gene, set over other genes",fold,
+host_gene_enrichment.csv,per_kb_p_permutation,Permutation P,,0-1
+host_gene_enrichment.csv,per_kb_p_bh,Benjamini-Hochberg adjusted,,0-1

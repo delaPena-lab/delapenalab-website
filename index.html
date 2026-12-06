@@ -260,7 +260,7 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
     <a class="brand" href="#home">de la Peña Lab</a>
     <button type="button" class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul id="menu">
-      <li><a href="circrna/">circRNA Resources</a></li>
+      <li><a href="circrna-atlas/">circRNA Atlas</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="tools/">Data &amp; Tools</a></li>
@@ -315,17 +315,17 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
     </div>
   </div>
 
-  <div class="home-sec atlas-sec" role="region" aria-labelledby="crr-h" style="padding-top:0">
+  <div class="home-sec atlas-sec" role="region" aria-labelledby="atlas-h" style="padding-top:0">
     <div class="wrap">
       <div class="atlas-card">
-        <h2 id="crr-h">circRNA Resources</h2>
-        <p>An open resource for the pain field. Explore every circular RNA from our human DRG study and how each one changed with opioid exposure, look up any gene, and read a curated list of circRNA and pain papers.</p>
-        <form class="atlas-search" role="search" action="circrna/" onsubmit="var v=this.q.value.trim();location.href='circrna/'+(v?'#/gene/'+encodeURIComponent(v):'');return false">
-          <label for="crq" class="sr">Look up a gene in our circRNA data</label>
-          <input id="crq" name="q" type="search" placeholder="Look up a gene, for example NTRK2" autocomplete="off">
+        <h2 id="atlas-h">circRNA Atlas</h2>
+        <p>Every circular RNA we have mapped in human dorsal root ganglia, in one place: abundance across donors, the cells that express each one, how they changed with opioid exposure, our circRNA papers, and a curated reading list. Free to explore and download.</p>
+        <form class="atlas-search" role="search" action="circrna-atlas/" onsubmit="var v=this.q.value.trim();location.href='circrna-atlas/'+(v?'#/gene/'+encodeURIComponent(v):'');return false">
+          <label for="aq" class="sr">Look up a gene in the circRNA Atlas</label>
+          <input id="aq" name="q" type="search" placeholder="Look up a gene, for example CDR1as" autocomplete="off">
           <button class="btn solid" type="submit">Look up</button>
         </form>
-        <p class="atlas-links"><a href="circrna/">Open circRNA Resources</a><a href="circrna/#/data/pain2026">Opioid-exposed DRG data</a><a href="circrna/#/literature">Reading list</a><a href="circrna/#/learn">circRNA basics</a></p>
+        <p class="atlas-links"><a href="circrna-atlas/">Open the circRNA Atlas</a><a href="circrna-atlas/#/explore">Explore</a><a href="circrna-atlas/#/celltypes">Cell types</a><a href="circrna-atlas/#/data/pain2026">Opioid-exposed DRG</a><a href="circrna-atlas/#/literature">Reading list</a></p>
       </div>
     </div>
   </div>
@@ -838,7 +838,7 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
   mbtn.addEventListener('click', function(){ var o = menu.classList.toggle('open'); mbtn.setAttribute('aria-expanded', o); mbtn.textContent = o ? 'Close' : 'Menu'; });
   function show(){
     var id = (location.hash || '#home').slice(1);
-    if (id === 'resources') { location.replace('circrna/'); return; }
+    if (id === 'resources') { location.replace('circrna-atlas/'); return; }
     var target = document.getElementById(id);
     if (!target || !target.hasAttribute('data-view')) id = 'home';
     views.forEach(function(v){ v.hidden = (v.id !== id); });
