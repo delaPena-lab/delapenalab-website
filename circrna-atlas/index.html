@@ -1690,6 +1690,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
     'g-findings':[['#/findings','Key findings'],['#/celltypes','Cell types'],['#/conservation','Conservation'],['#/cdr1as','CDR1as']],
     'g-methods':[['#/methods','Methods'],['#/data','Studies &amp; data'],['#/paper','The paper'],['#/downloads','Downloads']],
     'g-learn':[['#/use','How to use'],['#/learn','circRNA basics'],['#/literature','Literature'],['#/about','About']] };
+  NAVG['g-explore'].splice(1, 0, ['#/tissue', 'Tissue view']);
   function groupNav(){
     atlasCSS();
     var sub = document.createElement('div'); sub.className = 'sub'; sub.id = 'lsub'; sub.hidden = true;
@@ -1739,6 +1740,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
     var VIZ = '<div class="viz"><div class="chart"><canvas id="hs" aria-label="Scatter plot of ' + intc(D.rows.length) + ' circRNAs: mean abundance against the number of donors in which each was detected. Explore lists them all."></canvas></div>' +
       '<div class="legend">' + TYPES.map(function(t){ return '<span><i style="background:var(' + t[2] + ')"></i>' + t[1] + ' <span class="num">(' + intc(cnt[t[0]] || 0) + ')</span></span>'; }).join('') + '</div>' +
       '<p class="cap">Live data. Each point is one of the ' + intc(D.rows.length) + ' circRNAs: abundance against the number of donors that carry it. Hover a point, or click to open it.</p></div>';
+    VIZ = '<div class="viz" id="tv-hero"></div>';   /* tissue panel in place of the scatter plot */
     app.innerHTML = '<div class="wrap"><header class="hero2"><div>' +
       '<p class="kick">circRNA Atlas of human dorsal root ganglia</p>' +
       '<h1>The first spatial map of circular RNAs in human sensory neurons</h1>' +
@@ -1771,10 +1773,348 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
       '<section class="block" aria-labelledby="ho-h"><h2 id="ho-h">More from the lab</h2><p class="note">Interactive data from our other published studies, including a morphine time course in human nociceptors, are under <a href="' + TOOLS_URL + '">Data &amp; Tools</a>.</p></section></div>';
     wireGeneSearch('hq');
     var hsEl = document.getElementById('hs'), vc = volcano(document.getElementById('hv'), { compact:true }), sc = hsEl ? scatter(hsEl) : null, tvh = null;
+    if (document.getElementById('tv-hero')) tvh = tissueViewer(document.getElementById('tv-hero'), { hero:true });
     document.getElementById('hv-l').innerHTML = painLegend('circ', [], '');
     function draw(){ vc.resize(); vc.draw('circ', [], PAIN.top); if (sc){ sc.resize(); sc.draw(new Set(D.rows), []); } if (tvh) tvh.resize();
       timeline(document.getElementById('tl'), LIT.papers, function(p){ location.hash = '#/literature'; setTimeout(function(){ flashPaper(p.pmid); }, 60); }); backsplice(document.getElementById('bsd')); }
     document.getElementById('tl-l').innerHTML = litLegend(); window._redraw = draw; draw();
+  }
+  /* ======================================================================
+     Tissue view. One Xenium section: the instrument's
+     stain image with every quality-passing cell and circRNA molecule on top.
+     Files in data/tissue/ are written by tools/build_tissue.py. They carry no
+     donor ID, no lab sample code, no run name and no image metadata.
+     ====================================================================== */
+  var TVC = {};   /* loaded sections, by folder */
+  var TV_SECS = [{ dir:'data/tissue/s1/', label:'Section 1' }];   /* one representative section; it has the immunostaining layers. A second entry brings the section switch back */
+  /* The peripherin layer is the AF488 channel of the slide scan, scaled for display and aligned to the Xenium DAPI image. */
+  var TV_COL = ['#F5D547', '#4CC9F0', '#7B8CFF', '#FF8A5B', '#FF5C8A', '#C77DFF', '#2EE6A6', '#B8B8A0', '#5A5F6A'];
+  var TV_MOL = '#FF7AD9';
+  var TV_PLURAL = ['Neurons', 'Satellite glia', 'Schwann cells', 'Fibroblasts', 'Endothelial cells', 'Pericytes and vascular smooth muscle cells', 'Immune cells', 'Adipocytes', 'Unassigned cells'];
+  /* binary tables are stored as base64 text so that every host serves them the same way */
+  function tvBuf(u){ return fetch(u).then(function(r){ if (!r.ok) throw new Error(u); return r.text(); }).then(function(s){ var b = atob(s.trim()), n = b.length, a = new Uint8Array(n); for (var i = 0; i < n; i++) a[i] = b.charCodeAt(i); return a.buffer; }); }
+  function tissueCSS(){
+    if (document.getElementById('tv-css')) return;
+    var st = document.createElement('style'); st.id = 'tv-css';
+    st.textContent = [
+      '.tv{min-width:0}',
+      '.tv-stage{position:relative;background:#000;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1/1;user-select:none;-webkit-user-select:none}',
+      '.tv.full .tv-stage{aspect-ratio:auto;height:min(76vh,860px);min-height:340px}',
+      '.tv-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}',
+      '.tv-stage.zoomed canvas{cursor:grab;touch-action:none}',
+      '.tv-stage.drag canvas{cursor:grabbing}',
+      '.tv-split{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;border:0;background:none;padding:0}',
+      '.tv-split::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.9)}',
+      '.tv-split::after{content:"";position:absolute;left:6px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.5);background-image:linear-gradient(90deg,transparent 9px,#1d1d1f 9px,#1d1d1f 11px,transparent 11px,transparent 21px,#1d1d1f 21px,#1d1d1f 23px,transparent 23px)}',
+      '.tv-split:focus-visible{outline:none}.tv-split:focus-visible::after{box-shadow:0 0 0 3px #F28AD0}',
+      '.tv-side{position:absolute;top:12px;font-size:.75rem;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:var(--r-pill);pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}',
+      '.tv-side.l{left:12px}.tv-side.r{right:60px}',
+      '.tv-zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}',
+      '.tv-zoom button{width:34px;height:34px;border-radius:10px;border:0;background:rgba(28,28,30,.82);color:#fff;font-size:1.125rem;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}',
+      '.tv-zoom button:hover{background:rgba(60,60,64,.9)}.tv-zoom button:focus-visible{outline:2px solid #F28AD0;outline-offset:2px}',
+      '.tv-tip{position:absolute;pointer-events:none;background:rgba(18,18,20,.92);color:#fff;font-size:.8125rem;line-height:1.3;padding:6px 10px;border-radius:10px;white-space:nowrap;transform:translate(12px,12px)}',
+      '.tv-card{position:absolute;left:12px;bottom:12px;max-width:min(300px,calc(100% - 24px));background:rgba(18,18,20,.92);color:#fff;border-radius:var(--r-md);padding:12px 14px 12px;font-size:.8125rem;line-height:1.4;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}',
+      '.tv-card h3{font-size:.9375rem;font-weight:600;margin:0 22px 2px 0;display:flex;align-items:center;gap:8px}',
+      '.tv-card h3 i{width:10px;height:10px;border-radius:50%;flex:none}',
+      '.tv-card p{margin:0;color:#c7c7cc}',
+      '.tv-card ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px}',
+      '.tv-card ol li{display:flex;justify-content:space-between;gap:14px}',
+      '.tv-card a{color:#F28AD0}.tv-card .x{position:absolute;right:6px;top:6px;width:28px;height:28px;border:0;background:none;color:#c7c7cc;font-size:1.125rem;cursor:pointer;border-radius:8px}',
+      '.tv-card .x:hover{color:#fff}.tv-card .acts{margin-top:8px;display:flex;gap:12px}',
+      '.tv-card .acts button{border:0;background:none;color:#F28AD0;padding:0;font:inherit;cursor:pointer}',
+      '.tv-scale{position:absolute;right:12px;bottom:12px;color:#fff;font-size:.6875rem;text-align:center;pointer-events:none;text-shadow:0 1px 3px #000}',
+      '.tv-scale i{display:block;height:3px;background:#fff;border-radius:2px;margin-bottom:3px;box-shadow:0 1px 3px rgba(0,0,0,.6)}',
+      '.tv-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#c7c7cc;font-size:.875rem;pointer-events:none}',
+      '.tv-bar,.tv-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}','.tv-pick{margin:0 0 10px}','.tv-pick .lab{font-size:.8125rem;color:var(--muted)}','.tv-pick .hint{flex-basis:100%;font-size:.75rem;line-height:1.45;color:var(--muted)}',
+      '.tv-bar button,.tv-bar select,.tv-pick button{font:inherit;font-size:.8125rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);padding:6px 13px;cursor:pointer;min-height:32px}',
+      '.tv-bar select{padding-right:8px;max-width:190px}',
+      '.tv-bar button[aria-pressed="true"],.tv-pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}',
+      '.tv-bar .sep,.tv-pick .sep{width:1px;height:20px;background:var(--line);margin:0 2px}',
+      '.tv-leg{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:10px;min-height:28px;align-items:center;font-size:.8125rem;color:var(--muted)}',
+      '.tv-leg button{font:inherit;border:0;background:none;color:var(--ink);padding:3px 8px 3px 6px;border-radius:var(--r-pill);cursor:pointer;display:inline-flex;align-items:center;gap:6px}',
+      '.tv-leg button:hover{background:var(--surface)}.tv-leg button i{width:10px;height:10px;border-radius:50%;flex:none}',
+      '.tv-leg button[aria-pressed="false"]{color:var(--muted);text-decoration:line-through}.tv-leg button[aria-pressed="false"] i{opacity:.25}',
+      '.tv-leg .ramp{display:inline-block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3a1030,#b23c8c,#F28AD0,#ffe3f5);margin:0 8px;vertical-align:middle}',
+      '.tv-leg .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:' + TV_MOL + ';margin-right:6px}',
+      '.tv .cap{font-size:.8125rem;color:var(--muted);margin-top:8px;line-height:1.45}',
+      '.tvnotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 36px;margin-top:8px}',
+      '.tvnotes h3{font-size:1rem;font-weight:600;margin:0 0 6px}.tvnotes p,.tvnotes li{color:var(--muted);font-size:.9375rem;line-height:1.5}.tvnotes ul{margin:0;padding-left:18px}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+  function tissueLoad(dir){
+    if (TVC[dir]) return TVC[dir].ready;
+    var TV = TVC[dir] = { dir:dir };
+    TV.ready = Promise.all([getJSON(dir + 'tissue.json'), tvBuf(dir + 'cells.b64.txt'), tvBuf(dir + 'neurons.b64.txt')]).then(function(r){
+      var m = r[0], N = m.cells, b = r[1], sc = m.scale, i;
+      var qx = new Uint16Array(b, 0, N), qy = new Uint16Array(b, 2 * N, N);
+      TV.m = m; TV.N = N; TV.tot = new Uint16Array(b, 4 * N, N); TV.cls = new Uint8Array(b, 6 * N, N); TV.rad = new Uint8Array(b, 7 * N, N);
+      TV.x = new Float32Array(N); TV.y = new Float32Array(N);
+      for (i = 0; i < N; i++){ TV.x[i] = qx[i] / sc; TV.y[i] = qy[i] / sc; }
+      /* neuron outlines: [cell index u16][vertex count u8][x u16, y u16]... */
+      var dv = new DataView(r[2]), p = 0, poly = {};
+      while (p < dv.byteLength){ var ci = dv.getUint16(p, true), n = dv.getUint8(p + 2), a = new Float32Array(n * 2); p += 3;
+        for (i = 0; i < n * 2; i++){ a[i] = dv.getUint16(p, true) / sc; p += 2; } poly[ci] = a; }
+      TV.poly = poly;
+      /* grid for finding the cell under the pointer */
+      var G = 24, cols = Math.ceil(m.w / G), rows = Math.ceil(m.h / G), cnt = new Int32Array(cols * rows + 1), key = new Int32Array(N);
+      for (i = 0; i < N; i++){ key[i] = Math.min(cols - 1, (TV.x[i] / G) | 0) + Math.min(rows - 1, (TV.y[i] / G) | 0) * cols; cnt[key[i] + 1]++; }
+      for (i = 0; i < cols * rows; i++) cnt[i + 1] += cnt[i];
+      var fill = cnt.slice(0, cols * rows), ord = new Int32Array(N);
+      for (i = 0; i < N; i++) ord[fill[key[i]]++] = i;
+      TV.grid = { G:G, cols:cols, rows:rows, start:cnt, ord:ord };
+      /* class means, shown on the cell card */
+      var s = new Float64Array(9), c = new Float64Array(9);
+      for (i = 0; i < N; i++){ s[TV.cls[i]] += TV.tot[i]; c[TV.cls[i]]++; }
+      TV.mean = Array.prototype.map.call(s, function(v, k){ return c[k] ? v / c[k] : 0; });
+      m.probes.forEach(function(q){ var row = BY_ID[q.id]; q.label = row ? label(row) : q.t; });
+      return TV;
+    });
+    return TV.ready;
+  }
+  function tissueMolecules(TV){
+    if (!TV.molReady) TV.molReady = tvBuf(TV.dir + 'molecules.b64.txt').then(function(b){
+      var M = TV.m.molecules, sc = TV.m.scale, qx = new Uint16Array(b, 0, M), qy = new Uint16Array(b, 2 * M, M), i;
+      TV.mx = new Float32Array(M); TV.my = new Float32Array(M); TV.mc = new Uint16Array(b, 4 * M, M);
+      for (i = 0; i < M; i++){ TV.mx[i] = qx[i] / sc; TV.my[i] = qy[i] / sc; }
+      return TV;
+    });
+    return TV.molReady;
+  }
+  /* opt.hero: compact panel for the first screen. Returns { resize }. */
+  function tissueViewer(root, opt){
+    tissueCSS(); opt = opt || {};
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.classList.add('tv'); if (!opt.hero) root.classList.add('full');
+    var TV = null, secI = 0, lay = {}, imgs = {};
+    root.innerHTML = '<div class="tv-pick" role="group" aria-label="Stains shown in the image"></div><div class="tv-stage"><canvas role="img" aria-label="Cross-section of a human dorsal root ganglion. The left part shows the fluorescence stain image, the right part shows each cell as a dot. The controls below change what the dots show."></canvas>' +
+      '<span class="tv-side l">Stain image</span><span class="tv-side r" id="tv-rl">Cells</span>' +
+      '<button class="tv-split" type="button" role="slider" aria-label="Divider between the stain image and the dots. Arrow keys move it." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button>' +
+      '<div class="tv-zoom"><button type="button" data-z="in" aria-label="Zoom in" title="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out" title="Zoom out">&minus;</button><button type="button" data-z="fit" aria-label="Show the whole section" title="Whole section">&#10530;</button></div>' +
+      '<div class="tv-scale"><i></i><span></span></div><div class="tv-tip" hidden></div><div class="tv-card" hidden></div><div class="tv-msg">Loading the section&hellip;</div></div>' +
+      '<div class="tv-bar" role="group" aria-label="What the dots show"></div><div class="tv-leg" aria-live="polite"></div><p class="cap"></p>';
+    var stage = root.querySelector('.tv-stage'), cv = stage.querySelector('canvas'), ctx = cv.getContext('2d'), splitEl = stage.querySelector('.tv-split'),
+      tip = stage.querySelector('.tv-tip'), card = stage.querySelector('.tv-card'), msg = stage.querySelector('.tv-msg'), bar = root.querySelector('.tv-bar'),
+      leg = root.querySelector('.tv-leg'), cap = root.querySelector('.cap'), scaleEl = stage.querySelector('.tv-scale'), pick = root.querySelector('.tv-pick');
+    var w = 0, h = 0, dpr = 1, z = 1, cx = 0, cy = 0, split = reduce ? 0.5 : 1, mode = 'types', probe = -1, on = [1,1,1,1,1,1,1,1,1], sel = -1, raf = 0,
+      ready = false, dead = false, wantL = false;
+    function alive(){ if (!document.body.contains(cv)) dead = true; return !dead; }
+    function sc0(){ return Math.min(w / TV.m.w, h / TV.m.h); }
+    function scl(){ return sc0() * z; }
+    function clamp(){ var s = scl(), hw = w / 2 / s, hh = h / 2 / s, W = TV.m.w, H = TV.m.h;
+      cx = hw >= W / 2 ? W / 2 : Math.max(hw, Math.min(W - hw, cx)); cy = hh >= H / 2 ? H / 2 : Math.max(hh, Math.min(H - hh, cy)); }
+    function toScreen(ix, iy){ var s = scl(); return [(ix - cx) * s + w / 2, (iy - cy) * s + h / 2]; }
+    function toImage(px, py){ var s = scl(); return [(px - w / 2) / s + cx, (py - h / 2) / s + cy]; }
+    function ask(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; draw(); }); }
+    function resize(){ if (!alive()) return; var r = stage.getBoundingClientRect(); w = r.width; h = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); if (ready){ clamp(); ask(); } }
+    function draw(){
+      if (!ready || !TV || !alive() || !w) return;
+      var m = TV.m, s = scl(), ox = w / 2 - cx * s, oy = h / 2 - cy * s, sx = Math.round(split * w), i, px, py, r;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
+      ctx.imageSmoothingQuality = 'high';
+      stack().forEach(function(name, k){ var im = pic(name); if (!im) return; ctx.globalCompositeOperation = k ? 'lighter' : 'source-over'; ctx.drawImage(im, ox, oy, m.w * s, m.h * s); });
+      ctx.globalCompositeOperation = 'source-over';
+      if (sx < w){
+        ctx.save(); ctx.beginPath(); ctx.rect(sx, 0, w - sx, h); ctx.clip();
+        ctx.fillStyle = 'rgba(0,0,0,.84)'; ctx.fillRect(sx, 0, w - sx, h);
+        var x0 = (sx - ox) / s - 30, x1 = (w - ox) / s + 30, y0 = -oy / s - 30, y1 = (h - oy) / s + 30, N = TV.N, X = TV.x, Y = TV.y, C = TV.cls, R = TV.rad, k = m.umPerPx;
+        if (mode === 'types' || mode === 'load'){
+          var last = -1, polys = s * 40 > 4;   /* a neuron is about 40 image pixels across */
+          for (i = 0; i < N; i++){
+            if (!on[C[i]] || X[i] < x0 || X[i] > x1 || Y[i] < y0 || Y[i] > y1) continue;
+            var col = mode === 'types' ? TV_COL[C[i]] : RAMP[Math.min(15, (Math.log(1 + TV.tot[i]) / Math.log(61) * 15) | 0)];
+            if (col !== last){ ctx.fillStyle = col; last = col; }
+            px = X[i] * s + ox; py = Y[i] * s + oy;
+            if (polys && TV.poly[i]){ path(TV.poly[i], s, ox, oy); ctx.fill(); continue; }
+            r = Math.max(0.9, R[i] / k * s * 0.8);
+            if (r < 1.6) ctx.fillRect(px - r, py - r, r * 2, r * 2); else { ctx.beginPath(); ctx.arc(px, py, r, 0, 6.2832); ctx.fill(); }
+          }
+        } else {
+          ctx.fillStyle = 'rgba(255,255,255,.10)';
+          for (i = 0; i < N; i++){ if (C[i] === 0 || X[i] < x0 || X[i] > x1 || Y[i] < y0 || Y[i] > y1) continue; r = Math.max(0.7, R[i] / k * s * 0.7); px = X[i] * s + ox; py = Y[i] * s + oy; if (r < 1.6) ctx.fillRect(px - r, py - r, r * 2, r * 2); else { ctx.beginPath(); ctx.arc(px, py, r, 0, 6.2832); ctx.fill(); } }
+          ctx.strokeStyle = 'rgba(255,255,255,.42)'; ctx.lineWidth = 1; ctx.fillStyle = 'rgba(255,255,255,.07)';
+          for (var ci in TV.poly){ if (X[ci] < x0 || X[ci] > x1 || Y[ci] < y0 || Y[ci] > y1) continue; path(TV.poly[ci], s, ox, oy); ctx.fill(); if (s > 0.35) ctx.stroke(); }
+          if (TV.mx){
+            var a = 0, e = m.molecules; if (probe >= 0){ a = m.probes[probe].o; e = a + m.probes[probe].n; }
+            var d = Math.max(1, Math.min(3.2, s * 1.5)), hd = d / 2, MX = TV.mx, MY = TV.my;
+            var dens = (e - a) / m.cells;   /* molecules per cell: sets how transparent each dot is at low zoom */
+            var lowA = Math.max(0.12, Math.min(0.9, 0.25 / dens)), u = Math.min(1, s);
+            ctx.fillStyle = TV_MOL; ctx.globalCompositeOperation = s < 0.8 ? 'lighter' : 'source-over'; ctx.globalAlpha = lowA + (0.95 - lowA) * u;
+            for (i = a; i < e; i++){ if (MX[i] < x0 || MX[i] > x1 || MY[i] < y0 || MY[i] > y1) continue; ctx.fillRect(MX[i] * s + ox - hd, MY[i] * s + oy - hd, d, d); }
+            ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+          }
+        }
+        ctx.restore();
+      }
+      if (sel >= 0){ ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+        if (TV.poly[sel]){ path(TV.poly[sel], s, ox, oy); ctx.stroke(); }
+        else { ctx.beginPath(); ctx.arc(TV.x[sel] * s + ox, TV.y[sel] * s + oy, Math.max(6, TV.rad[sel] / m.umPerPx * s + 3), 0, 6.2832); ctx.stroke(); } }
+      splitEl.style.left = (split * 100) + '%'; splitEl.setAttribute('aria-valuenow', Math.round(split * 100));
+      stage.querySelector('.tv-side.l').hidden = split < 0.16; stage.querySelector('.tv-side.r').hidden = split > 0.8;
+      stage.classList.toggle('zoomed', z > 1.001);
+      /* scale bar: a round length close to 90 screen pixels */
+      var um = 90 / s * m.umPerPx, nice = [10, 20, 50, 100, 200, 500, 1000, 2000].reduce(function(p, c){ return Math.abs(c - um) < Math.abs(p - um) ? c : p; });
+      scaleEl.firstChild.style.width = (nice / m.umPerPx * s) + 'px'; scaleEl.lastChild.textContent = nice >= 1000 ? (nice / 1000) + ' mm' : nice + ' µm';
+    }
+    function path(a, s, ox, oy){ ctx.beginPath(); ctx.moveTo(a[0] * s + ox, a[1] * s + oy); for (var j = 2; j < a.length; j += 2) ctx.lineTo(a[j] * s + ox, a[j + 1] * s + oy); ctx.closePath(); }
+    var RAMP = (function(){ var st = [[58,16,48],[178,60,140],[242,138,208],[255,227,245]], out = [];
+      for (var i = 0; i < 16; i++){ var t = i / 15 * 3, a = Math.min(2, t | 0), f = t - a; out.push('rgb(' + [0,1,2].map(function(c){ return Math.round(st[a][c] + (st[a + 1][c] - st[a][c]) * f); }).join(',') + ')'); } return out; })();
+    /* the cell under a screen point, among classes that are switched on */
+    function hit(px, py){
+      var p = toImage(px, py), g = TV.grid, s = scl(), gx = (p[0] / g.G) | 0, gy = (p[1] / g.G) | 0, best = -1, bd = 1e9, k = TV.m.umPerPx;
+      for (var yy = gy - 2; yy <= gy + 2; yy++){ if (yy < 0 || yy >= g.rows) continue;
+        for (var xx = gx - 2; xx <= gx + 2; xx++){ if (xx < 0 || xx >= g.cols) continue;
+          for (var q = g.start[xx + yy * g.cols], e = g.start[xx + yy * g.cols + 1]; q < e; q++){ var i = g.ord[q]; if (!on[TV.cls[i]] && mode === 'types') continue;
+            var dx = TV.x[i] - p[0], dy = TV.y[i] - p[1], d = Math.sqrt(dx * dx + dy * dy), reach = Math.max(TV.rad[i] / k, 7 / s);
+            if (d <= reach && d - TV.rad[i] / k * 0.5 < bd){ bd = d - TV.rad[i] / k * 0.5; best = i; } } } }
+      return best;
+    }
+    function zoomAt(f, px, py){ var p = toImage(px, py), nz = Math.max(1, Math.min(opt.hero ? 24 : 40, z * f)); if (nz === z) return; z = nz; var s = scl(); cx = p[0] - (px - w / 2) / s; cy = p[1] - (py - h / 2) / s; clamp(); needLarge(); ask(); }
+    function xlay(){ return opt.hero ? [] : (TV.m.xenLayers || []); }   /* the Xenium segmentation stains: full viewer only */
+    function stack(){ var L = TV.m.layers; return L.length ? ['dapi'].concat(L, xlay()).filter(function(n){ return lay[n]; }) : ['section']; }
+    /* the sharpest loaded copy of a layer; asks for the copies it does not have yet */
+    function pic(name){ var d = TV.dir, big = wantL && fetchPic(d + name + '_l.webp'), small = fetchPic(d + name + '_s.webp'); return big && big.ok ? big : small.ok ? small : null; }
+    function fetchPic(u){ if (!imgs[u]){ var im = imgs[u] = new Image(); im.onload = function(){ im.ok = true; if (alive()) ask(); }; im.src = u; } return imgs[u]; }
+    function needLarge(){ if (wantL || (opt.hero && z <= 1.25)) return; wantL = true; ask(); }
+    function setMode(mo, pi){
+      mode = mo; probe = pi == null ? -1 : pi;
+      bar.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === mo && (mo !== 'circ' || +b.getAttribute('data-p') === probe))); });
+      var selEl = bar.querySelector('select'); if (selEl) selEl.value = mo === 'circ' && !bar.querySelector('button[data-m="circ"][data-p="' + probe + '"]') ? String(probe) : '';
+      var m = TV.m, rl = stage.querySelector('#tv-rl');
+      if (mo === 'types'){ rl.textContent = 'Cell types';
+        leg.innerHTML = m.classes.map(function(c, i){ return '<button type="button" data-c="' + i + '" aria-pressed="' + (on[i] ? 'true' : 'false') + '" title="Show or hide"><i style="background:' + TV_COL[i] + '"></i>' + esc(c.name) + ' <span class="num">' + intc(c.n) + '</span></button>'; }).join(''); }
+      else if (mo === 'load'){ rl.textContent = 'circRNA per cell'; leg.innerHTML = '<span>Fewer</span><span class="ramp"></span><span>More circRNA molecules in the cell (all 110 probes; brightest at 60 or more)</span>'; }
+      else { var q = probe >= 0 ? m.probes[probe] : null; rl.textContent = q ? q.label : 'All circRNAs';
+        leg.innerHTML = '<span><span class="dot"></span>' + (q ? 'Each dot is one ' + esc(q.label) + ' molecule: ' + intc(q.n) + ' in this view, ' + pct(q.inCell, q.n, 0) + ' inside a cell that passed quality control. Neurons are outlined.' + (BY_ID[q.id] ? ' <a href="#/circ/' + encodeURIComponent(q.id) + '">Open ' + esc(q.label) + '</a>' : '') :
+          'Each dot is one circRNA molecule: ' + intc(m.molecules) + ' from the 110 probes that passed quality control. Neurons are outlined.') + '</span>';
+        if (!TV.mx){ msg.hidden = false; msg.textContent = 'Loading the molecules…'; }
+        var T0 = TV; tissueMolecules(TV).then(function(){ if (TV === T0){ msg.hidden = true; ask(); } }); }
+      if (split > 0.92) animateSplit(0.5);
+      ask();
+    }
+    function showCell(i){
+      sel = i; ask(); if (i < 0){ card.hidden = true; return; }
+      var m = TV.m, c = TV.cls[i], name = m.classes[c].name;
+      card.hidden = false;
+      card.innerHTML = '<button class="x" type="button" aria-label="Close">&times;</button><h3><i style="background:' + TV_COL[c] + '"></i>' + esc(name) + '</h3><p id="tv-cl">Counting its circRNAs&hellip;</p>';
+      var T0 = TV; tissueMolecules(TV).then(function(){
+        if (sel !== i || !alive() || TV !== T0) return;
+        var cnt = {}, mc = TV.mc, P = m.probes, tot = 0;
+        P.forEach(function(q, k){ var n = 0; for (var j = q.o, e = q.o + q.n; j < e; j++) if (mc[j] === i) n++; if (n){ cnt[k] = n; tot += n; } });
+        var ks = Object.keys(cnt).sort(function(a, b){ return cnt[b] - cnt[a]; });
+        card.querySelector('#tv-cl').innerHTML = tot ? '<span class="num">' + intc(tot) + '</span> circRNA molecule' + (tot === 1 ? '' : 's') + ' from ' + ks.length + ' circRNA' + (ks.length === 1 ? '' : 's') + '. ' + TV_PLURAL[c] + ' in this view average ' + fmt(TV.mean[c], 1) + '.' : 'No circRNA molecule was detected in this cell. ' + TV_PLURAL[c] + ' in this view average ' + fmt(TV.mean[c], 1) + '.';
+        card.insertAdjacentHTML('beforeend', (ks.length ? '<ol>' + ks.slice(0, 5).map(function(k){ var q = P[k]; return '<li>' + (BY_ID[q.id] ? '<a href="#/circ/' + encodeURIComponent(q.id) + '">' + esc(q.label) + '</a>' : esc(q.label)) + '<span class="num">' + cnt[k] + '</span></li>'; }).join('') + '</ol>' : '') +
+          '<div class="acts"><button type="button" data-a="zoom">Zoom in</button>' + (ks.length ? '<button type="button" data-a="show" data-p="' + ks[0] + '">Map ' + esc(P[ks[0]].label) + '</button>' : '') + '</div>');
+      });
+    }
+    var anim = 0;
+    function animateSplit(to){ if (reduce){ split = to; ask(); return; } var from = split, t0 = performance.now(); cancelAnimationFrame(anim);
+      (function step(t){ var u = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - u, 3); split = from + (to - from) * e; draw(); if (u < 1 && alive()) anim = requestAnimationFrame(step); })(t0); }
+    /* ---- pointer: drag moves the divider at full view and pans when zoomed; a click picks a cell; two fingers zoom ---- */
+    var pts = {}, down = null, pinch = 0, movedFar = false;
+    function local(e){ var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    cv.addEventListener('pointerdown', function(e){ if (!ready) return; pts[e.pointerId] = local(e); var ids = Object.keys(pts);
+      if (ids.length === 2){ var a = pts[ids[0]], b = pts[ids[1]]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); down = null; }
+      else { down = { p:local(e), cx:cx, cy:cy, split:split, t:e.pointerType }; movedFar = false; }
+      try { cv.setPointerCapture(e.pointerId); } catch (err){} });
+    cv.addEventListener('pointermove', function(e){ if (!ready) return; var p = local(e);
+      if (pts[e.pointerId]){ pts[e.pointerId] = p; var ids = Object.keys(pts);
+        if (ids.length === 2 && pinch){ var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; return; }
+        if (down){ var dx = p[0] - down.p[0], dy = p[1] - down.p[1]; if (Math.abs(dx) + Math.abs(dy) > 5) movedFar = true;
+          if (movedFar){ tip.hidden = true; stage.classList.add('drag');
+            if (z > 1.001){ var s = scl(); cx = down.cx - dx / s; cy = down.cy - dy / s; clamp(); } else split = Math.max(0, Math.min(1, down.split + dx / w));
+            ask(); } return; } }
+      if (e.pointerType !== 'mouse') return;
+      var i = hit(p[0], p[1]); if (i < 0){ tip.hidden = true; return; }
+      tip.hidden = false; tip.textContent = TV.m.classes[TV.cls[i]].name + ' · ' + TV.tot[i] + ' circRNA molecule' + (TV.tot[i] === 1 ? '' : 's');
+      tip.style.left = Math.min(p[0], w - 190) + 'px'; tip.style.top = Math.min(p[1], h - 40) + 'px'; });
+    function up(e){ var was = down; delete pts[e.pointerId]; pinch = 0; stage.classList.remove('drag');
+      if (was && !movedFar && ready){ showCell(hit(was.p[0], was.p[1])); } down = null; }
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', function(e){ delete pts[e.pointerId]; down = null; pinch = 0; stage.classList.remove('drag'); });
+    cv.addEventListener('pointerleave', function(){ tip.hidden = true; });
+    cv.addEventListener('dblclick', function(e){ var p = local(e); zoomAt(2, p[0], p[1]); });
+    cv.addEventListener('wheel', function(e){ if (!ready || (opt.hero && !(e.ctrlKey || e.metaKey) && z <= 1.001)) return; e.preventDefault(); var p = local(e); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)), p[0], p[1]); }, { passive:false });
+    /* the divider */
+    var sd = null;
+    splitEl.addEventListener('pointerdown', function(e){ sd = { x:e.clientX, s:split }; try { splitEl.setPointerCapture(e.pointerId); } catch (err){} e.preventDefault(); });
+    splitEl.addEventListener('pointermove', function(e){ if (!sd) return; split = Math.max(0, Math.min(1, sd.s + (e.clientX - sd.x) / w)); ask(); });
+    splitEl.addEventListener('pointerup', function(){ sd = null; }); splitEl.addEventListener('pointercancel', function(){ sd = null; });
+    splitEl.addEventListener('keydown', function(e){ var d = e.key === 'ArrowLeft' ? -0.05 : e.key === 'ArrowRight' ? 0.05 : e.key === 'Home' ? -1 : e.key === 'End' ? 1 : 0; if (!d) return; e.preventDefault(); split = Math.max(0, Math.min(1, split + d)); ask(); });
+    stage.querySelector('.tv-zoom').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || !ready) return; var a = b.getAttribute('data-z');
+      if (a === 'fit'){ z = 1; clamp(); ask(); } else zoomAt(a === 'in' ? 1.8 : 1 / 1.8, w / 2, h / 2); });
+    bar.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b || !ready) return; setMode(b.getAttribute('data-m'), b.hasAttribute('data-p') ? +b.getAttribute('data-p') : null); });
+    bar.addEventListener('change', function(e){ if (e.target.tagName !== 'SELECT' || !ready) return; var v = e.target.value; if (v === '') return; setMode('circ', +v); });
+    leg.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; var c = +b.getAttribute('data-c'); on[c] = on[c] ? 0 : 1; b.setAttribute('aria-pressed', on[c] ? 'true' : 'false'); ask(); });
+    card.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('x')){ showCell(-1); return; }
+      var a = b.getAttribute('data-a');
+      if (a === 'zoom' && sel >= 0){ z = Math.max(z, 9); cx = TV.x[sel]; cy = TV.y[sel]; clamp(); needLarge(); if (split > 0.6) split = 0.5; ask(); }
+      if (a === 'show') setMode('circ', +b.getAttribute('data-p')); });
+    resize();
+    var LAYN = { prph:'Peripherin', dapi:'DAPI', bound:'Cell boundaries', rna:'Cytoplasm', sma:'Cell interior' },
+      LAYH = { prph:'neurons', dapi:'nuclei', bound:'ATP1A1, E-cadherin and CD45', rna:'18S rRNA', sma:'&alpha;SMA and vimentin' },
+      LAYC = { bound:'white', rna:'green', sma:'orange' };   /* peripherin yellow and DAPI cyan, as in the paper's figures */
+    function pickHTML(){
+      var m = TV.m, h = TV_SECS.length > 1 ? TV_SECS.map(function(sx, k){ return '<button type="button" data-s="' + k + '" aria-pressed="' + (k === secI) + '">' + sx.label + '</button>'; }).join('') : '';
+      if (m.layers.length) h += (h ? '<span class="sep" aria-hidden="true"></span>' : '') + '<span class="lab">Stains</span>' + m.layers.concat(['dapi']).map(function(n){ return '<button type="button" data-l="' + n + '" aria-pressed="' + !!lay[n] + '">' + LAYN[n] + '</button>'; }).join('') +
+        '<span class="hint">' + m.layers.concat(['dapi']).map(function(n){ return LAYN[n] + ': ' + LAYH[n]; }).join('. ') + '.' + '</span>';
+      if (m.layers.length && xlay().length) h += '<span class="lab">Xenium segmentation stains</span>' + xlay().map(function(n){ return '<button type="button" data-l="' + n + '" aria-pressed="' + !!lay[n] + '">' + LAYN[n] + '</button>'; }).join('') +
+        '<span class="hint">' + xlay().map(function(n){ return LAYN[n] + ': ' + LAYH[n]; }).join('. ') + '. The instrument records these stains to outline cells; they are not cell-type markers.</span>';
+      pick.innerHTML = h; pick.hidden = !h;
+    }
+    function describe(){
+      var m = TV.m, ihc = m.layers.filter(function(n){ return lay[n]; }), parts = [], side = stage.querySelector('.tv-side.l');
+      if (ihc.length) parts.push('immunostaining done on the same section after the Xenium run (' + ihc.map(function(n){ return LAYN[n].toLowerCase() + ', yellow'; }).join('; ') + '), aligned to the Xenium DAPI image');
+      if (!m.layers.length) parts.push('the Xenium stain image (nuclei blue, 18S rRNA green, cell boundaries magenta, &alpha;SMA and vimentin orange)'); else if (lay.dapi) parts.push('DAPI-stained nuclei recorded during the Xenium run (cyan)');
+      var xl = xlay().filter(function(n){ return lay[n]; });
+      if (xl.length) parts.push('Xenium segmentation stains (' + xl.map(function(n){ return LAYN[n].toLowerCase() + ', ' + LAYC[n]; }).join('; ') + ')');
+      side.textContent = m.layers.length ? ihc.concat(lay.dapi ? ['dapi'] : [], xl).map(function(n){ return LAYN[n]; }).join(' + ') : 'Stain image';
+      cap.innerHTML = 'A human dorsal root ganglion in cross-section: one of the ten Xenium sections, cropped to the ganglion (' + fmt(m.w * m.umPerPx / 1000, 1) + ' mm across). Left of the divider: ' + parts.join(', with ') + '. Right: the same tissue as data, ' + intc(m.cells) + ' cells. Drag the divider, click a cell, or pick a circRNA.' +
+        (opt.hero ? ' <a href="#/tissue">Open the full viewer</a>.' : '');
+    }
+    function loadSection(k){
+      secI = k; ready = false; sel = -1; card.hidden = true; tip.hidden = true; msg.hidden = false; msg.textContent = 'Loading the section…'; var dir = TV_SECS[k].dir;
+      tissueLoad(dir).then(function(T){
+        if (!alive() || TV_SECS[secI].dir !== dir) return;
+        TV = T; var m = TV.m, top = m.probes.slice(0, opt.hero ? 2 : 5);
+        lay = {}; if (m.layers.length){ lay.dapi = true; m.layers.forEach(function(n){ lay[n] = true; }); }
+        on = [1,1,1,1,1,1,1,1,1]; z = 1; cx = m.w / 2; cy = m.h / 2; wantL = !opt.hero;
+        bar.innerHTML = '<button type="button" data-m="types" aria-pressed="true">Cell types</button><button type="button" data-m="load" aria-pressed="false">circRNA per cell</button><span class="sep" aria-hidden="true"></span>' +
+          top.map(function(q, i){ return '<button type="button" data-m="circ" data-p="' + i + '" aria-pressed="false">' + esc(q.label) + '</button>'; }).join('') +
+          '<select aria-label="Show another circRNA in the tissue"><option value="">More circRNAs</option><option value="-1">All ' + m.probes.length + ' together</option>' +
+          m.probes.map(function(q, i){ return '<option value="' + i + '">' + esc(q.label) + ' (' + intc(q.n) + ')</option>'; }).join('') + '</select>';
+        pickHTML(); describe();
+        var first = fetchPic(dir + stack()[0] + '_s.webp');
+        var go = function(){ if (!alive() || TV !== T) return; ready = true; msg.hidden = true; resize(); setMode('types'); if (opt.onSection) opt.onSection(TV);
+          if (!reduce) setTimeout(function(){ if (alive() && split > 0.92) animateSplit(0.5); }, 500);
+          var idle = window.requestIdleCallback || function(f){ setTimeout(f, 1500); }; idle(function(){ if (alive() && TV === T) tissueMolecules(T); }); };
+        if (first.ok) go(); else first.addEventListener('load', go);
+      }).catch(function(){ msg.hidden = false; msg.textContent = 'The tissue data did not load. Reload the page to try again.'; });
+    }
+    pick.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-s')){ var k = +b.getAttribute('data-s'); if (k !== secI) loadSection(k); return; }
+      if (!ready) return; var n = b.getAttribute('data-l'); if (lay[n] && stack().length < 2) return;   /* keep at least one stain on */
+      lay[n] = !lay[n]; b.setAttribute('aria-pressed', String(!!lay[n])); describe(); if (split < 0.08) animateSplit(0.5); ask(); });
+    loadSection(0);
+    return { resize: resize };
+  }
+  function tissueView(){
+    atlasCSS(); tissueCSS();
+    app.innerHTML = '<div class="wrap"><header class="top"><h1>Tissue view</h1><p class="lede">A cross-section of a human dorsal root ganglion, as the Xenium instrument recorded it: every cell that passed quality control, and every molecule detected by the 110 circRNA probes that passed quality control. Zoom in until single molecules separate.</p></header>' +
+      '<div id="tv-full"></div>' +
+      '<section class="block"><h2>What you are looking at</h2><div class="tvnotes" id="tv-notes"></div></section></div>';
+    var v = tissueViewer(document.getElementById('tv-full'), { onSection:function(T){
+      var m = T.m, el = document.getElementById('tv-notes'); if (!el) return;
+      el.innerHTML = '<div><h3>The image</h3>' + (m.layers.length ?
+        '<p>DAPI (nuclei, cyan) was recorded by the Xenium instrument during the run that probed for RNA, so nuclei and molecules line up without any registration.</p><p style="margin-top:8px">Peripherin (yellow) was immunostained on the same section after the Xenium run and scanned on a slide scanner. For display, that image was aligned to the Xenium DAPI image with an affine transform; the registration used for the analyses is described in the Methods of the paper. Colors follow the figures of the paper. Brightness is scaled for display and is not quantitative.</p>' +
+        ((m.xenLayers || []).length ? '<p style="margin-top:8px">The Xenium instrument also records three stains that its software uses to outline cells: a cell-boundary stain (antibodies to ATP1A1, E-cadherin and CD45), a cytoplasm stain (18S ribosomal RNA) and a cell-interior stain (antibodies to &alpha;SMA and vimentin). They are off by default. They show how cells were outlined and are not cell-type markers.</p>' : '') :
+        '<p>Four fluorescence stains recorded by the instrument on the same section that was probed for RNA, so image and molecules line up without any registration: ' + m.stains.map(esc).join('; ') + '.</p>') + '</div>' +
+        '<div><h3>The dots</h3><ul><li><b>Cell types:</b> ' + intc(m.cells) + ' cells, colored by the eight cell classes used in the paper, with unassigned cells in gray. Neurons are drawn with their segmented outline.</li><li><b>circRNA per cell:</b> all circRNA molecules assigned to the cell.</li><li><b>A single circRNA:</b> each dot is one detected molecule, ' + intc(m.molecules) + ' in total.</li></ul></div>' +
+        '<div><h3>Filters</h3><p>' + esc(m.filters) + ' The same filters as in the paper.</p></div>' +
+        '<div><h3>Keep in mind</h3><p>The view is one section from one donor, cropped to the ganglion; nerve and surrounding tissue lie partly outside the frame. The numbers elsewhere in the atlas pool all ten sections, so they differ from the counts shown here. Probes report relative, not absolute, abundance.</p></div>';
+    } });
+    window._redraw = v.resize;
   }
   /* ---------- How to use the atlas: four worked questions ---------- */
   function useView(){
@@ -1822,6 +2162,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
     if (h.indexOf('/q/') === 0){ F.q = h.slice(3); F.shown = 50; history.replaceState(null, '', '#/explore'); nav('explore'); setTitle('Explore'); explore(); return true; }
     if (h === '/explore/rodent'){ F.rod = true; F.shown = 50; history.replaceState(null, '', '#/explore'); nav('explore'); setTitle('Explore'); explore(); return true; }
     if (h === '/explore'){ nav('explore'); setTitle('Explore'); explore(); return true; }
+    if (h === '/tissue'){ nav('explore'); setTitle('Tissue view'); tissueView(); return true; }
     if (h === '/use'){ nav('use'); setTitle('How to use the atlas'); useView(); return true; }
     if (h.indexOf('/circ/') === 0){ nav(''); detail(h.slice(6)); return true; }
     if (h === '/celltypes'){ nav('celltypes'); setTitle('Cell types'); cellTypes(); return true; }
