@@ -148,6 +148,8 @@ ol.pubs{margin:0;padding-left:1.8em;display:flex;flex-direction:column;gap:16px}
 ol.pubs li{padding-left:6px;max-width:82ch}
 ol.pubs li::marker{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.875rem}
 .me{font-weight:700}
+@media (min-width:761px){.rows.fixed-go a.go{min-width:9.5em;text-align:right}}
+.pg-mark{width:132px;height:auto;border-radius:24px}
 .pub-title{font-weight:600}
 ul.rlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 ul.rlist li{max-width:82ch;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -266,6 +268,7 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
       <li><a href="tools/">Data &amp; Tools</a></li>
       <li><a href="ph-plants/">PH Plants</a></li>
       <li><a href="#people">People</a></li>
+      <li><a href="#pain-group">Pain Group</a></li>
       <li><a href="#funding">Funding</a></li>
       <li><a href="#news">News</a></li>
       <li><a href="#rnaclub">NM RNA Club</a></li>
@@ -451,7 +454,7 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
       </div>
       <p>Hello, I'm Bryan! My journey began in the humble town of Capoocan, Leyte in the Philippines. I'm a Registered Nurse, holding a Bachelor's degree in Nursing from Western Leyte College of Ormoc City. My fascination with the human body and its intricate workings led me to dedicate my career to helping others. It was during this time that I discovered my passion for research.</p>
       <p>To further my education and delve into the world of research, I pursued advanced studies at Sahmyook University in Seoul, South Korea. There, I earned both my Master's and PhD degrees in Pharmacology, specializing in Neuropharmacology. Subsequently, I pursued postdoctoral training in molecular biology and functional genomics at the University of Texas at Dallas and later at the University of Wisconsin-Madison.</p>
-      <p>Today, I am an Assistant Professor of Research in the Department of Anesthesiology &amp; Critical Care Medicine, with a secondary appointment in the Department of Neurosciences, at the University of New Mexico School of Medicine, where I founded my lab in September 2023 as part of the Translational Pain Research Group. I also co-founded the New Mexico RNA Club, an RNA Society-accredited RNA Salon, and serve as a DOST Balik Scientist, returning to the Philippines to help build neuroscience research capacity.</p>
+      <p>Today, I am an Assistant Professor of Research in the Department of Anesthesiology &amp; Critical Care Medicine, with a secondary appointment in the Department of Neurosciences, at the University of New Mexico School of Medicine, where I founded my lab in September 2023 as part of the <a href="#pain-group">Translational Pain Group</a>. I also co-founded the New Mexico RNA Club, an RNA Society-accredited RNA Salon, and serve as a DOST Balik Scientist, returning to the Philippines to help build neuroscience research capacity.</p>
       <p>My research primarily focuses on unraveling the intricate molecular mechanisms underlying chronic pain and its associated disorders, including addiction, depression, and anxiety. My ultimate goal is to develop effective and non-addictive pain therapeutics. I'm deeply passionate about my research because I firmly believe it has the potential to make a significant impact on the lives of millions of individuals who suffer from chronic pain.</p>
       <div class="stack" style="gap:10px;padding-top:8px">
         <h3 style="font-size:1.25rem;font-weight:600">Service and leadership</h3>
@@ -570,7 +573,7 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
       <p style="font-size:0.875rem">Equal Opportunity Employer</p>
     </div>
     <div class="stack" style="padding:8px 0">
-      <h2 style="font-size:1.5rem">Translational Pain Research Group at UNM</h2>
+      <h2 style="font-size:1.5rem">Translational Pain Group at UNM</h2>
       <ul class="plain">
         <li><a href="https://vivo.health.unm.edu/display/n19374">Dr. Karin Westlund High</a></li>
         <li><a href="https://hsc.unm.edu/directory/ehsanian-reza.html">Dr. Reza Ehsanian</a></li>
@@ -710,6 +713,62 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
       </table>
     </div>
     <p class="src">NIH awards as listed in <a href="https://reporter.nih.gov/">NIH RePORTER</a>, checked October 2026.</p>
+  </div></div>
+</section>
+
+<!-- TRANSLATIONAL PAIN GROUP (live since Dec 8, 2026) -->
+<section id="pain-group" data-view hidden>
+  <div class="band"><div class="wrap stack">
+    <img class="pg-mark" src="img/pain-group-mark.jpg" width="640" height="505" alt="Group emblem: a spinal cord cross-section drawn with a DNA strand and circuit lines.">
+    <h1>Translational Pain Group</h1>
+    <p class="lead">Clinicians and scientists at the University of New Mexico Health Sciences Center who study human pain together: in the clinic, in nerve tissue given by organ donors, and in single cells and molecules. The group is led by Reza Ehsanian, MD, PhD.</p>
+    <p class="note">Why it matters here: in 2024, New Mexico's opioid overdose death rate was 24.1 per 100,000 people, about 1.5 times the U.S. rate of 16.0 (<a href="https://www.kff.org/mental-health/state-indicator/opioid-overdose-death-rates/">KFF</a>).</p>
+  </div></div>
+  <div class="section" style="padding-top:24px"><div class="wrap">
+    <h2>One pathway, four kinds of expertise</h2>
+    <ul class="rows fixed-go">
+      <li><b>Patients and donors</b><p>Pain medicine and critical care anesthesiology at UNM Hospital, and a satellite Human Tissue Repository, operated with New Mexico Donor Services, that banks dorsal root ganglia (DRG) and matched blood from consented organ donors.</p></li>
+      <li><b>Function</b><p>Intracellular recordings from single sensory neurons that relate each neuron's electrical signature to what it senses (<a href="https://pubmed.ncbi.nlm.nih.gov/23155179/">Boada, <i>J Neurophysiol</i> 2013</a>), and behavioral pharmacology for testing non-opioid treatments.</p></li>
+      <li><b>RNA regulation</b><p>Circular and other non-coding RNAs in human DRG, measured by total RNA sequencing and spatial transcriptomics and shared in the <a href="circrna-atlas/">circRNA Atlas</a>.</p></li>
+      <li><b>Data and study design</b><p>Biostatistics for genomic studies, computational single-cell methods, and clinical research design.</p></li>
+    </ul>
+  </div></div>
+  <div class="section alt"><div class="wrap">
+    <div class="head-row"><h2>People</h2></div>
+    <p class="note" style="margin-top:8px">Nine faculty from four UNM Health Sciences units: Anesthesiology &amp; Critical Care Medicine, Neurosciences, Internal Medicine, and the College of Nursing.</p>
+    <ul class="rows fixed-go">
+        <li><b>Reza Ehsanian, MD, PhD</b><p>Group lead. Vice Chair for Research and Assistant Professor, Anesthesiology &amp; Critical Care Medicine. Pain medicine physician; works to bring basic science into treatments for chronic pain and spinal cord injury.</p><a class="go" href="https://hsc.unm.edu/directory/ehsanian-reza.html">UNM profile</a></li>
+        <li><b>Mario Danilo Boada, PhD</b><p>Associate Professor, Anesthesiology &amp; Critical Care Medicine. Sensory neurobiology; intracellular recording from single sensory neurons and how their electrical signature relates to what they sense.</p><a class="go" href="https://hsc.unm.edu/medicine/departments/anesthesiology/research/meet-researchers.html">Department page</a></li>
+        <li><b>June Bryan I. de la Peña, MS, PhD</b><p>Assistant Professor of Research, Anesthesiology &amp; Critical Care Medicine, with a secondary appointment in Neurosciences. RNA regulation in human sensory neurons; directs the satellite Human Tissue Repository.</p><a class="go" href="#people">Lab page</a></li>
+        <li><b>Ross Hanson, MD</b><p>Division Chief, Anesthesia Critical Care, Anesthesiology &amp; Critical Care Medicine. Critical care and cardiothoracic anesthesiology.</p><a class="go" href="https://hsc.unm.edu/directory/hanson-ross.html">UNM profile</a></li>
+        <li><b>Huining Kang, PhD</b><p>Department of Internal Medicine and the Biostatistics Shared Resource, UNM Comprehensive Cancer Center. Biostatistics for genomic studies.</p><a class="go" href="https://hsc.unm.edu/directory/kang-huining.html">UNM profile</a></li>
+        <li><b>Shahani Noor, PhD</b><p>Assistant Professor, Department of Neurosciences. Regulatory roles of non-coding circular RNAs.</p><a class="go" href="https://hsc.unm.edu/directory/noor-shahani.html">UNM profile</a></li>
+        <li><b>Timothy R. Petersen, PhD</b><p>Research Assistant Professor, Anesthesiology &amp; Critical Care Medicine, with a joint appointment in Obstetrics &amp; Gynecology. Clinical research design, IRB considerations, and data analysis.</p><a class="go" href="https://hsc.unm.edu/medicine/departments/anesthesiology/research/meet-researchers.html">Department page</a></li>
+        <li><b>Karin Westlund High, PhD</b><p>Distinguished Professor, Anesthesiology &amp; Critical Care Medicine. More than 40 years in chronic pain research; behavioral pharmacology and non-opioid therapeutics.</p><a class="go" href="https://hsc.unm.edu/directory/high-karin.html">UNM profile</a></li>
+        <li><b>Xiaozhong Yu, MD, PhD, MPH</b><p>Professor, College of Nursing. Environmental health and toxicology; computational and high-content single-cell methods.</p><a class="go" href="https://hsc.unm.edu/directory/yu-xiaozhong.html">UNM profile</a></li>
+    </ul>
+  </div></div>
+  <div class="section"><div class="wrap stack" style="gap:20px">
+    <h2>Published together</h2>
+    <p class="note">Papers with two or more members of the group among the authors. Members are in bold.</p>
+    <ol class="pubs">
+        <li>Goins AE, Goyal S, Zurek NA, Demeter JB, Propsom K, Gravelle A, <b class="me">Noor S</b>, Koch MR, <b class="me">de la Peña JBI</b>, Lacagnina MJ, Alles SRA. <span class="pub-title">Sex-specific neuroimmune pathophysiological signatures in a mouse model of chronic back pain.</span> <i>J Pain</i>. 2026;50:106427. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/42674133/">42674133</a>.</li>
+        <li>Demeter JB, McNally SD, Koch MR, Thiyagarajan S, Montoya JA, Vega L, Abboud P, Alles SRA, <b class="me">Ehsanian R</b>, <b class="me">de la Peña JBI</b>. <span class="pub-title">Opioid Exposure Induces the Expression of the Purinergic Receptor <i>P2RY11</i> in Human Nociceptors.</span> <i>Cells</i>. 2026;15(16):1464. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/42645192/">42645192</a>.</li>
+        <li>Koch MR, Demeter JB, Hochrein M, Alles SRA, <b class="me">Westlund KN</b>, <b class="me">Ehsanian R</b>, <b class="me">de la Peña JBI</b>. <span class="pub-title">Characterization of the circular RNA landscape of human dorsal root ganglia reveals a neurotrophin-related circRNA is modulated by opioid exposure.</span> <i>Pain</i>. 2026;167(7):1615-1630. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/42152618/">42152618</a>.</li>
+        <li>Madrid R, Buttner JA, Shilling M, Thiyagarajan S, <b class="me">Hanson RS</b>, <b class="me">Ehsanian R</b>, <b class="me">Petersen TR</b>. <span class="pub-title">Statistics for the Clinician I: Categorical Variables.</span> <i>Semin Cardiothorac Vasc Anesth</i>. 2025;29(4):240-245. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/41106823/">41106823</a>.</li>
+        <li>Zurek NA, Shilling MW, Demeter JB, <b class="me">Ehsanian R</b>, Adams IM, Goins AE, Goyal S, Séguéla P, <b class="me">de la Peña JBI</b>, Kunamneni A, <b class="me">Westlund KN</b>, Alles SR. <span class="pub-title">Humanized anti-P2X4 scFv reduces ATP-induced P2X4 currents and modulates excitability in human DRG neurons.</span> <i>Mol Pain</i>. 2025;21:17448069251376200. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/40856314/">40856314</a>.</li>
+        <li>Demeter JB, Zurek NA, Koch MR, Goins AE, Holguin CO, Shilling MW, Davis MS, <b class="me">Ehsanian R</b>, Alles SR, <b class="me">de la Peña JBI</b>. <span class="pub-title">Gabapentin&#x27;s effect on human dorsal root ganglia: Donor-specific electrophysiological and transcriptomic profiles.</span> <i>Mol Pain</i>. 2025;21:17448069251361712. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/40657722/">40657722</a>.</li>
+    </ol>
+    <p class="note">In 2026, Drs. Ehsanian and de la Peña were invited speakers in the seminar series of the Center for Advanced Pain Studies at the University of Texas at Dallas.</p>
+  </div></div>
+  <div class="section alt"><div class="wrap">
+    <h2>Open data and shared space</h2>
+    <ul class="rows fixed-go">
+      <li><b>circRNA Atlas</b><p>30,057 circular RNAs in human DRG from 35 donors: abundance, the cells that express them, and how they change with opioid exposure. Free to explore and download.</p><a class="go" href="circrna-atlas/">Open</a></li>
+      <li><b>Data &amp; Tools</b><p>Data and protocols from other published studies of human DRG and human nociceptors.</p><a class="go" href="tools/">Open</a></li>
+      <li><b>Laboratories</b><p>Bench work is based in the Anesthesiology Pain Laboratories at the UNM Health Sciences Center, with facilities for cell culture, biochemistry, behavioral pharmacology, electrophysiology, and immunohistochemistry.</p><a class="go" href="https://hsc.unm.edu/medicine/departments/anesthesiology/research/">Department research</a></li>
+    </ul>
+    <p class="src" style="margin-top:24px">Titles and affiliations follow UNM's public faculty pages, checked December 2026. This page is kept by the de la Peña Lab on behalf of the group. We are grateful to the organ donors and their families, and to New Mexico Donor Services.</p>
   </div></div>
 </section>
 
