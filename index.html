@@ -71,7 +71,7 @@ p{margin:0;text-wrap:pretty}
 .nav ul a:hover{color:#fff;text-decoration:none}
 .nav ul a[aria-current="page"]{color:#fff}
 .nav .menu{display:none;background:none;border:0;color:var(--on-dark);font:inherit;font-size:.875rem;padding:12px 0;cursor:pointer}
-@media (max-width:1100px){
+@media (max-width:880px){
   .nav .menu{display:block}
   .nav ul{display:none;position:absolute;left:0;right:0;top:48px;flex-direction:column;gap:0;background:rgba(22,22,23,.97);padding:4px var(--gutter) 20px}
   .nav ul.open{display:flex}
@@ -150,6 +150,16 @@ ol.pubs li::marker{color:var(--muted);font-variant-numeric:tabular-nums;font-siz
 .me{font-weight:700}
 @media (min-width:761px){.rows.fixed-go a.go{min-width:9.5em;text-align:right}}
 .pg-mark{width:132px;height:auto;border-radius:24px}
+#funding-sec,#resources-sec{scroll-margin-top:64px}
+details.fold > summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;min-height:32px}
+details.fold > summary::-webkit-details-marker{display:none}
+details.fold > summary::after{content:"+";color:var(--muted)}
+details.fold[open] > summary::after{content:"\2212"}
+details.fold > summary h2{margin:0}
+details.fold > summary .n{color:var(--muted);font-size:.9375rem}
+details.fold[open] > summary{margin-bottom:16px}
+details.more > summary{color:var(--link);font-size:1rem}
+#news td.date{width:11.5em}
 .pub-title{font-weight:600}
 ul.rlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 ul.rlist li{max-width:82ch;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -271,13 +281,10 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
       <li><a href="circrna-atlas/">circRNA Atlas</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
-      <li><a href="tools/">Data &amp; Tools</a></li>
       <li><a href="ph-plants/">PH Plants</a></li>
       <li><a href="#people">People</a></li>
       <li><a href="#pain-group">Pain Group</a></li>
-      <li><a href="#funding">Funding</a></li>
       <li><a href="#news">News</a></li>
-      <li><a href="#rnaclub">NM RNA Club</a></li>
     </ul>
   </div>
 </nav>
@@ -339,18 +346,6 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
     </div>
   </div>
 
-  <div class="home-sec" role="region" aria-labelledby="res-h" style="padding-top:0">
-    <div class="wrap">
-      <h2 id="res-h">Built for the field</h2>
-      <ul class="rows">
-        <li><b>Data &amp; Tools</b><p>Data and protocols from our other published studies, including an interactive morphine time course in human nociceptors.</p><a class="go" href="tools/">Open</a></li>
-        <li><b>Philippine Medicinal Plants</b><p>Photos, graded evidence, traditional uses, and research gaps for the 90 plants in the encyclopedia of the Philippine Institute of Traditional and Alternative Health Care. The interactive companion to our systematic review in <i>Pharmaceuticals</i> (2026).</p><a class="go" href="ph-plants/">Open</a></li>
-        <li><b>Protocol</b><p>Inhibition of nonsense-mediated decay in dorsal root ganglion neurons, <i>Methods in Molecular Biology</i> 2025.</p><a class="go" href="https://doi.org/10.1007/978-1-0716-4726-4_15">Read</a></li>
-        <li><b>New Mexico RNA Club</b><p>An RNA Society-accredited RNA Salon we co-founded for RNA researchers across New Mexico.</p><a class="go" href="#rnaclub">Visit</a></li>
-      </ul>
-    </div>
-  </div>
-
   <div class="home-sec" role="region" aria-labelledby="also-h" style="padding-top:0">
     <div class="wrap">
       <div class="head-row"><h2 id="also-h">Also from the lab</h2><a href="#publications">All publications</a></div>
@@ -371,7 +366,6 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
       <ul class="team">
         <li><img src="img/pi_headshot.jpg" alt="" width="600" height="720" loading="lazy"><b>June Bryan de la Peña</b><span>Principal Investigator</span></li>
         <li><img src="img/campomayor.jpg" alt="" width="400" height="600" loading="lazy"><b>Bon Campomayor</b><span>Postdoctoral Fellow</span></li>
-        <li><img src="img/demeter.jpg" alt="" width="512" height="600" loading="lazy"><b>Jenna Demeter</b><span>Research Scientist</span></li>
         <li><img src="img/koch.jpg" alt="" width="403" height="600" loading="lazy"><b>Maddy Koch</b><span>PhD Student</span></li>
         <li><img src="img/leyrita.jpg" alt="" width="480" height="600" loading="lazy"><b>Quisha Leyrita</b><span>MS Student</span></li>
         <li><img src="img/madison.jpg" alt="" width="180" height="267" loading="lazy" style="object-position:50% 48%"><b>Madison Hochrein</b><span>Medical Student</span></li>
@@ -431,15 +425,41 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
       <p>Dr. de la Peña directs a satellite Human Tissue Repository operated with New Mexico Donor Services, which banks DRG and matched blood from consented organ donors. The lab also applies spatial transcriptomics (10x Genomics Xenium) to map RNA expression in human DRG at single-cell resolution.</p>
     </div>
     <div class="topic">
-      <h2>Foundations: translational control in pain</h2>
+      <h2>Earlier work</h2>
       <p>During postdoctoral training, Dr. de la Pe&ntilde;a led or contributed to work showing that RNA control mechanisms in DRG neurons shape pain plasticity. This work showed that inhibiting nonsense-mediated decay induces nociceptive sensitization through the integrated stress response (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10124962/">de la Pe&ntilde;a et al., <i>J Neurosci</i> 2023</a>), that the RNA-binding protein HuR is integral to nociceptor function in mice and humans (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9761683/">Kunder et al., <i>J Neurosci</i> 2022</a>), and that a peptide encoded by an upstream open reading frame promotes pain sensitization (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8119312/">Barragan-Iglesias et al., <i>Pain</i> 2021</a>). It also identified Arc as a regulator of neurogenic inflammation in the skin (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8445061/">de la Pe&ntilde;a et al., <i>J Neurosci</i> 2021</a>) and c-Fos as a downstream target of S6 kinase signaling in inflammatory pain (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9169231/">de la Pe&ntilde;a et al., <i>Br J Pharmacol</i> 2021</a>).</p>
+      <p>Before pain research, Dr. de la Peña's work in South Korea (1) defined the long-term effects of adolescent cigarette smoke exposure, (2) evaluated the abuse potential of anesthetics and novel psychoactive substances, (3) developed transcriptomic models of ADHD-like phenotypes, and (4) characterized natural products with sedative, anxiolytic, and antidepressant-like effects.</p>
       <div class="figs">
         <figure class="fig"><img src="img/fig2019.jpg" alt="Schematic of a pain pathway from inflamed skin through sensory nerve fibers and the dorsal root ganglion to the spinal cord dorsal horn" width="857" height="1200" loading="lazy"><figcaption>RNA control in pain-sensing neurons. From <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7721054/">de la Peña et al., <i>WIREs RNA</i> 2019</a>.</figcaption></figure>
       </div>
     </div>
-    <div class="topic">
-      <h2>Earlier work</h2>
-      <p>Before pain research, Dr. de la Peña's work in South Korea (1) defined the long-term effects of adolescent cigarette smoke exposure, (2) evaluated the abuse potential of anesthetics and novel psychoactive substances, (3) developed transcriptomic models of ADHD-like phenotypes, and (4) characterized natural products with sedative, anxiolytic, and antidepressant-like effects.</p>
+    <div class="topic" id="resources-sec">
+      <h2>Data, tools, and community</h2>
+      <p>Open data, tools, and community from the lab.</p>
+      <ul class="rows fixed-go" style="margin-top:0">
+        <li><b>circRNA Atlas</b><p>Every circular RNA we have mapped in human dorsal root ganglia: abundance across donors, the cells that express each one, and how they changed with opioid exposure.</p><a class="go" href="circrna-atlas/">Open</a></li>
+        <li><b>Data &amp; Tools</b><p>Data and protocols from our other published studies, including an interactive morphine time course in human nociceptors.</p><a class="go" href="tools/">Open</a></li>
+        <li><b>Philippine Medicinal Plants</b><p>Photos, graded evidence, traditional uses, and research gaps for the 90 plants in the encyclopedia of the Philippine Institute of Traditional and Alternative Health Care. The interactive companion to our systematic review in <i>Pharmaceuticals</i> (2026).</p><a class="go" href="ph-plants/">Open</a></li>
+        <li><b>Protocol</b><p>Inhibition of nonsense-mediated decay in dorsal root ganglion neurons, <i>Methods in Molecular Biology</i> 2025.</p><a class="go" href="https://doi.org/10.1007/978-1-0716-4726-4_15">Read</a></li>
+        <li><b>New Mexico RNA Club</b><p>An RNA Society-accredited RNA Salon we co-founded for RNA researchers across New Mexico.</p><a class="go" href="#rnaclub">Visit</a></li>
+      </ul>
+    </div>
+    <div class="topic" id="funding-sec">
+      <h2>Funding</h2>
+      <p>Our research is supported by the following sponsors. We are grateful to the organ donors and their families, and to New Mexico Donor Services, whose generosity makes our human tissue research possible.</p>
+    <div class="table-box">
+      <table>
+        <thead><tr><th scope="col">Sponsor</th><th scope="col">Award</th><th scope="col">Title</th><th scope="col">Role</th><th scope="col">Period</th></tr></thead>
+        <tbody>
+          <tr><td>NIH HEAL Initiative, National Center for Advancing Translational Sciences (funded by NINDS)</td><td><a href="https://reporter.nih.gov/project-details/11216831">1R03TR005864-01</a></td><td>Role of PRR14 in Human Sensory Neurons in Oxaliplatin-Induced Peripheral Neuropathy</td><td>Contact PI (with Sascha R. Alles)</td><td class="date">Sept 2025 to Aug 2027</td></tr>
+          <tr><td>NIH, National Institute of General Medical Sciences, AIM CoBRE (P20GM121176)</td><td><a href="https://reporter.nih.gov/project-details/11535946">Research Project 5203</a></td><td>Investigating the Role of CircRNAs in Pain and Nociceptive Sensitization</td><td>Project Leader</td><td class="date">2025 to 2027</td></tr>
+          <tr><td>UNM Health Sciences Center</td><td>Pilot Funding Program</td><td>Pain, opioids, and circular RNAs</td><td>PI</td><td class="date">2026</td></tr>
+          <tr><td>Anthropic</td><td>AI for Science award</td><td>Role of circRNA in pain and nociception</td><td>PI</td><td class="date">2026</td></tr>
+          <tr><td>RNA Society, co-sponsored by Lexogen</td><td>RNA Salon award</td><td>New Mexico RNA Club</td><td>Organizer</td><td class="date">2025 to 2028</td></tr>
+          <tr><td>UNM Department of Anesthesiology &amp; Critical Care Medicine</td><td>Start-up funds</td><td>Lab establishment</td><td>PI</td><td class="date">Since 2023</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">NIH awards as listed in <a href="https://reporter.nih.gov/">NIH RePORTER</a>, checked October 2026.</p>
     </div>
   </div></div>
 </section>
@@ -493,12 +513,6 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
         <h3>Nicole Bon A. Campomayor, MS, PhD</h3><span class="role">Postdoctoral Fellow</span>
         <p>Bon investigates the neuromolecular mechanisms that drive chronic pain, with the long-term goal of contributing to non-addictive pain therapeutics.</p>
         <details class="bio"><summary>Full bio</summary><p>Bon grew up in the coastal town of Carigara, Leyte in the Philippines, where an early fascination with marine life and the natural world set the foundation for his research journey. He earned his bachelor's degree in Marine Biology from Visayas State University (ViSCA), focusing on phytoplankton ecology, before pursuing graduate studies abroad. At Sahmyook University in Seoul, South Korea, he completed his MS in Convergence Science specializing in plant cytogenetics. His work included developing microsatellite probes for subgenome discrimination in economically valued crops.</p><p>He later transitioned into neuroscience and completed his PhD in Convergence Science with a focus on neuropharmacology. His doctoral work examined molecular pathways underlying Alzheimer's disease, Parkinson's disease, major depressive disorder, sleep and chronic stress-related dysfunction, aging-associated cognitive decline, and drug addiction using rodent models. His research spans molecular, cellular, and behavioral approaches.</p><p>In the de la Peña Lab within the Department of Anesthesiology &amp; Critical Care Medicine at the University of New Mexico, Bon investigates the neuromolecular mechanisms that drive chronic pain. His long-term goal is to contribute to the development of non-addictive pain therapeutics that can meaningfully improve the lives of individuals living with persistent pain.</p></details>
-      </div></div>
-
-      <div class="person"><img class="avatar" src="img/demeter.jpg" alt="Jenna Demeter" width="512" height="600"><div class="who">
-        <h3>Jenna Demeter, MS</h3><span class="role">Research Scientist</span>
-        <p>Jenna harnesses the rich information contained within human transcriptomic data and employs complementary wet lab approaches to identify cellular mechanisms and therapeutic targets of various chronic pain conditions. She is first author of the lab's <i>P2RY11</i> study (<i>Cells</i> 2026) and gabapentin study (<i>Molecular Pain</i> 2025).</p>
-        <details class="bio"><summary>Full bio</summary><p>Jenna grew up in Springfield, Ohio, where she began to appreciate the intricacies of disease, including its cellular basis and multifactorial influences. Jenna further developed her fascination with the cellular and molecular underpinnings of physiology and pathophysiology at the University of Tennessee, Knoxville. She pursued a bachelor's in Biochemistry and Cellular and Molecular Biology and contextualized cellular phenomena in a broader social context through a Public Health minor. There Jenna also gained a deeper understanding of metabolic and nutritional influences on physiology and disease while pursuing a master's in Biomedical Nutrition Science. Her undergraduate and graduate research focused on the interplay of transcriptional and metabolic processes on cellular differentiation and metabolic states, specifically in adipose tissues.</p></details>
       </div></div>
       </div>
     </div>
@@ -569,6 +583,7 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
     <div class="stack" style="gap:14px;padding-top:12px">
       <h2 style="font-size:1.625rem">Alumni</h2>
       <ul class="alumni">
+        <li><b>Jenna Demeter, MS</b>, Research Scientist (first author, <i>Cells</i> 2026 and <i>Molecular Pain</i> 2025)</li>
         <li><b>Ericka Torres</b>, Summer Undergraduate Researcher</li>
         <li><b>Athena Amindyas</b>, Summer Undergraduate Researcher</li>
         <li><b>Sherwin Thiyagarajan</b>, Undergraduate Researcher (co-author, <i>Cells</i> 2026)</li>
@@ -599,13 +614,8 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
       <p style="font-size:0.875rem">Equal Opportunity Employer</p>
     </div>
     <div class="stack" style="padding:8px 0">
-      <h2 style="font-size:1.5rem">Translational Pain Group at UNM</h2>
-      <ul class="plain">
-        <li><a href="https://vivo.health.unm.edu/display/n19374">Dr. Karin Westlund High</a></li>
-        <li><a href="https://hsc.unm.edu/directory/ehsanian-reza.html">Dr. Reza Ehsanian</a></li>
-        <li><a href="https://hsc.unm.edu/medicine/departments/anesthesiology/research/meet-researchers.html">Dr. Mario Danilo Boada</a></li>
-        <li><a href="https://vivo.health.unm.edu/display/n29907">Dr. Tim Petersen</a></li>
-      </ul>
+      <h2 style="font-size:1.5rem">Translational Pain Group</h2>
+      <p>The lab is part of the <a href="#pain-group">Translational Pain Group</a>, clinicians and scientists at UNM who study human pain together.</p>
     </div>
   </div></div>
 </section>
@@ -700,47 +710,25 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
       </ol>
     </div>
 
-    <div class="stack">
-      <h2>Book chapters</h2>
+    <details class="fold">
+      <summary><h2>Book chapters</h2><span class="n">3</span></summary>
       <ul class="chapters">
 <li><img src="img/cover_mmb.jpg" alt="Cover of RNA Analysis, Methods in Molecular Biology volume 2962" width="64" loading="lazy"><div>Koch MR, Demeter JB, Chase R, Kunder NP, Lou TF, Shukla TN, <b class="me">de la Peña JBI</b>. <span class="pub-title">Inhibition of Nonsense-Mediated Decay in Dorsal Root Ganglion Neurons.</span> In: Delpy L, ed. <i>RNA Analysis. Methods in Molecular Biology</i>. 2025;2962:217-235. doi: <a href="https://doi.org/10.1007/978-1-0716-4726-4_15">10.1007/978-1-0716-4726-4_15</a>. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/40699432/">40699432</a>.</div></li>
 <li><img src="img/cover_oxford.jpg" alt="Cover of The Oxford Handbook of Neuronal Protein Synthesis" width="64" loading="lazy"><div>Loerch S, <b class="me">de la Peña JB</b>, Song J, Pancrazio JJ, Price TJ, Campbell ZT. <span class="pub-title">Translational controls in pain.</span> In: Sossin WS, ed. <i>The Oxford Handbook of Neuronal Protein Synthesis</i>. Oxford University Press; 2018. doi: <a href="https://doi.org/10.1093/oxfordhb/9780190686307.001.0001">10.1093/oxfordhb/9780190686307.001.0001</a>.</div></li>
 <li><img src="img/cover_adhd.jpg" alt="Cover of ADHD: New Directions in Diagnosis and Treatment" width="64" loading="lazy"><div><b class="me">de la Peña JB</b>, Botanas CJ, Tampus R, dela Peña IJ, Kim HJ, dela Peña I, Cheong JH. <span class="pub-title">Updates on the use of natural treatments for attention-deficit hyperactivity disorder (ADHD).</span> In: Norvilitis JM, ed. <i>ADHD: New Directions in Diagnosis and Treatment</i>. InTechOpen; 2015:351. doi: <a href="https://doi.org/10.5772/60840">10.5772/60840</a>.</div></li>
       </ul>
-    </div>
+    </details>
 
-    <div class="stack">
-      <h2>Conference proceedings</h2>
+    <details class="fold">
+      <summary><h2>Conference proceedings</h2><span class="n">1</span></summary>
       <ol class="pubs" reversed>
 <li>Dolui S, Reddy S, <b class="me">de la Peña JB</b>, Song J, Tai H, Campbell Z, Hoyt K. <span class="pub-title">On the potential uses of ultrasound imaging for the detection of anesthesia-induced neuronal apoptosis in the developing brain.</span> <i>2020 IEEE International Ultrasonics Symposium (IUS)</i>. 2020:1-4.</li>
       </ol>
-    </div>
+    </details>
   </div></div>
 </section>
 
 <!-- FUNDING -->
-<section id="funding" data-view hidden>
-  <div class="band"><div class="wrap stack">
-    <h1>Support for our research</h1>
-    <p class="lead">Our research is supported by the following sponsors. We are grateful to the organ donors and their families, and to New Mexico Donor Services, whose generosity makes our human tissue research possible.</p>
-  </div></div>
-  <div class="section"><div class="wrap stack" style="gap:16px">
-    <div class="table-box">
-      <table>
-        <thead><tr><th scope="col">Sponsor</th><th scope="col">Award</th><th scope="col">Title</th><th scope="col">Role</th><th scope="col">Period</th></tr></thead>
-        <tbody>
-          <tr><td>NIH HEAL Initiative, National Center for Advancing Translational Sciences (funded by NINDS)</td><td><a href="https://reporter.nih.gov/project-details/11216831">1R03TR005864-01</a></td><td>Role of PRR14 in Human Sensory Neurons in Oxaliplatin-Induced Peripheral Neuropathy</td><td>Contact PI (with Sascha R. Alles)</td><td class="date">Sept 2025 to Aug 2027</td></tr>
-          <tr><td>NIH, National Institute of General Medical Sciences, AIM CoBRE (P20GM121176)</td><td><a href="https://reporter.nih.gov/project-details/11535946">Research Project 5203</a></td><td>Investigating the Role of CircRNAs in Pain and Nociceptive Sensitization</td><td>Project Leader</td><td class="date">2025 to 2027</td></tr>
-          <tr><td>UNM Health Sciences Center</td><td>Pilot Funding Program</td><td>Pain, opioids, and circular RNAs</td><td>PI</td><td class="date">2026</td></tr>
-          <tr><td>Anthropic</td><td>AI for Science award</td><td>Role of circRNA in pain and nociception</td><td>PI</td><td class="date">2026</td></tr>
-          <tr><td>RNA Society, co-sponsored by Lexogen</td><td>RNA Salon award</td><td>New Mexico RNA Club</td><td>Organizer</td><td class="date">2025 to 2028</td></tr>
-          <tr><td>UNM Department of Anesthesiology &amp; Critical Care Medicine</td><td>Start-up funds</td><td>Lab establishment</td><td>PI</td><td class="date">Since 2023</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="src">NIH awards as listed in <a href="https://reporter.nih.gov/">NIH RePORTER</a>, checked October 2026.</p>
-  </div></div>
-</section>
 
 <!-- TRANSLATIONAL PAIN GROUP (live since Dec 8, 2026) -->
 <section id="pain-group" data-view hidden>
@@ -805,6 +793,7 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
     <p class="lead">Milestones, papers, and events from the de la Peña Lab.</p>
   </div></div>
   <div class="section"><div class="wrap stack" style="gap:48px">
+    <div class="stack" style="gap:20px">
     <div class="table-box">
       <table>
         <thead><tr><th scope="col">Date</th><th scope="col">News</th></tr></thead>
@@ -821,6 +810,15 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
           <tr><td class="date">Aug 31, 2026</td><td>Study of sex-specific neuroimmune signatures in a mouse model of chronic back pain published in <a href="https://pubmed.ncbi.nlm.nih.gov/42674133/"><i>The Journal of Pain</i></a>, in collaboration with the Alles Lab.</td></tr>
           <tr><td class="date">Aug 15, 2026</td><td>Jenna Demeter's first-author paper identifying <i>P2RY11</i> as an opioid-induced receptor in human nociceptors published in <a href="https://pubmed.ncbi.nlm.nih.gov/42645192/"><i>Cells</i></a>.</td></tr>
           <tr><td class="date">Jul 2026</td><td>Maddy Koch receives a 2026 Travel Award Scholarship from the UNM Biomedical Sciences Graduate Program (BSGP).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="fold more">
+      <summary>Show earlier news (17)</summary>
+      <div class="table-box">
+      <table>
+        <thead class="sr"><tr><th scope="col">Date</th><th scope="col">News</th></tr></thead>
+        <tbody>
           <tr><td class="date">Jul 2026</td><td>Dr. Nicole Bon A. Campomayor joins the lab as a postdoctoral fellow.</td></tr>
           <tr><td class="date">May 7, 2026</td><td>Maddy Koch's first-author paper on the circular RNA landscape of human DRG published online in <a href="https://pubmed.ncbi.nlm.nih.gov/42152618/"><i>PAIN</i></a> and selected as an Editor's Choice.</td></tr>
           <tr><td class="date">Mar 28, 2026</td><td>Dr. de la Peña speaks at the <a href="https://wrc.saseconnect.org/workshops/science-workshop">SASE West Regional Conference 2026 Science Workshop</a> at UNM: "Breaking the Pain Cycle: How Circular RNAs Are Redefining Pain Research."</td></tr>
@@ -840,6 +838,8 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
           <tr><td class="date">Sept 2023</td><td>The de la Peña Lab opens at the University of New Mexico School of Medicine.</td></tr>
         </tbody>
       </table>
+      </div>
+    </details>
     </div>
     <div class="stack">
       <h2>Press and honors</h2>
@@ -931,23 +931,28 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
   var menu = document.getElementById('menu'), mbtn = document.querySelector('.nav .menu');
   function closeMenu(){ menu.classList.remove('open'); mbtn.setAttribute('aria-expanded','false'); mbtn.textContent='Menu'; }
   mbtn.addEventListener('click', function(){ var o = menu.classList.toggle('open'); mbtn.setAttribute('aria-expanded', o); mbtn.textContent = o ? 'Close' : 'Menu'; });
+  var anchorEl = null;
+  function top(){ if (anchorEl) anchorEl.scrollIntoView(); else window.scrollTo(0,0); }
   function show(){
     var id = (location.hash || '#home').slice(1);
-    if (id === 'resources') { location.replace('circrna-atlas/'); return; }
+    var anchor = null;
+    if (id === 'funding') { id = 'research'; anchor = 'funding-sec'; }
+    if (id === 'resources') { id = 'research'; anchor = 'resources-sec'; }
     var target = document.getElementById(id);
     if (!target || !target.hasAttribute('data-view')) id = 'home';
     views.forEach(function(v){ v.hidden = (v.id !== id); });
+    var cur = (id === 'rnaclub') ? 'research' : id;
     links.forEach(function(a){
-      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current','page');
+      if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
     closeMenu();
-    window.scrollTo(0,0);
+    anchorEl = anchor ? document.getElementById(anchor) : null;
+    top();
   }
   document.querySelectorAll('img').forEach(function(im){ if(!im.complete){ im.classList.add('is-loading'); var done=function(){ im.classList.remove('is-loading'); }; im.addEventListener('load',done,{once:true}); im.addEventListener('error',done,{once:true}); } });
   window.addEventListener('hashchange', show);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  function top(){ window.scrollTo(0,0); }
   window.addEventListener('load', function(){ top(); setTimeout(top, 60); setTimeout(top, 250); });
   show();
 })();

@@ -61,7 +61,7 @@ button{font-family:inherit}
 .nav ul a{color:rgba(245,245,247,.8);font-size:.75rem;white-space:nowrap;padding:16px 0}
 .nav ul a:hover,.nav ul a[aria-current="page"]{color:#fff;text-decoration:none}
 .nav .menu{display:none;background:none;border:0;color:#F5F5F7;font-size:.875rem;padding:12px 0;cursor:pointer}
-@media (max-width:1100px){
+@media (max-width:880px){
   .nav .menu{display:block}
   .nav ul{display:none;position:absolute;left:0;right:0;top:48px;flex-direction:column;gap:0;background:rgba(22,22,23,.97);padding:4px var(--gutter) 20px}
   .nav ul.open{display:flex}
@@ -515,14 +515,12 @@ table.ptab td.seq{min-width:220px}
     <button type="button" class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul id="menu">
       <li><a href="../circrna-atlas/" id="nav-circ">circRNA Atlas</a></li>
-      <li><a href="../#research">Research</a></li>
+      <li><a href="../#research" id="nav-research">Research</a></li>
       <li><a href="../#publications">Publications</a></li>
-      <li><a href="../tools/" id="nav-tools">Data &amp; Tools</a></li>
       <li><a href="../ph-plants/" id="nav-plants">PH Plants</a></li>
       <li><a href="../#people">People</a></li>
-      <li><a href="../#funding">Funding</a></li>
+      <li><a href="../#pain-group">Pain Group</a></li>
       <li><a href="../#news">News</a></li>
-      <li><a href="../#rnaclub">NM RNA Club</a></li>
     </ul>
   </div>
 </nav>
@@ -623,7 +621,7 @@ var FLAGS = { scope: 'tools', full: false, cells2026: true, pain2026: false, pai
   /* ---------- local nav and routes ---------- */
   function buildNav(){
     var items = [], tools = FLAGS.scope === 'tools', plants = FLAGS.scope === 'plants';
-    document.getElementById(tools ? 'nav-tools' : plants ? 'nav-plants' : 'nav-circ').setAttribute('aria-current', 'page');
+    document.getElementById(tools ? 'nav-research' : plants ? 'nav-plants' : 'nav-circ').setAttribute('aria-current', 'page');
     if (!tools && !plants) document.getElementById('nav-circ').textContent = HUB;
     document.getElementById('hubtitle').textContent = HUB;
     if (plants) items = [['#/','home','Overview'],['#/plants','plants','Plants'],['#/gaps','gaps','Research gaps'],['#/methods','methods','Methods'],['#/studies','studies','Studies'],['#/about','about','About']];
