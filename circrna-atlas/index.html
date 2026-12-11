@@ -224,7 +224,9 @@ footer{margin-top:clamp(64px,9vw,112px);background:var(--surface);border-top:1px
 footer .wrap{padding-block:28px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 40px}
 footer b{color:var(--ink);font-weight:600}
 footer a{color:var(--muted);text-decoration:underline}
-.loading{padding:64px 0;color:var(--muted)}
+.loading{padding-block:64px;color:var(--muted)}
+.ldbar{height:4px;max-width:320px;margin-top:14px;border-radius:2px;background:var(--line);overflow:hidden}.ldbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.sugg-wait{padding:10px 12px;color:var(--muted);font-size:14px}.late{color:var(--muted)}
 
 /* Hub: shared modules */
 svg .lbw{font-size:12px;fill:#fff;font-weight:600}
@@ -551,6 +553,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
   'use strict';
   var app = document.getElementById('app'), tipEl = document.getElementById('tip');
   var NS = 'http://www.w3.org/2000/svg';
+  var HEAVY = false;   /* true on the atlas page: the two large tables load after the first screen */
   var LIT = null, CELLS = null, PAIN = null, PAIN_P = null, PAIN_TXP = null, GIDX = null, PH = null, HUB = FLAGS.scope === 'tools' ? 'Data & Tools' : FLAGS.scope === 'plants' ? 'Philippine Medicinal Plants' : 'circRNA Resources';
   /* Other names people search for, mapped to the gene a dataset lists them under */
   var ALIAS = { 'CDR1AS':['LINC00632','CDR1as'], 'CDR1-AS':['LINC00632','CDR1as'], 'CIRS-7':['LINC00632','CDR1as'], 'CIRS7':['LINC00632','CDR1as'] };
@@ -559,6 +562,8 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
   var PN = {};
   if (FLAGS.full) HUB = 'circRNA Atlas';
   var D, C = {}, X = {}, V = {}, AX = {}, NT = 35, BY_ID = {}, GENES = {};
+  var READY = false, ALL_P = null, ATLAS_P = null, READY_CBS = [], PROG = {}, LOAD_ERR = false;
+  var BIG = { 'data/atlas.json': 7307972, 'data/pain2026.json': 2856707 };   /* uncompressed sizes for the progress figure; tools/build_hub.py rewrites this line from the files */
   var TYPES = [['exonic','Exonic','--s1'],['intronic','Intronic','--s2'],['intergenic','Intergenic','--s3']];
   var LEVELS = [['major cell class','All cell classes'],['neuronal functional class','Neuron functions'],['neuronal transcriptomic subtype','Neuron subtypes'],['neuronal fibre type','Fiber types']];
   var F = { q:'', type:'all', minDonors:2, xen:false, val:false, rod:false, cul:false, sort:'rank', dir:1, shown:50 };
@@ -616,29 +621,66 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
 
   /* ---------- load ---------- */
   function getJSON(u){ return fetch(u).then(function(r){ if (!r.ok) throw new Error(u); return r.json(); }); }
+  var getBigJSON = getJSON;
   var loads = [];
   if (FLAGS.scope === 'circ') loads.push(getJSON('data/literature.json').then(function(d){ LIT = d; }));
-  if (FLAGS.pain2026) loads.push(loadPain());
+  if (FLAGS.full) HEAVY = true;
+  if (FLAGS.pain2026 && !HEAVY) loads.push(loadPain());
   if (FLAGS.scope === 'plants') loads.push(getJSON('data/phplants.json').then(function(d){ PH = d; prepPH(); }));
   if (FLAGS.cells2026) loads.push(getJSON('data/cells2026.json').then(function(d){ CELLS = d; prepCells(); }));
-  if (FLAGS.full) loads.push(Promise.all(['data/atlas.json','data/xenium.json','data/validation.json','data/version.json','data/extra.json'].map(getJSON)).then(function(res){
-    D = res[0]; X = res[1]; V = res[2]; AX = res[4]; NT = D.n_donors_total || 35;
-    D.cols.forEach(function(c, i){ C[c] = i; });
-    D.rows.forEach(function(r, i){
-      r._i = i; r._s = [ATLAS_NAMES[r[C.id]], r[C.gene], r[C.atlas], r[C.id], r[C.gene_id]].filter(Boolean).join(' ').toLowerCase();
-      r._p = pos(r[C.id]); BY_ID[r[C.id]] = r;
-      var g = r[C.gene]; if (g) (GENES[g] = GENES[g] || []).push(r);
+  /* Fast start. The first screen needs only the small files below (about 60 KB over the wire).
+     The catalog (atlas.json) and the PAIN 2026 table (about 2.6 MB together) load afterwards:
+     the Overview page shows at once and fills its last parts when they arrive; every other page
+     shows a progress figure until they are in. Nothing about the data or the pages changes. */
+  function loadPct(){ var got = 0, tot = 0; Object.keys(BIG).forEach(function(u){ tot += BIG[u]; got += PROG[u] === -1 ? BIG[u] : Math.min(PROG[u] || 0, BIG[u]); }); return READY ? 100 : Math.min(99, Math.round(100 * got / tot)); }
+  function loadTick(){ var p = loadPct(); [].forEach.call(document.querySelectorAll('.ld-pct'), function(e){ e.textContent = p + '%'; }); [].forEach.call(document.querySelectorAll('.ldbar i'), function(e){ e.style.width = p + '%'; }); }
+  function getBig(u){
+    return fetch(u).then(function(r){
+      if (!r.ok) throw new Error(u);
+      if (!r.body || !r.body.getReader || !window.TextDecoder) return r.json().then(function(d){ PROG[u] = -1; loadTick(); return d; });
+      var rd = r.body.getReader(), parts = [], n = 0;
+      function pump(){ return rd.read().then(function(x){ if (x.done) return; parts.push(x.value); n += x.value.length; PROG[u] = n; loadTick(); return pump(); }); }
+      return pump().then(function(){ var a = new Uint8Array(n), o = 0; parts.forEach(function(c){ a.set(c, o); o += c.length; }); parts = null; PROG[u] = -1; loadTick(); return JSON.parse(new TextDecoder('utf-8').decode(a)); });
     });
-    compare = compare.filter(function(id){ return BY_ID[id]; }); saveCompare();
-    var v = (res[3].version || '').match(/version:\s*(\S+)/); document.getElementById('ver').textContent = 'Data version ' + (v ? v[1] : '') + '.';
-  }));
+  }
+  function loadAtlas(){
+    if (!ATLAS_P) ATLAS_P = getBig('data/atlas.json').then(function(d){
+      D = d; NT = D.n_donors_total || 35;
+      D.cols.forEach(function(c, i){ C[c] = i; });
+      D.rows.forEach(function(r, i){
+        r._i = i; r._s = [ATLAS_NAMES[r[C.id]], r[C.gene], r[C.atlas], r[C.id], r[C.gene_id]].filter(Boolean).join(' ').toLowerCase();
+        r._p = pos(r[C.id]); BY_ID[r[C.id]] = r;
+        var g = r[C.gene]; if (g) (GENES[g] = GENES[g] || []).push(r);
+      });
+      compare = compare.filter(function(id){ return BY_ID[id]; }); saveCompare(); GIDX = null;
+    });
+    return ATLAS_P;
+  }
+  function loadAll(){
+    if (!ALL_P) ALL_P = Promise.all([loadAtlas(), loadPain()]).then(function(){
+      READY = true; GIDX = null; loadTick(); var c = READY_CBS; READY_CBS = []; c.forEach(function(f){ f(); });
+    }).catch(function(){
+      LOAD_ERR = true; var c = READY_CBS; READY_CBS = [];
+      var msg = 'This part could not load its data. Refresh the page, or email jdelapena@salud.unm.edu if this keeps happening.';
+      if (document.getElementById('ld-wait')) app.innerHTML = '<div class="wrap loading">' + msg + '</div>';
+      [].forEach.call(document.querySelectorAll('.late'), function(e){ e.textContent = msg; });
+    });
+    return ALL_P;
+  }
+  function whenReady(f){ if (READY) f(); else READY_CBS.push(f); }
+  function loaderHTML(){ return '<div class="wrap loading" id="ld-wait" role="status"><p>Loading the catalog of ' + intc(AX.n) + ' circRNAs&hellip; <span class="ld-pct num">' + loadPct() + '%</span></p><div class="ldbar" aria-hidden="true"><i style="width:' + loadPct() + '%"></i></div></div>'; }
+  if (FLAGS.full){ getBigJSON = getBig;
+    loads.push(Promise.all(['data/xenium.json','data/validation.json','data/version.json','data/extra.json'].map(getJSON)).then(function(res){
+      X = res[0]; V = res[1]; AX = res[3]; NT = AX.donors || 35;
+      var v = (res[2].version || '').match(/version:\s*(\S+)/); document.getElementById('ver').textContent = 'Data version ' + (v ? v[1] : '') + '.';
+    })); }
   Promise.all(loads).then(function(){
     if (FLAGS.preview && document.getElementById('preview')) document.getElementById('preview').hidden = false;
     buildNav(); window.addEventListener('hashchange', route); route();
     var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (window._redraw) window._redraw(); }, 150); });
   }).catch(function(){ app.innerHTML = '<div class="wrap loading">This page could not load its data. Refresh the page, or email jdelapena@salud.unm.edu if this keeps happening.</div>'; });
   /* PAIN 2026: circRNAs load with the page; transcripts (private preview only) load when a page asks for them */
-  function loadPain(){ if (!FLAGS.pain2026) return Promise.resolve(null); if (!PAIN_P) PAIN_P = getJSON('data/pain2026.json').then(function(d){ PAIN = d; prepPain(); GIDX = null; return d; }); return PAIN_P; }
+  function loadPain(){ if (!FLAGS.pain2026) return Promise.resolve(null); if (!PAIN_P) PAIN_P = getBigJSON('data/pain2026.json').then(function(d){ PAIN = d; prepPain(); GIDX = null; return d; }); return PAIN_P; }
   function loadPainTx(){ return Promise.resolve(null); }
 
   (function(){ var m = document.getElementById('menu'), b = document.querySelector('.nav .menu');
@@ -668,6 +710,11 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
     untip(); window._redraw = null; setTitle('');
     var h = decodeURIComponent((location.hash || '#/').slice(1));
     if (FLAGS.scope === 'plants'){ phRoute(h); window.scrollTo(0, 0); return; }
+    if (FLAGS.full && !READY){
+      if (h === '/' || h === ''){ nav('home'); homeView(); window.scrollTo(0, 0); return; }
+      app.innerHTML = loaderHTML(); window.scrollTo(0, 0);
+      whenReady(function(){ if (document.getElementById('ld-wait')){ route(); syncNav(); } }); loadAll(); return;
+    }
     if (FLAGS.full && atlasRoute(h)) { window.scrollTo(0, 0); return; }
     if (h.indexOf('/gene') === 0){ nav('gene'); geneView(h.slice(6)); }
     else if (h === '/data/cells2026' && CELLS){ nav(FLAGS.scope === 'tools' ? 'cells' : 'data'); cellsView(); }
@@ -713,6 +760,11 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
     function render(){
       var q = input.value.trim().toLowerCase(); box.textContent = ''; items = []; sel = -1;
       if (q.length < 2){ box.hidden = true; return; }
+      if (HEAVY && !READY && mode !== 'plant'){
+        var w = document.createElement('li'); w.className = 'sugg-wait'; w.innerHTML = 'Loading the catalog&hellip; <span class="ld-pct num">' + loadPct() + '%</span>'; box.appendChild(w); box.hidden = false;
+        if (!input._wait){ input._wait = 1; whenReady(function(){ input._wait = 0; if (document.activeElement === input) render(); else box.hidden = true; }); }
+        loadAll(); return;
+      }
       if (mode === 'plant'){ PH.species.forEach(function(sp){ var hay = (sp.local + '|' + sp.name + '|' + sp.listed + '|' + (sp.terms || []).join('|')).toLowerCase(), i = hay.indexOf(q); if (i === 0 || (i > 0 && /[\s|(-]/.test(hay.charAt(i - 1)))) items.push({ p:sp, n:sp.nrep }); });
         items.sort(function(a, b){ return b.n - a.n; }); items = items.slice(0, 8); }
       else if (mode === 'any'){ var gx = geneIndex(); Object.keys(gx).forEach(function(k){ var e = gx[k], gl = k.toLowerCase(); if (gl.indexOf(q) === 0 || (e.id && e.id.toLowerCase().indexOf(q) === 0)) items.push({ g:k, e:e, exact:gl === q, n:srcCount(e) }); });
@@ -739,9 +791,9 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
     input.addEventListener('blur', function(){ setTimeout(function(){ box.hidden = true; }, 120); });
     input.addEventListener('keydown', function(e){
       if (box.hidden) { if (e.key === 'Enter'){ e.preventDefault(); if (items.length) pick(0); else if (mode === 'any' && input.value.trim()) onPick({ g:input.value.trim() }); } return; }
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && items.length){ e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
         [].forEach.call(box.querySelectorAll('button'), function(b, i){ b.setAttribute('aria-selected', i === sel); }); }
-      else if (e.key === 'Enter'){ e.preventDefault(); pick(sel < 0 ? 0 : sel); }
+      else if (e.key === 'Enter'){ e.preventDefault(); if (!items.length && mode === 'any' && input.value.trim()){ box.hidden = true; onPick({ g:input.value.trim() }); } else pick(sel < 0 ? 0 : sel); }
       else if (e.key === 'Escape'){ box.hidden = true; }
     });
   }
@@ -1715,7 +1767,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
     var P = AX.panel;
     return '<section class="block" aria-labelledby="hq-h"><div class="block-head"><h2 id="hq-h">Start with a question</h2><a href="#/use">Worked examples</a></div><ul class="asks">' +
       '<li><h3>Is my gene&rsquo;s circRNA in human DRG?</h3><p>Type a gene name. You get every circRNA that gene makes here, how abundant each one is, and in how many of the ' + NT + ' donors it was found.</p><p class="go"><a href="#/gene/HIPK3">Try HIPK3</a><a href="#/explore">Browse all ' + intc(AX.n) + '</a></p></li>' +
-      '<li><h3>Will a mouse or rat model capture it?</h3><p>Each circRNA page says whether the same junction is made in mouse DRG, rat DRG, and cultured human neurons. ' + humanOnlyPct() + ' were not found in either rodent (all donors and libraries; Supplementary Table 6).</p><p class="go">' + circLink(EX_HIPK3, label(BY_ID[EX_HIPK3]) + ': ' + rodentWord(EX_HIPK3)) + circLink(EX_LPAR1, label(BY_ID[EX_LPAR1]) + ': ' + rodentWord(EX_LPAR1)) + '</p></li>' +
+      '<li><h3>Will a mouse or rat model capture it?</h3><p>Each circRNA page says whether the same junction is made in mouse DRG, rat DRG, and cultured human neurons. ' + humanOnlyPct() + ' were not found in either rodent (all donors and libraries; Supplementary Table 6).</p><p class="go">' + (D ? circLink(EX_HIPK3, label(BY_ID[EX_HIPK3]) + ': ' + rodentWord(EX_HIPK3)) + circLink(EX_LPAR1, label(BY_ID[EX_LPAR1]) + ': ' + rodentWord(EX_LPAR1)) : '<span class="late">Loading the examples&hellip;</span>') + '</p></li>' +
       '<li><h3>Which cells make it?</h3><p>For the ' + P.n_pass + ' circRNAs measured in tissue: the share of each cell class and neuron subtype that carries it.</p><p class="go"><a href="#/celltypes">Open Cell types</a></p></li>' +
       '<li><h3>How do I detect it at the bench?</h3><p>Divergent primers for ' + nValid() + ' validated circRNAs and junction probe sequences for ' + P.n_circ + ', ready to copy.</p><p class="go"><a href="#/methods">Primers and probes</a></p></li></ul></section>';
   }
@@ -1732,13 +1784,22 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
   }
   function atlasHome(){
     atlasCSS(); setTitle('');
-    var T = PAIN.circ, n = T.id.length, sig = 0, ntrk = -1, cnt = {};
-    for (var i = 0; i < n; i++){ if (painSig('circ', i)) sig++; if (T.id[i] === '9:84702159|84710791') ntrk = i; }
-    D.rows.forEach(function(r){ cnt[r[C.type]] = (cnt[r[C.type]] || 0) + 1; });
-    var VIZ = '<div class="viz"><div class="chart"><canvas id="hs" aria-label="Scatter plot of ' + intc(D.rows.length) + ' circRNAs: mean abundance against the number of donors in which each was detected. Explore lists them all."></canvas></div>' +
-      '<div class="legend">' + TYPES.map(function(t){ return '<span><i style="background:var(' + t[2] + ')"></i>' + t[1] + ' <span class="num">(' + intc(cnt[t[0]] || 0) + ')</span></span>'; }).join('') + '</div>' +
-      '<p class="cap">Live data. Each point is one of the ' + intc(D.rows.length) + ' circRNAs: abundance against the number of donors that carry it. Hover a point, or click to open it.</p></div>';
-    VIZ = '<div class="viz" id="tv-hero"></div>';   /* tissue panel in place of the scatter plot */
+    var N = D ? D.rows.length : AX.n;   /* the same number: extra.json carries the catalog size */
+    var VIZ = '<div class="viz" id="tv-hero"></div>';   /* tissue panel */
+    function painSec(){
+      var head = '<div class="block-head"><h2 id="hf-h">circRNAs in opioid-exposed human DRG</h2><a href="#/data/pain2026">Open the dataset</a></div>';
+      if (!PAIN) return head + '<p class="note late" role="status">Loading this dataset&hellip; <span class="ld-pct num">' + loadPct() + '%</span></p>';
+      var T = PAIN.circ, n = T.id.length, sig = 0, ntrk = -1;
+      for (var i = 0; i < n; i++){ if (painSig('circ', i)) sig++; if (T.id[i] === '9:84702159|84710791') ntrk = i; }
+      return head +
+        '<div class="feat"><div><div class="chart"><canvas id="hv" aria-label="Volcano plot of ' + intc(n) + ' circRNAs: log2 fold change in opioid-exposed versus control donors against significance. ' + sig + ' are significant. The dataset page lists them."></canvas></div><div class="legend" id="hv-l"></div></div>' +
+        '<dl class="kfacts">' +
+        '<div><dt>circRNAs found in human DRG</dt><dd class="num">20,034</dd><p>Detected in 2 or more samples.</p></div>' +
+        '<div><dt>Changed with opioid exposure</dt><dd class="num">' + sig + '</dd><p>P of 0.005 or less and an absolute log2 fold change of at least 1.</p></div>' +
+        (ntrk > -1 ? '<div><dt>circNTRK2, log2 fold change</dt><dd class="num">' + signed(T.fc[ntrk]) + '</dd><p>From the TrkB receptor gene. Also lower after repeated morphine in nociceptor-like cells.</p></div>' : '') +
+        '<div><dt>Organ donors</dt><dd class="num">6</dd><p>3 opioid-exposed, 3 age- and sex-matched controls. Lumbar DRG, total RNA sequencing.</p></div></dl></div>' +
+        '<p class="note">Each point is one of the ' + intc(n) + ' circRNAs in the paper&rsquo;s differential expression table. From <a href="https://doi.org/10.1097/j.pain.0000000000003987">Koch et al., <i>PAIN</i> 2026</a> (Editor&rsquo;s Choice), Supplemental Table 2. Hover a point for details; click to look up its gene.</p>';
+    }
     app.innerHTML = '<div class="wrap"><header class="hero2"><div>' +
       '<p class="kick">circRNA Atlas of human dorsal root ganglia</p>' +
       '<h1>The first spatial map of circular RNAs in human sensory neurons</h1>' +
@@ -1747,7 +1808,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
       searchBox('hq', 'Look up a gene, for example CDR1as or NTRK2', 'Look up a gene in our circRNA data') +
       '<p class="examples">Try ' + ['CDR1as','NTRK2','HIPK3','SMARCA5'].map(function(g){ return '<a href="#/gene/' + g + '">' + g + '</a>'; }).join(', ') + '.' + (PREPRINT_URL ? ' <a href="' + PREPRINT_URL + '">Read the preprint</a>.' : '') + '</p></div>' +
       VIZ + '</header>' +
-      '<ul class="big3"><li><span class="verb">Catalogued</span><span class="n num">' + intc(D.rows.length) + '</span><p>high-confidence circRNAs from ' + NT + ' organ donors, each confirmed by a second algorithm or by circAtlas 3.0</p></li>' +
+      '<ul class="big3"><li><span class="verb">Catalogued</span><span class="n num">' + intc(N) + '</span><p>high-confidence circRNAs from ' + NT + ' organ donors, each confirmed by a second algorithm or by circAtlas 3.0</p></li>' +
       '<li><span class="verb">Mapped in tissue</span><span class="n num">570,031</span><p>cells in sections from 10 donors, with ' + Object.keys(X).length + ' circRNAs assigned to cell types and neuron subtypes</p></li>' +
       '<li><span class="verb">Compared across species</span><span class="n num">' + humanOnlyPct() + '</span><p>of human DRG circRNAs were not found in mouse or rat DRG (all donors and libraries; Supplementary Table 6)</p></li></ul>' +
       '<section class="block" aria-labelledby="hd-h"><h2 id="hd-h">Where do you want to start?</h2><ul class="doors">' +
@@ -1757,25 +1818,34 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
       findingCards() + askCards() + proofBlock() +
       '<section class="block" aria-labelledby="hb-h"><div class="block-head"><h2 id="hb-h">How a circRNA forms</h2><a href="#/learn">circRNA basics</a></div>' +
       '<p class="note">Back-splicing joins the end of a downstream exon to the start of an upstream one, closing the RNA into a loop.</p><div class="chart" id="bsd"></div></section>' +
-      '<section class="block" aria-labelledby="hf-h"><div class="block-head"><h2 id="hf-h">circRNAs in opioid-exposed human DRG</h2><a href="#/data/pain2026">Open the dataset</a></div>' +
-      '<div class="feat"><div><div class="chart"><canvas id="hv" aria-label="Volcano plot of ' + intc(n) + ' circRNAs: log2 fold change in opioid-exposed versus control donors against significance. ' + sig + ' are significant. The dataset page lists them."></canvas></div><div class="legend" id="hv-l"></div></div>' +
-      '<dl class="kfacts">' +
-      '<div><dt>circRNAs found in human DRG</dt><dd class="num">20,034</dd><p>Detected in 2 or more samples.</p></div>' +
-      '<div><dt>Changed with opioid exposure</dt><dd class="num">' + sig + '</dd><p>P of 0.005 or less and an absolute log2 fold change of at least 1.</p></div>' +
-      (ntrk > -1 ? '<div><dt>circNTRK2, log2 fold change</dt><dd class="num">' + signed(T.fc[ntrk]) + '</dd><p>From the TrkB receptor gene. Also lower after repeated morphine in nociceptor-like cells.</p></div>' : '') +
-      '<div><dt>Organ donors</dt><dd class="num">6</dd><p>3 opioid-exposed, 3 age- and sex-matched controls. Lumbar DRG, total RNA sequencing.</p></div></dl></div>' +
-      '<p class="note">Each point is one of the ' + intc(n) + ' circRNAs in the paper&rsquo;s differential expression table. From <a href="https://doi.org/10.1097/j.pain.0000000000003987">Koch et al., <i>PAIN</i> 2026</a> (Editor&rsquo;s Choice), Supplemental Table 2. Hover a point for details; click to look up its gene.</p></section>' +
+      '<section class="block" aria-labelledby="hf-h" id="hf-sec">' + painSec() + '</section>' +
       '<section class="block" aria-labelledby="hp-h"><h2 id="hp-h">Our circRNA papers</h2>' + circPapers() + '</section>' +
       '<section class="block" aria-labelledby="hl-h"><div class="block-head"><h2 id="hl-h">Reading list</h2><a href="#/literature">All ' + LIT.papers.length + ' papers</a></div>' +
       '<p class="note">Published studies of circRNAs in pain, the methods we rely on, and human DRG reference datasets, each with a one-line summary.</p><div class="chart" id="tl"></div><div class="legend" id="tl-l"></div></section>' +
       '<section class="block" aria-labelledby="ho-h"><h2 id="ho-h">More from the lab</h2><p class="note">Interactive data from our other published studies, including a morphine time course in human nociceptors, are under <a href="' + TOOLS_URL + '">Data &amp; Tools</a>.</p></section></div>';
     wireGeneSearch('hq');
-    var hsEl = document.getElementById('hs'), vc = volcano(document.getElementById('hv'), { compact:true }), sc = hsEl ? scatter(hsEl) : null, tvh = null;
-    if (document.getElementById('tv-hero')) tvh = tissueViewer(document.getElementById('tv-hero'), { hero:true });
-    document.getElementById('hv-l').innerHTML = painLegend('circ', [], '');
-    function draw(){ vc.resize(); vc.draw('circ', [], PAIN.top); if (sc){ sc.resize(); sc.draw(new Set(D.rows), []); } if (tvh) tvh.resize();
+    var vc = null, tvh = null;
+    function wirePain(){ vc = volcano(document.getElementById('hv'), { compact:true }); document.getElementById('hv-l').innerHTML = painLegend('circ', [], ''); }
+    if (PAIN) wirePain();
+    var kicked = false;
+    function kick(){ if (kicked) return; kicked = true; window.removeEventListener('scroll', onScroll); loadAll(); }
+    function onScroll(){ if (window.scrollY > 200) kick(); }
+    if (document.getElementById('tv-hero')) tvh = tissueViewer(document.getElementById('tv-hero'), { hero:true, onSection:function(){ if (!READY) kick(); } });
+    function draw(){ if (vc){ vc.resize(); vc.draw('circ', [], PAIN.top); } if (tvh) tvh.resize();
       timeline(document.getElementById('tl'), LIT.papers, function(p){ location.hash = '#/literature'; setTimeout(function(){ flashPaper(p.pmid); }, 60); }); backsplice(document.getElementById('bsd')); }
     document.getElementById('tl-l').innerHTML = litLegend(); window._redraw = draw; draw();
+    if (!READY){
+      /* the parts that need the two large tables fill in when they arrive, if this page is still the one on screen */
+      var mark = document.getElementById('hf-sec');
+      whenReady(function(){
+        if (!document.body.contains(mark)) return;
+        var q = app.querySelector('section[aria-labelledby="hq-h"]'); if (q) q.outerHTML = askCards();
+        mark.innerHTML = painSec(); wirePain(); vc.resize(); vc.draw('circ', [], PAIN.top);
+      });
+      /* the tissue panel is the first thing on screen, so its files go first. The tables start when the panel is drawn,
+         when the reader scrolls down or types in the search box, or after 20 s, whichever comes first */
+      window.addEventListener('scroll', onScroll, { passive:true }); setTimeout(kick, 20000); if (!tvh) kick();
+    }
   }
   /* ======================================================================
      Tissue view. One Xenium section: the instrument's
@@ -1865,7 +1935,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
       var s = new Float64Array(9), c = new Float64Array(9);
       for (i = 0; i < N; i++){ s[TV.cls[i]] += TV.tot[i]; c[TV.cls[i]]++; }
       TV.mean = Array.prototype.map.call(s, function(v, k){ return c[k] ? v / c[k] : 0; });
-      m.probes.forEach(function(q){ var row = BY_ID[q.id]; q.label = row ? label(row) : q.t; });
+      m.probes.forEach(function(q){ var row = BY_ID[q.id]; q.label = ATLAS_NAMES[q.id] || (row ? label(row) : q.t); });   /* the same name whether or not the catalog is in yet */
       return TV;
     });
     return TV.ready;
@@ -2086,7 +2156,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
         var first = fetchPic(dir + stack()[0] + '_s.webp');
         var go = function(){ if (!alive() || TV !== T) return; ready = true; msg.hidden = true; resize(); setMode('types'); if (opt.onSection) opt.onSection(TV);
           if (!reduce) setTimeout(function(){ if (alive() && split > 0.92) animateSplit(0.5); }, 500);
-          var idle = window.requestIdleCallback || function(f){ setTimeout(f, 1500); }; idle(function(){ if (alive() && TV === T) tissueMolecules(T); }); };
+          var idle = window.requestIdleCallback || function(f){ setTimeout(f, 1500); }; idle(function(){ whenReady(function(){ if (alive() && TV === T) tissueMolecules(T); }); }); };
         if (first.ok) go(); else first.addEventListener('load', go);
       }).catch(function(){ msg.hidden = false; msg.textContent = 'The tissue data did not load. Reload the page to try again.'; });
     }
@@ -2221,7 +2291,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
   /* Landing of the circRNA tab: every circRNA dataset and paper, then reading and basics */
   function circHome(){
     setTitle('');
-    if (FLAGS.full && D) return atlasHome();
+    if (FLAGS.full) return atlasHome();
     var T = PAIN.circ, n = T.id.length, sig = 0, ntrk = -1, full = false;
     for (var i = 0; i < n; i++){ if (painSig('circ', i)) sig++; if (T.id[i] === '9:84702159|84710791') ntrk = i; }
     var h1 = 'An open resource for circRNA research in pain', leadHtml = '',
@@ -2259,7 +2329,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
   /* The lab's own circRNA papers, newest first, each pointing to its data on this tab */
   function circPapers(){
     var rows = [];
-    if (FLAGS.full) rows.push({ t:PAPER_T, src:'Koch et al., preprint, 2026', d:'The atlas on this tab: ' + intc(D.rows.length) + ' high-confidence circRNAs from ' + NT + ' donors, cell-type and neuron-subtype expression for ' + Object.keys(X).length + ' of them from Xenium in situ data, conservation in mouse, rat, and cultured human neurons, and ' + nValid() + ' abundant circRNAs validated as circular.', go:[['#/paper', 'Abstract and figures'], ['#/findings', 'See the findings'], ['#/downloads', 'Download the data']].concat(PREPRINT_URL ? [[PREPRINT_URL, 'Read the preprint']] : []) });
+    if (FLAGS.full) rows.push({ t:PAPER_T, src:'Koch et al., preprint, 2026', d:'The atlas on this tab: ' + intc(D ? D.rows.length : AX.n) + ' high-confidence circRNAs from ' + NT + ' donors, cell-type and neuron-subtype expression for ' + Object.keys(X).length + ' of them from Xenium in situ data, conservation in mouse, rat, and cultured human neurons, and ' + nValid() + ' abundant circRNAs validated as circular.', go:[['#/paper', 'Abstract and figures'], ['#/findings', 'See the findings'], ['#/downloads', 'Download the data']].concat(PREPRINT_URL ? [[PREPRINT_URL, 'Read the preprint']] : []) });
     rows.push({ t:'Characterization of the circular RNA landscape of human dorsal root ganglia reveals a neurotrophin-related circRNA is modulated by opioid exposure', src:'Koch et al., <i>PAIN</i> 2026, Editor&rsquo;s Choice', d:'20,034 circRNAs in human DRG, lower overall circRNA abundance in opioid-exposed tissue, and 43 differentially expressed circRNAs, including circNTRK2.', go:[['#/data/pain2026', 'Explore the data'], ['https://doi.org/10.1097/j.pain.0000000000003987', 'Read the paper']] });
     rows.push({ t:'Expanding the Human Sensory Atlas to Circular and Long Non-Coding RNAs', src:'Koch, Campomayor, and de la Peña, Topical Review, submitted to <i>PAIN</i>', d:'An invited review of circular and long non-coding RNAs in human sensory neurons. We will link it here once it is published.', go:[] });
     return '<ul class="dsl">' + rows.map(function(r){ return '<li><div><h3>' + r.t + '</h3><p class="src">' + r.src + '</p></div><p>' + r.d + '</p><div class="go">' + r.go.map(function(g){ return '<a href="' + g[0] + '">' + g[1] + '</a>'; }).join('') + '</div></li>'; }).join('') + '</ul>';

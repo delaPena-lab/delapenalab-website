@@ -224,7 +224,9 @@ footer{margin-top:clamp(64px,9vw,112px);background:var(--surface);border-top:1px
 footer .wrap{padding-block:28px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 40px}
 footer b{color:var(--ink);font-weight:600}
 footer a{color:var(--muted);text-decoration:underline}
-.loading{padding:64px 0;color:var(--muted)}
+.loading{padding-block:64px;color:var(--muted)}
+.ldbar{height:4px;max-width:320px;margin-top:14px;border-radius:2px;background:var(--line);overflow:hidden}.ldbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.sugg-wait{padding:10px 12px;color:var(--muted);font-size:14px}.late{color:var(--muted)}
 
 /* Hub: shared modules */
 svg .lbw{font-size:12px;fill:#fff;font-weight:600}
@@ -549,6 +551,7 @@ var FLAGS = { scope: 'tools', full: false, cells2026: true, pain2026: false, pai
   'use strict';
   var app = document.getElementById('app'), tipEl = document.getElementById('tip');
   var NS = 'http://www.w3.org/2000/svg';
+  var HEAVY = false;   /* true on the atlas page: the two large tables load after the first screen */
   var LIT = null, CELLS = null, PAIN = null, PAIN_P = null, PAIN_TXP = null, GIDX = null, PH = null, HUB = FLAGS.scope === 'tools' ? 'Data & Tools' : FLAGS.scope === 'plants' ? 'Philippine Medicinal Plants' : 'circRNA Resources';
   /* Other names people search for, mapped to the gene a dataset lists them under */
   var ALIAS = { 'CDR1AS':['LINC00632','CDR1as'], 'CDR1-AS':['LINC00632','CDR1as'], 'CIRS-7':['LINC00632','CDR1as'], 'CIRS7':['LINC00632','CDR1as'] };
@@ -601,9 +604,10 @@ var FLAGS = { scope: 'tools', full: false, cells2026: true, pain2026: false, pai
 
   /* ---------- load ---------- */
   function getJSON(u){ return fetch(u).then(function(r){ if (!r.ok) throw new Error(u); return r.json(); }); }
+  var getBigJSON = getJSON;
   var loads = [];
   if (FLAGS.scope === 'circ') loads.push(getJSON('data/literature.json').then(function(d){ LIT = d; }));
-  if (FLAGS.pain2026) loads.push(loadPain());
+  if (FLAGS.pain2026 && !HEAVY) loads.push(loadPain());
   if (FLAGS.scope === 'plants') loads.push(getJSON('data/phplants.json').then(function(d){ PH = d; prepPH(); }));
   if (FLAGS.cells2026) loads.push(getJSON('data/cells2026.json').then(function(d){ CELLS = d; prepCells(); }));
   Promise.all(loads).then(function(){
@@ -612,7 +616,7 @@ var FLAGS = { scope: 'tools', full: false, cells2026: true, pain2026: false, pai
     var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ if (window._redraw) window._redraw(); }, 150); });
   }).catch(function(){ app.innerHTML = '<div class="wrap loading">This page could not load its data. Refresh the page, or email jdelapena@salud.unm.edu if this keeps happening.</div>'; });
   /* PAIN 2026: circRNAs load with the page; transcripts (private preview only) load when a page asks for them */
-  function loadPain(){ if (!FLAGS.pain2026) return Promise.resolve(null); if (!PAIN_P) PAIN_P = getJSON('data/pain2026.json').then(function(d){ PAIN = d; prepPain(); GIDX = null; return d; }); return PAIN_P; }
+  function loadPain(){ if (!FLAGS.pain2026) return Promise.resolve(null); if (!PAIN_P) PAIN_P = getBigJSON('data/pain2026.json').then(function(d){ PAIN = d; prepPain(); GIDX = null; return d; }); return PAIN_P; }
   function loadPainTx(){ return Promise.resolve(null); }
 
   (function(){ var m = document.getElementById('menu'), b = document.querySelector('.nav .menu');
@@ -704,9 +708,9 @@ var FLAGS = { scope: 'tools', full: false, cells2026: true, pain2026: false, pai
     input.addEventListener('blur', function(){ setTimeout(function(){ box.hidden = true; }, 120); });
     input.addEventListener('keydown', function(e){
       if (box.hidden) { if (e.key === 'Enter'){ e.preventDefault(); if (items.length) pick(0); else if (mode === 'any' && input.value.trim()) onPick({ g:input.value.trim() }); } return; }
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && items.length){ e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
         [].forEach.call(box.querySelectorAll('button'), function(b, i){ b.setAttribute('aria-selected', i === sel); }); }
-      else if (e.key === 'Enter'){ e.preventDefault(); pick(sel < 0 ? 0 : sel); }
+      else if (e.key === 'Enter'){ e.preventDefault(); if (!items.length && mode === 'any' && input.value.trim()){ box.hidden = true; onPick({ g:input.value.trim() }); } else pick(sel < 0 ? 0 : sel); }
       else if (e.key === 'Escape'){ box.hidden = true; }
     });
   }
