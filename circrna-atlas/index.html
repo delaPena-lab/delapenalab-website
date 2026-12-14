@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>circRNA Atlas, de la Peña Lab</title>
+<title>Human DRG circRNA Atlas, de la Peña Lab</title>
 <meta name="description" content="Explore circular RNAs (circRNAs) in human dorsal root ganglia, look up genes across our published datasets, and read a curated list of circRNA and pain papers. From the de la Peña Lab at the University of New Mexico.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://delapenalab.com/circrna-atlas/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="circRNA Atlas, de la Peña Lab">
+<meta property="og:title" content="Human DRG circRNA Atlas, de la Peña Lab">
 <meta property="og:description" content="Explore circular RNAs (circRNAs) in human dorsal root ganglia, look up genes across our published datasets, and read a curated list of circRNA and pain papers. From the de la Peña Lab at the University of New Mexico.">
 <meta property="og:url" content="https://delapenalab.com/circrna-atlas/">
 <meta property="og:image" content="https://delapenalab.com/img/og.jpg">
@@ -705,7 +705,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
     if (FLAGS.full){ groupNav(); saveCompare(); }
   }
   function nav(which){ document.querySelectorAll('[data-nav]').forEach(function(a){ if (a.getAttribute('data-nav') === which) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
-  function setTitle(t){ document.title = (t ? t + ', ' : '') + HUB + ', de la Peña Lab'; }
+  function setTitle(t){ document.title = (t ? t + ', ' : '') + (FLAGS.full ? 'Human DRG circRNA Atlas' : HUB) + ', de la Peña Lab'; }
   function route(){
     untip(); window._redraw = null; setTitle('');
     var h = decodeURIComponent((location.hash || '#/').slice(1));
@@ -1262,7 +1262,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
   var PREPRINT_URL = 'https://www.biorxiv.org/content/10.64898/2026.12.06.771733v1';   // bioRxiv, posted December 9, 2026
   var PREPRINT_DOI = '10.64898/2026.12.06.771733';
   function citeHTML(){ return PAPER_AU + '. ' + PAPER_T + '. bioRxiv. 2026.' + (PREPRINT_DOI ? ' doi: <a href="https://doi.org/' + PREPRINT_DOI + '">' + PREPRINT_DOI + '</a>' : ''); }
-  var DATA_AVAIL = 'The human DRG RNA sequencing and Xenium data will be deposited in public repositories, with raw sequencing data from human donors under controlled access. Accession numbers will be listed here when they are issued. Until then, the data are available from the corresponding author on reasonable request. Analysis code will be deposited on GitHub and archived at Zenodo.';
+  var DATA_AVAIL = 'The human DRG RNA sequencing and Xenium data will be deposited in public repositories, with raw sequencing data from human donors under controlled access. Accession numbers will be listed here when they are issued. Until then, the data are available from the corresponding author on reasonable request. Analysis code (circRNA detection and consensus pipeline, Xenium and image analysis, and figure scripts) will be deposited on GitHub and archived at Zenodo with the published version of the article; until then, it is available from the corresponding author on request.';
   function atlasFeature(){
     var cnt = {}; D.rows.forEach(function(r){ cnt[r[C.type]] = (cnt[r[C.type]] || 0) + 1; });
     return '<section class="block" style="padding-top:8px" aria-labelledby="ha-h"><div class="block-head"><h2 id="ha-h">The atlas</h2><a href="#/explore">Explore all circRNAs</a></div>' +
@@ -1409,7 +1409,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
       '<section class="block"><div class="block-head"><h2>Neurons hold the most circRNA</h2><a href="#/celltypes">Open Cell types</a></div>' +
       '<div class="filters" style="border-top:0;padding-top:4px"><div class="seg" role="group" aria-label="Level" id="f-lv">' + [['major cell class', 'Cell classes'], ['neuronal transcriptomic subtype', 'Neuron subtypes'], ['neuronal fibre type', 'Fiber types'], ['neuronal functional class', 'Neuron functions']].map(function(l, i){ return '<button type="button" aria-pressed="' + (i === 0) + '" data-l="' + l[0] + '">' + l[1] + '</button>'; }).join('') + '</div></div>' +
       '<div id="f-cont"></div>' +
-      '<p class="note">In situ, neurons contained 3.6 to 9 times more circRNA per cell than any other class, in every section, and the excess held per unit of cell area. Of the ' + AX.panel.n_pass + ' circRNAs measured, ' + AX.xen[lv].filter(function(r){ return r[0] === 'Neuron'; })[0][3] + ' peak in neurons, ' + AX.xen[lv].filter(function(r){ return r[0] === 'Schwann cell'; })[0][3] + ' in Schwann cells and ' + AX.xen[lv].filter(function(r){ return r[0] === 'Endothelial cell'; })[0][3] + ' in endothelial cells. Among neurons, A-fiber subtypes carry more circRNA than C-fiber subtypes, highest in Ab-LTMR and lowest in non-peptidergic C-NP neurons.</p></section>' +
+      '<p class="note">In situ, neurons contained 3.6 to 9 times more circRNA per cell than any other class. Neurons had the most circRNA in every section, and the excess held per unit of cell area. Of the ' + AX.panel.n_pass + ' circRNAs measured, ' + AX.xen[lv].filter(function(r){ return r[0] === 'Neuron'; })[0][3] + ' peak in neurons, ' + AX.xen[lv].filter(function(r){ return r[0] === 'Schwann cell'; })[0][3] + ' in Schwann cells and ' + AX.xen[lv].filter(function(r){ return r[0] === 'Endothelial cell'; })[0][3] + ' in endothelial cells. Among neurons, A-fiber subtypes carry more circRNA than C-fiber subtypes, highest in Ab-LTMR and lowest in non-peptidergic C-NP neurons.</p></section>' +
       '<section class="block"><div class="block-head"><h2>Mostly human-only</h2><a href="#/conservation">Open Conservation</a></div>' +
       '<p class="note">Only a small fraction of human DRG circRNAs share their back-splice junction with mouse or rat DRG. Conservation rises steeply with abundance. Bars show the share of each abundance decile whose junction was found in a rodent.</p><div class="chart" id="f-cons"></div>' +
       '<p class="note">Full rodent cohorts (15 mouse and 10 rat libraries): ' + intc(anyR) + ' of ' + intc(N) + ' human circRNAs (' + pct(anyR, N) + ') matched. The paper repeats the comparison with ten samples per species, which changes the numbers: 25% in the most abundant decile to 5% in the least, and 630 junctions shared by all three species.</p></section>' +
@@ -1652,7 +1652,7 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
   /* ---------- Six findings on the overview ---------- */
   function findingCards(){
     var sp = AX.cons.species, mc = {}; AX.xen['major cell class'].forEach(function(r){ mc[r[0]] = r; });
-    var F6 = [['A catalog of ' + intc(AX.n), 'High-confidence circRNAs from ' + NT + ' donors and ' + intc(AX.hosts) + ' host genes, called by three algorithms.', '#/findings', 'How it was built'],
+    var F6 = [['A catalog of ' + intc(AX.n), 'High-confidence circRNAs from ' + NT + ' donors and ' + intc(AX.hosts) + ' host genes, identified with three detection algorithms.', '#/findings', 'How it was built'],
       ['A few abundant species', 'CDR1as leads at about three times the next four, and 12 of the 20 most abundant are mostly circular.', '#/findings', 'The top 20'],
       ['Neurons hold the most', '3.6 to 9 times more circRNA per cell than any other class. ' + mc['Neuron'][3] + ' of ' + AX.panel.n_pass + ' measured circRNAs peak in neurons.', '#/celltypes', 'Cell types'],
       ['Subtypes differ', 'A-fiber neurons carry more circRNA than C-fiber neurons, and some circRNAs mark particular subtypes.', '#/celltypes', 'Neuron subtypes'],
@@ -2790,14 +2790,16 @@ var FLAGS = { scope: 'circ', full: true, cells2026: false, pain2026: true, paint
     setTitle('About');
     var h = '<div class="wrap"><header class="top"><h1>About</h1><p class="lede">These pages come from the de la Peña Lab in the Department of Anesthesiology &amp; Critical Care Medicine at the University of New Mexico School of Medicine.</p></header><div class="prose">';
     var PRIV_FIG = '';
+    var ABOUT_SRC = FLAGS.scope === 'tools' ? 'Data from the <i>Cells</i> 2026 paper are reused under its CC BY 4.0 license. ' : 'The circRNA results come from the supplemental data of our own paper, Koch et al., <i>PAIN</i> 2026. ';
     if (FLAGS.full) h += atlasAbout();
+    if (FLAGS.full) ABOUT_SRC = 'The atlas (catalog, cell types, conservation, and validation) comes from our preprint, Koch et al., bioRxiv 2026' + (PREPRINT_DOI ? ' (doi: <a href="https://doi.org/' + PREPRINT_DOI + '">' + PREPRINT_DOI + '</a>)' : '') + ', and its Supplementary Tables 1 to 6. The opioid-exposure dataset comes from the supplemental data of Koch et al., <i>PAIN</i> 2026. ';
     if (FLAGS.full) PRIV_FIG = ' The figures reproduced from the preprint on <a href="#/paper">the paper page</a> do plot individual donors and tissue sections: as unlabeled points in Figures 1 and 6 (Figure 1g also shows donor age and sex), and under the ten public donor IDs of the preprint in Figures 2 and 3.';
     h += '<h2>What we post, and what we do not</h2><ul>' +
       '<li><b>Published results only.</b> Interactive datasets come from papers that are peer reviewed or posted as preprints. Work under review stays off these pages until it is public.</li>' +
       '<li><b>Summary statistics only.</b> Our data tables and interactive charts hold group-level results such as fold changes, P values, and distributions across donors. They hold no donor identifiers, no values for individual donors, and no donor traits.' + PRIV_FIG + '</li>' +
       '<li><b>Raw data by agreement.</b> Raw sequencing data from human tissue are available to qualified researchers under a data transfer agreement while repository submission is in progress.</li>' +
       '<li><b>Sources named on every page.</b> Each dataset names its paper, the supplemental tables it came from, and the cutoffs the paper used.</li></ul>' +
-      '<h2>Licenses and citation</h2><p>' + (FLAGS.scope === 'tools' ? 'Data from the <i>Cells</i> 2026 paper are reused under its CC BY 4.0 license. ' : 'The circRNA results come from the supplemental data of our own paper, Koch et al., <i>PAIN</i> 2026. ') + 'If you use any dataset from these pages, please cite the paper named on its page.' + (FLAGS.scope === 'circ' ? ' The reading list summaries are ours; the papers belong to their authors and publishers.' : '') + '</p>' +
+      '<h2>Licenses and citation</h2><p>' + ABOUT_SRC + 'If you use any dataset from these pages, please cite the paper named on its page.' + (FLAGS.scope === 'circ' ? ' The reading list summaries are ours; the papers belong to their authors and publishers.' : '') + '</p>' +
       '<h2>Donors</h2><p>Human tissue was obtained from consented organ donors through New Mexico Donor Services. We are grateful to the donors and their families.</p>' +
       '<h2>Contact</h2><p>Questions, corrections, or a paper we missed: <a href="mailto:jdelapena@salud.unm.edu">jdelapena@salud.unm.edu</a>.</p>';
     if (FLAGS.preview){

@@ -638,7 +638,7 @@ var FLAGS = { scope: 'tools', full: false, cells2026: true, pain2026: false, pai
     document.getElementById('lnav').innerHTML = items.map(function(it){ return '<li><a href="' + it[0] + '" data-nav="' + it[1] + '">' + it[2] + '</a></li>'; }).join('');
   }
   function nav(which){ document.querySelectorAll('[data-nav]').forEach(function(a){ if (a.getAttribute('data-nav') === which) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
-  function setTitle(t){ document.title = (t ? t + ', ' : '') + HUB + ', de la Peña Lab'; }
+  function setTitle(t){ document.title = (t ? t + ', ' : '') + (FLAGS.full ? 'Human DRG circRNA Atlas' : HUB) + ', de la Peña Lab'; }
   function route(){
     untip(); window._redraw = null; setTitle('');
     var h = decodeURIComponent((location.hash || '#/').slice(1));
@@ -1237,12 +1237,13 @@ var FLAGS = { scope: 'tools', full: false, cells2026: true, pain2026: false, pai
     setTitle('About');
     var h = '<div class="wrap"><header class="top"><h1>About</h1><p class="lede">These pages come from the de la Peña Lab in the Department of Anesthesiology &amp; Critical Care Medicine at the University of New Mexico School of Medicine.</p></header><div class="prose">';
     var PRIV_FIG = '';
+    var ABOUT_SRC = FLAGS.scope === 'tools' ? 'Data from the <i>Cells</i> 2026 paper are reused under its CC BY 4.0 license. ' : 'The circRNA results come from the supplemental data of our own paper, Koch et al., <i>PAIN</i> 2026. ';
     h += '<h2>What we post, and what we do not</h2><ul>' +
       '<li><b>Published results only.</b> Interactive datasets come from papers that are peer reviewed or posted as preprints. Work under review stays off these pages until it is public.</li>' +
       '<li><b>Summary statistics only.</b> Our data tables and interactive charts hold group-level results such as fold changes, P values, and distributions across donors. They hold no donor identifiers, no values for individual donors, and no donor traits.' + PRIV_FIG + '</li>' +
       '<li><b>Raw data by agreement.</b> Raw sequencing data from human tissue are available to qualified researchers under a data transfer agreement while repository submission is in progress.</li>' +
       '<li><b>Sources named on every page.</b> Each dataset names its paper, the supplemental tables it came from, and the cutoffs the paper used.</li></ul>' +
-      '<h2>Licenses and citation</h2><p>' + (FLAGS.scope === 'tools' ? 'Data from the <i>Cells</i> 2026 paper are reused under its CC BY 4.0 license. ' : 'The circRNA results come from the supplemental data of our own paper, Koch et al., <i>PAIN</i> 2026. ') + 'If you use any dataset from these pages, please cite the paper named on its page.' + (FLAGS.scope === 'circ' ? ' The reading list summaries are ours; the papers belong to their authors and publishers.' : '') + '</p>' +
+      '<h2>Licenses and citation</h2><p>' + ABOUT_SRC + 'If you use any dataset from these pages, please cite the paper named on its page.' + (FLAGS.scope === 'circ' ? ' The reading list summaries are ours; the papers belong to their authors and publishers.' : '') + '</p>' +
       '<h2>Donors</h2><p>Human tissue was obtained from consented organ donors through New Mexico Donor Services. We are grateful to the donors and their families.</p>' +
       '<h2>Contact</h2><p>Questions, corrections, or a paper we missed: <a href="mailto:jdelapena@salud.unm.edu">jdelapena@salud.unm.edu</a>.</p>';
     if (FLAGS.preview){

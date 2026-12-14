@@ -27,7 +27,7 @@
    "sameAs":["https://orcid.org/0000-0001-9391-7595","https://scholar.google.com/citations?user=zfl74V8AAAAJ","https://www.linkedin.com/in/junebryandelapena"]},
  "knowsAbout":["circular RNA","pain","dorsal root ganglion","nociceptors","opioids","RNA biology"]}
 </script>
-<title>de la Peña Lab</title>
+<title>de la Peña Lab: circRNA and pain research, University of New Mexico</title>
 <meta name="description" content="The de la Peña Lab at the University of New Mexico maps circular RNAs (circRNAs) in human dorsal root ganglia to understand pain and the response to opioids, and to find treatments that are not opioids.">
 <style>
 /* v29: Apple-like system type, one accent (the magenta of the stains), black only where microscopy or data sit */
@@ -940,6 +940,7 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
   function closeMenu(){ menu.classList.remove('open'); mbtn.setAttribute('aria-expanded','false'); mbtn.textContent='Menu'; }
   mbtn.addEventListener('click', function(){ var o = menu.classList.toggle('open'); mbtn.setAttribute('aria-expanded', o); mbtn.textContent = o ? 'Close' : 'Menu'; });
   var anchorEl = null;
+  var BASE_T = document.title, VIEW_T = { research:'Research', publications:'Publications', people:'People', 'pain-group':'Translational Pain Group', news:'News', rnaclub:'New Mexico RNA Club' };
   function top(){ if (anchorEl) anchorEl.scrollIntoView(); else window.scrollTo(0,0); }
   function show(){
     var id = (location.hash || '#home').slice(1);
@@ -955,6 +956,7 @@ footer .fund{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--line);
       else a.removeAttribute('aria-current');
     });
     closeMenu();
+    document.title = VIEW_T[id] ? VIEW_T[id] + ', de la Peña Lab' : BASE_T;
     anchorEl = anchor ? document.getElementById(anchor) : null;
     top();
   }
